@@ -795,6 +795,42 @@ DUN_GIGS.push(
   dp("albar-1208", "2026-12-08", "albar", "Celtic Jam", "", "band", "Celtic \xB7 Jam"),
   dp("bog-1208", "2026-12-08", "bog", "Open Mic", "", "other", "Open mic", { start: "8 to 11 PM", time: "8:00 PM" })
 );
+{
+  const GEN_BY_ACT = {
+    "Rick Price": "Pop \xB7 Country",
+    "Mark Lockett Trio": "Jazz",
+    "Synthetic Children": "Synth-pop \xB7 Electronic",
+    "Showponi": "Live music",
+    "Bilmuri": "Pop-punk \xB7 Alt-rock",
+    "The Reytons": "Indie rock",
+    "Show Me The Body": "Hardcore \xB7 Experimental",
+    "Western Haikus, Crate, Postnatal Abortion, Total Violation, Visions ov Hell + Molosser": "Hardcore \xB7 Metal \xB7 Heavy",
+    "Negative Space Festival II": "Noise \xB7 Experimental \xB7 Electronic",
+    "Ghost Bells": "Post-punk \xB7 Dark wave",
+    "Hihi and the Stitchbirds": "Folk \xB7 Singer-songwriter",
+    "Songwriters Showcase #118": "Singer-songwriter \xB7 Folk",
+    "Pipe Band Celtic Concert": "Folk \xB7 Celtic",
+    "Celtic Jam": "Folk \xB7 Celtic",
+    "Funky Mama": "Funk",
+    "Friday Night Nu Flava": "Hip-hop \xB7 R&B",
+    "Future Funk": "Funk \xB7 Electronic",
+    "The Soul Affair": "Soul",
+    "Africa Is Not A Country": "Afrobeats",
+    "The Indie Show": "Indie",
+    "Wed Night Jam": "Jam \xB7 Funk",
+    "Open Decks & DJ Workshop": "Electronic \xB7 Open decks",
+    "It's Britney, Bitch! A Britney Spears Drag Show": "Pop \xB7 Drag",
+    "Formation: A New Performer Show": "Variety \xB7 Drag",
+    "Have A Very Merry Caburlesque": "Variety \xB7 Cabaret",
+    "Taylor Swift tribute": "Pop \xB7 Tribute show",
+    "Neil Diamond tribute": "Pop \xB7 Tribute show"
+  };
+  [...GUIDE5, ...DUN_GIGS.filter((g) => String(g.id).includes("pl-"))].forEach((g) => {
+    const gen = GEN_BY_ACT[g.act];
+    if (gen && gen !== "Live music") g.genre = gen;
+    else if (!gen && g.kind === "dj" && /^(DJ night|DJs|Club night|Xmas party)$/.test(g.genre || "")) g.genre = "Electronic \xB7 " + g.genre;
+  });
+}
 const CD_STAGES = {
   cd1: { name: "Ng\u0101 Toi o Te Aro Stage", street: "Manners St / Cuba St", ref: [836, 234] },
   cd2: { name: "Te Aro Park", street: "Cuba St", ref: [725, 205] },
