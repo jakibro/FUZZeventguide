@@ -3282,8 +3282,9 @@ const NavCtx = React.createContext({ venues: [], artists: [], verified: {}, open
 const labelsOf = (a) => GENRES.filter((g) => a.genres.includes(g[0])).map((g) => g[1]).join(" \xB7 ");
 function artistFor(name, venues, artists) {
   const own = (artists || []).find((a) => a.act && sameAct(a.act, name));
-  if (own) return { from: own.from || [], fb: own.fb ? webUrl(own.fb) : void 0, apple: own.apple ? webUrl(own.apple) : void 0, id: "prof-" + own.act, prof: true, act: own.act, name: own.act, kind: "band", date: TODAY, genre: labelsOf(own), blurb: own.bio, cover: own.cover || null, reel: own.reel || null, reels: own.reel ? [own.reel] : [], spotify: own.spotify || void 0, ig: own.ig ? igUrl(own.ig) || void 0 : void 0, audio: own.audioUrl || void 0 };
-  return (venues || []).find((x) => !x.osm && !x.sample && x.act && sameAct(x.act, name)) || null;
+  const gigImg = (venues || []).find((x) => !x.osm && !x.sample && x.act && sameAct(x.act, name) && (x.cover || x.reel && x.reel.poster));
+  if (own) return { from: own.from || [], fb: own.fb ? webUrl(own.fb) : void 0, apple: own.apple ? webUrl(own.apple) : void 0, id: "prof-" + own.act, prof: true, act: own.act, name: own.act, kind: "band", date: TODAY, genre: labelsOf(own), blurb: own.bio, cover: own.cover || gigImg && (gigImg.cover || gigImg.reel && gigImg.reel.poster) || null, reel: own.reel || null, reels: own.reel ? [own.reel] : [], spotify: own.spotify || void 0, ig: own.ig ? igUrl(own.ig) || void 0 : void 0, audio: own.audioUrl || void 0 };
+  return gigImg || (venues || []).find((x) => !x.osm && !x.sample && x.act && sameAct(x.act, name)) || null;
 }
 const addDaysISO = (iso, n) => {
   const d = /* @__PURE__ */ new Date(iso + "T12:00:00Z");
