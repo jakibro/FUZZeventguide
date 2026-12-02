@@ -2455,7 +2455,7 @@ function GenreTree({ venues, picked, setPicked }) {
   const [open, setOpen] = useState({});
   const counts = useMemo(() => {
     const c = {};
-    venues.filter((v) => !v.osm && !v.sample && v.act && v.kind !== "bar" && dateOf(v) >= TODAY).forEach((v) => genreKeys(v).forEach((k) => {
+    venues.filter((v) => !v.osm && !v.sample && v.act && v.kind !== "bar" && dateOf(v) === TODAY).forEach((v) => genreKeys(v).forEach((k) => {
       c[k] = (c[k] || 0) + 1;
     }));
     return c;
@@ -3908,13 +3908,64 @@ function FuzzLogo({ uid = "a", h = 24, light, tone, ghost }) {
   const id = "fzH" + uid;
   return /* @__PURE__ */ React.createElement("span", { className: "relative inline-flex items-center", style: { height: h }, "aria-label": "FUZZ", role: "img" }, /* @__PURE__ */ React.createElement("svg", { "aria-hidden": "true", width: 66 * h / 24, height: h, viewBox: "0 0 66 24", style: { overflow: "visible" } }, /* @__PURE__ */ React.createElement("defs", null, /* @__PURE__ */ React.createElement("linearGradient", { id, gradientUnits: "userSpaceOnUse", x1: "0", y1: "0", x2: "62", y2: "0" }, light ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("stop", { offset: "0", stopColor: "#F59E0B" }), /* @__PURE__ */ React.createElement("stop", { offset: ".3", stopColor: "#EA580C" }), /* @__PURE__ */ React.createElement("stop", { offset: ".55", stopColor: "#D61F4A" }), /* @__PURE__ */ React.createElement("stop", { offset: ".8", stopColor: "#A21CAF" }), /* @__PURE__ */ React.createElement("stop", { offset: "1", stopColor: "#6D28D9" })) : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("stop", { offset: "0", stopColor: "#FFD84A" }), /* @__PURE__ */ React.createElement("stop", { offset: ".3", stopColor: "#FF8A1F" }), /* @__PURE__ */ React.createElement("stop", { offset: ".55", stopColor: "#F0345A" }), /* @__PURE__ */ React.createElement("stop", { offset: ".8", stopColor: "#C026D3" }), /* @__PURE__ */ React.createElement("stop", { offset: "1", stopColor: "#7C3AED" })))), /* @__PURE__ */ React.createElement("g", { fill: "none", stroke: "url(#" + id + ")", strokeWidth: "3.4", strokeLinejoin: "miter", strokeLinecap: "butt", transform: "skewX(-8) translate(3 0)" }, /* @__PURE__ */ React.createElement("path", { d: "M14 4H2V20 M2 12H12" }), /* @__PURE__ */ React.createElement("path", { d: "M18 2.3V17L21 20H25L28 17V2.3" }), /* @__PURE__ */ React.createElement("path", { d: "M31 4H44L31 20H45 M47 4H60L47 20H61" }))));
 }
-function MapListView({ items, onPick, onClose, title }) {
-  const sorted = useMemo(() => items.filter((v) => !v.osm && v.kind !== "bar" && !v.kebab).slice().sort((a, b) => dateOf(a).localeCompare(dateOf(b))), [items]);
-  return /* @__PURE__ */ React.createElement("div", { role: "dialog", "aria-label": "Gig list", className: "t-dark absolute inset-0 z-[35] flex flex-col text-white", style: { background: "radial-gradient(120% 60% at 50% 0%, #2A1140 0%, #14101F 60%, #0B0D12 100%)", paddingTop: "calc(var(--safe-top) + 12px)", paddingBottom: 70 } }, /* @__PURE__ */ React.createElement("div", { className: "flex-none flex items-center justify-between px-3 pb-3" }, /* @__PURE__ */ React.createElement("div", { style: { color: "#111" } }, /* @__PURE__ */ React.createElement("h2", { className: "font-display font-extrabold text-[22px] leading-tight" }, title || "Gigs"), /* @__PURE__ */ React.createElement("p", { className: "text-[12px]", style: { opacity: 0.65 } }, sorted.length, " on the map right now"))), /* @__PURE__ */ React.createElement("div", { className: "flex-1 min-h-0 overflow-y-auto no-scrollbar mx-3 mb-3", style: { paddingBottom: 56 } }, sorted.length === 0 ? /* @__PURE__ */ React.createElement("p", { className: "text-[13px] px-1", style: { opacity: 0.75 } }, "Nothing matches your filters.") : /* @__PURE__ */ React.createElement("div", { className: "flex flex-col gap-1.5 p-1.5", style: { background: "linear-gradient(160deg,#3A0F2E,#231040)", border: "1px solid rgba(255,140,170,.34)", borderRadius: 10, boxShadow: "0 14px 34px rgba(0,0,0,.45)" } }, sorted.map((v) => {
+const LIST_RANGES = [["today", "Today", 0], ["week", "This week", 6], ["fort", "2 weeks", 13], ["month", "Month", 30]];
+function MapListView({ items, pool, passFn, onPick, onClose, title }) {
+  const { follows } = React.useContext(FollowCtx);
+  const [range, setRangeRaw] = useState(() => {
+    try {
+      const r = localStorage.getItem("fuzz_list_range");
+      return LIST_RANGES.some((x) => x[0] === r) ? r : "today";
+    } catch (e) {
+      return "today";
+    }
+  });
+  const [mine, setMineRaw] = useState(() => {
+    try {
+      return localStorage.getItem("fuzz_list_mine") === "1";
+    } catch (e) {
+      return false;
+    }
+  });
+  const setRange = (r) => {
+    setRangeRaw(r);
+    try {
+      localStorage.setItem("fuzz_list_range", r);
+    } catch (e) {
+    }
+  };
+  const setMine = (m) => {
+    setMineRaw(m);
+    try {
+      localStorage.setItem("fuzz_list_mine", m ? "1" : "0");
+    } catch (e) {
+    }
+  };
+  const prefs = useMemo(() => {
+    try {
+      const t = JSON.parse(localStorage.getItem("fuzz_fy_genres") || "[]");
+      return Array.isArray(t) ? t : [];
+    } catch (e) {
+      return [];
+    }
+  }, []);
+  const days = (LIST_RANGES.find((x) => x[0] === range) || LIST_RANGES[0])[2];
+  const base = useMemo(() => range === "today" || !pool ? items : pool.filter((v) => dateOf(v) >= TODAY && soonDays(dateOf(v)) <= days && passFn(v)), [items, pool, passFn, range, days]);
+  const sorted = useMemo(() => base.filter((v) => !v.osm && v.kind !== "bar" && !v.kebab && (!mine || !prefs.length || genreKeys(v).some((k) => prefs.includes(k)))).slice().sort((a, b) => dateOf(a).localeCompare(dateOf(b))), [base, mine, prefs]);
+  const best = useMemo(() => {
+    let top = null;
+    sorted.forEach((v) => {
+      const gk = genreKeys(v), hit = gk.filter((k) => prefs.includes(k)).length, isF = !!v.act && follows.some((n) => shopKey(n) === shopKey(v.act));
+      const sc = (isF ? 30 : 0) + hit * 20 + (v.entry === "free" ? 3 : 0) + (v.cover || v.reel ? 2 : 0) + (v.act ? 1 : 0);
+      if (!top || sc > top.sc) top = { v, sc, why: isF ? "You follow them" : hit ? "Your genres" : "Top pick" };
+    });
+    return top;
+  }, [sorted, prefs, follows]);
+  const row = (v, big) => {
     const iso = dateOf(v), d = /* @__PURE__ */ new Date(iso + "T12:00:00Z"), ra = REAL_ACTS[actKey(actOf(v))], th = v.cover || v.reel && v.reel.poster || ra && (ra.cover || ra.reel && ra.reel.poster || ra.reels && ra.reels[0] && ra.reels[0].poster) || cdPick(actOf(v));
     const wk = d.toLocaleDateString("en-NZ", { weekday: "short", timeZone: "UTC" }), mo = d.toLocaleDateString("en-NZ", { month: "short", timeZone: "UTC" });
-    return /* @__PURE__ */ React.createElement("button", { key: v.id, type: "button", onClick: () => onPick(v.id), "aria-label": actOf(v) + " at " + v.name + ", " + dayLabel(iso), className: "relative flex-none flex items-center gap-3 px-2.5 text-left overflow-hidden", style: { height: 72, background: gradFor(actOf(v)), color: "#fff" } }, th && /* @__PURE__ */ React.createElement("img", { src: th, alt: "", className: "absolute inset-0 w-full h-full", style: { objectFit: "cover", objectPosition: "center 35%" } }), /* @__PURE__ */ React.createElement("span", { "aria-hidden": "true", className: "absolute inset-0", style: { background: "linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.25))" } }), /* @__PURE__ */ React.createElement("span", { className: "cd-w relative flex-none w-11 text-center leading-tight" }, /* @__PURE__ */ React.createElement("span", { className: "block text-[10.5px] font-bold uppercase", style: { letterSpacing: ".08em", opacity: 0.75 } }, iso === TODAY ? "Today" : wk), /* @__PURE__ */ React.createElement("span", { className: "block text-[20px] font-extrabold font-display" }, d.getUTCDate()), /* @__PURE__ */ React.createElement("span", { className: "block text-[9.5px] uppercase", style: { opacity: 0.6 } }, mo)), /* @__PURE__ */ React.createElement("span", { className: "cd-w relative min-w-0 flex-1" }, /* @__PURE__ */ React.createElement("span", { className: "block font-display font-extrabold text-[17px] leading-tight truncate" }, actOf(v)), /* @__PURE__ */ React.createElement("span", { className: "block text-[11.5px] truncate", style: { opacity: 0.8 } }, v.act ? v.name : v.genre, v.time && v.time !== "Evening" ? " \xB7 " + v.time : "")), !FEST && /* @__PURE__ */ React.createElement("span", { className: "relative flex-none overflow-hidden", style: { width: 38, height: 52, border: "1.5px solid rgba(255,255,255,.85)", boxShadow: "0 2px 8px rgba(0,0,0,.5)" } }, /* @__PURE__ */ React.createElement(Poster, { v, w: 38, h: 52 })));
-  }))), /* @__PURE__ */ React.createElement("button", { type: "button", onClick: onClose, className: "absolute z-[2] h-11 px-5 text-[14px] font-extrabold", style: { left: 12, bottom: "calc(env(safe-area-inset-bottom, 0px) + 78px)", background: "#fff", color: "#111", border: "1.5px solid #111", borderRadius: 999, boxShadow: "0 6px 18px rgba(0,0,0,.45)" } }, "Map"));
+    return /* @__PURE__ */ React.createElement("button", { key: (big ? "b-" : "") + v.id, type: "button", onClick: () => onPick(v.id), "aria-label": actOf(v) + " at " + v.name + ", " + dayLabel(iso), className: "relative flex-none flex items-center gap-3 px-2.5 text-left overflow-hidden", style: { height: big ? 96 : 72, background: gradFor(actOf(v)), color: "#fff" } }, th && /* @__PURE__ */ React.createElement("img", { src: th, alt: "", className: "absolute inset-0 w-full h-full", style: { objectFit: "cover", objectPosition: "center 35%" } }), /* @__PURE__ */ React.createElement("span", { "aria-hidden": "true", className: "absolute inset-0", style: { background: "linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.25))" } }), /* @__PURE__ */ React.createElement("span", { className: "cd-w relative flex-none w-11 text-center leading-tight" }, /* @__PURE__ */ React.createElement("span", { className: "block text-[10.5px] font-bold uppercase", style: { letterSpacing: ".08em", opacity: 0.75 } }, iso === TODAY ? "Today" : wk), /* @__PURE__ */ React.createElement("span", { className: "block text-[20px] font-extrabold font-display" }, d.getUTCDate()), /* @__PURE__ */ React.createElement("span", { className: "block text-[9.5px] uppercase", style: { opacity: 0.6 } }, mo)), /* @__PURE__ */ React.createElement("span", { className: "cd-w relative min-w-0 flex-1" }, big && /* @__PURE__ */ React.createElement("span", { className: "block text-[10px] font-extrabold uppercase truncate", style: { letterSpacing: ".12em", color: "#FFB36B" } }, "Best for you \xB7 ", best.why), /* @__PURE__ */ React.createElement("span", { className: "block font-display font-extrabold leading-tight truncate " + (big ? "text-[19px]" : "text-[17px]") }, actOf(v)), /* @__PURE__ */ React.createElement("span", { className: "block text-[11.5px] truncate", style: { opacity: 0.8 } }, v.act ? v.name : v.genre, v.time && v.time !== "Evening" ? " \xB7 " + v.time : "")), !FEST && /* @__PURE__ */ React.createElement("span", { className: "relative flex-none overflow-hidden", style: { width: 38, height: 52, border: "1.5px solid rgba(255,255,255,.85)", boxShadow: "0 2px 8px rgba(0,0,0,.5)" } }, /* @__PURE__ */ React.createElement(Poster, { v, w: 38, h: 52 })));
+  };
+  return /* @__PURE__ */ React.createElement("div", { role: "dialog", "aria-label": "Gig list", className: "t-dark absolute inset-0 z-[35] flex flex-col text-white", style: { background: "radial-gradient(120% 60% at 50% 0%, #2A1140 0%, #14101F 60%, #0B0D12 100%)", paddingTop: "calc(var(--safe-top) + 12px)", paddingBottom: 70 } }, /* @__PURE__ */ React.createElement("div", { className: "flex-none flex items-center justify-between px-3 pb-3" }, /* @__PURE__ */ React.createElement("div", { style: { color: "#111" } }, /* @__PURE__ */ React.createElement("h2", { className: "font-display font-extrabold text-[22px] leading-tight" }, title || "Gigs"), /* @__PURE__ */ React.createElement("p", { className: "text-[12px]", style: { opacity: 0.65 } }, sorted.length, " ", range === "today" ? "on the map today" : "in the next " + (range === "week" ? "week" : range === "fort" ? "2 weeks" : "month")))), /* @__PURE__ */ React.createElement("div", { className: "flex-none flex items-center gap-1.5 px-3 pb-3 overflow-x-auto no-scrollbar", role: "tablist", "aria-label": "How far ahead", style: { color: "#111" } }, LIST_RANGES.map(([k, l]) => /* @__PURE__ */ React.createElement("button", { key: k, type: "button", role: "tab", "aria-selected": range === k, onClick: () => setRange(k), className: "flex-none h-8 px-3 text-[12.5px] font-bold " + (range === k ? "cd-w" : ""), style: { background: range === k ? "#111" : "#fff", color: range === k ? "#fff" : "#111", border: "1.5px solid #111", borderRadius: 999 } }, l)), /* @__PURE__ */ React.createElement("button", { type: "button", "aria-pressed": mine, onClick: () => setMine(!mine), className: "flex-none h-8 px-3 text-[12.5px] font-bold " + (mine ? "cd-w" : ""), style: { background: mine ? "#E5254A" : "#fff", color: mine ? "#fff" : "#111", border: "1.5px solid #111", borderRadius: 999 } }, "My genres", prefs.length ? " " + prefs.length : "")), /* @__PURE__ */ React.createElement("div", { className: "flex-1 min-h-0 overflow-y-auto no-scrollbar mx-3 mb-3", style: { paddingBottom: 56 } }, sorted.length === 0 ? /* @__PURE__ */ React.createElement("p", { className: "text-[13px] px-1", style: { opacity: 0.75, color: "#111" } }, mine && !prefs.length ? "Pick your genres first (the sliders on the For you tab), or switch My genres off." : "Nothing matches your filters.") : /* @__PURE__ */ React.createElement("div", { className: "flex flex-col gap-1.5 p-1.5", style: { background: "linear-gradient(160deg,#3A0F2E,#231040)", border: "1px solid rgba(255,140,170,.34)", borderRadius: 10, boxShadow: "0 14px 34px rgba(0,0,0,.45)" } }, best && row(best.v, true), sorted.filter((v) => !best || v.id !== best.v.id).map((v) => row(v, false)))), /* @__PURE__ */ React.createElement("button", { type: "button", onClick: onClose, className: "absolute z-[2] h-11 px-5 text-[14px] font-extrabold", style: { left: 12, bottom: "calc(env(safe-area-inset-bottom, 0px) + 78px)", background: "#fff", color: "#111", border: "1.5px solid #111", borderRadius: 999, boxShadow: "0 6px 18px rgba(0,0,0,.45)" } }, "Map"));
 }
 function MapTab(p) {
   const { venues, filters, setFilters, showBars, setShowBars, showKebab, setShowKebab, showSamples, setShowSamples, day, setDay, q, setQ, heatOn, setHeatOn, timeIdx, setTimeIdx, selId, setSelId, favs, toggleFav, city, setCity, say, live, report, canWrite, now } = p;
@@ -4211,7 +4262,7 @@ function MapTab(p) {
         setSelId(id);
       }, className: "w-full text-left py-3" }, /* @__PURE__ */ React.createElement("span", { className: "flex items-baseline justify-between gap-3" }, /* @__PURE__ */ React.createElement("span", { className: "font-display font-extrabold text-[17px] leading-tight truncate" }, v.name), /* @__PURE__ */ React.createElement("span", { className: "text-[13px] font-bold flex-none", style: { color: ink } }, lv.label, " \xB7 ", Math.round(hh), "%")), /* @__PURE__ */ React.createElement("span", { className: "block text-[12.5px] text-ink2 truncate mt-0.5" }, v.kebab ? "Kebab shop" : v.kind === "bar" ? isOpenNow(v, now) ? "Bar, open now" : "Bar" : v.act, " \xB7 ", v.street), /* @__PURE__ */ React.createElement("span", { className: "block mt-2 rounded-full overflow-hidden", style: { height: 5, background: "rgba(60,45,20,.12)" } }, /* @__PURE__ */ React.createElement("span", { className: "block h-full rounded-full", style: { width: Math.max(4, Math.min(100, hh)) + "%", background: "linear-gradient(90deg,#8B4DF5,#F27A1A,#B3173A)" } }))));
     }))
-  ))), listOpen && /* @__PURE__ */ React.createElement(MapListView, { items: shown, title: (cityObj ? cityObj.name : "") + " gigs", onPick: (id) => {
+  ))), listOpen && /* @__PURE__ */ React.createElement(MapListView, { items: shown, pool: venues, passFn: (v) => passes(v, { filters, showBars, showKebab, day: dateOf(v), showSamples, q, now, city }), title: (cityObj ? cityObj.name : "") + " gigs", onPick: (id) => {
     setListOpen(false);
     setSelId(id);
   }, onClose: () => setListOpen(false) }), notifOpen && /* @__PURE__ */ React.createElement("div", { className: "t-cream absolute inset-0 z-40 flex flex-col rise", role: "dialog", "aria-label": "Notifications", style: { background: "var(--obsidian)" } }, /* @__PURE__ */ React.createElement("div", { className: "flex-none flex items-center justify-between px-4 pb-2", style: { paddingTop: "calc(var(--safe-top) + 12px)" } }, /* @__PURE__ */ React.createElement("h2", { className: "font-display font-extrabold text-[20px]" }, "Notifications"), /* @__PURE__ */ React.createElement("div", { className: "flex items-center gap-2" }, notifs.unseen > 0 && /* @__PURE__ */ React.createElement("button", { type: "button", onClick: () => markSeen(notifs.items.map((x) => x.id)), className: "h-9 px-3 text-[12.5px] font-bold", style: { background: "rgba(60,45,20,.09)" } }, "Mark all read"), /* @__PURE__ */ React.createElement("button", { type: "button", onClick: () => setNotifOpen(false), "aria-label": "Close notifications", className: "w-9 h-9 rounded-full grid place-items-center", style: { background: "rgba(60,45,20,.09)" } }, /* @__PURE__ */ React.createElement(IconX, { size: 17 })))), /* @__PURE__ */ React.createElement(NotifList, { notifs, markSeen, onDismiss: dismissN, onGig: (id) => {
@@ -4456,6 +4507,7 @@ function FyTune({ picked, setPicked, city, setCity, onDone, onBack }) {
     return /* @__PURE__ */ React.createElement("div", { key: u.k, className: "mb-2", style: { background: "rgba(255,255,255,.06)" } }, /* @__PURE__ */ React.createElement("div", { className: "flex items-center" }, /* @__PURE__ */ React.createElement("button", { type: "button", onClick: () => setPicked(keys, n < keys.length), "aria-label": "Pick all " + u.l, className: "w-11 h-11 grid place-items-center flex-none" }, /* @__PURE__ */ React.createElement("span", { className: "grid place-items-center", style: { width: 18, height: 18, borderRadius: 4, border: "1.5px solid " + (n ? "#E5254A" : "rgba(255,255,255,.4)"), background: n === keys.length ? "#E5254A" : "transparent", fontSize: 12, fontWeight: 800 } }, n === keys.length ? "\u2713" : n ? "\u2013" : "")), /* @__PURE__ */ React.createElement("button", { type: "button", onClick: () => setOpen(open === u.k ? null : u.k), "aria-expanded": open === u.k, className: "flex-1 h-11 text-left font-semibold text-[14.5px] flex items-center justify-between pr-3" }, u.l, /* @__PURE__ */ React.createElement("span", { style: { opacity: 0.6 } }, n ? n + " \xB7 " : "", open === u.k ? "\u2212" : "+"))), open === u.k && /* @__PURE__ */ React.createElement("div", { className: "flex flex-wrap gap-1.5 px-3 pb-3" }, u.subs.map((x) => /* @__PURE__ */ React.createElement("button", { key: x[0], type: "button", onClick: () => setPicked([x[0]], !picked.includes(x[0])), "aria-pressed": picked.includes(x[0]), className: "h-8 px-3 text-[12.5px] font-bold", style: picked.includes(x[0]) ? { background: "#E5254A" } : { background: "rgba(255,255,255,.14)" } }, x[1]))));
   })), /* @__PURE__ */ React.createElement("div", { className: "flex-none px-5 pb-6 pt-2" }, /* @__PURE__ */ React.createElement("button", { type: "button", onClick: onDone, className: "cta w-full h-12 rounded-2xl font-display font-extrabold text-[16px]" }, picked.length ? "Show my events" : "Skip for now")));
 }
+const FY_RANGES = [["today", "Today", 0, "day"], ["week", "This week", 6, "week"], ["fort", "2 weeks", 13, "2 weeks"], ["month", "Month", 30, "month"]];
 function ForYouTab({ venues, city, setCity, attended, timeIdx, tastes, setTastes, favs, toggleFav, openOnMap, showSamples, setShowSamples, say, goMap, live, report, canWrite, now }) {
   const [filt, setFilt] = useState(false);
   const [detailId, setDetailId] = useState(null);
@@ -4493,6 +4545,22 @@ function ForYouTab({ venues, city, setCity, attended, timeIdx, tastes, setTastes
     }
   };
   const [cur, setCur] = useState(0);
+  const [range, setRangeRaw] = useState(() => {
+    try {
+      const r = localStorage.getItem("fuzz_fy_range");
+      return FY_RANGES.some((x) => x[0] === r) ? r : "today";
+    } catch (e) {
+      return "today";
+    }
+  });
+  const setRange = (r) => {
+    setRangeRaw(r);
+    setCur(0);
+    try {
+      localStorage.setItem("fuzz_fy_range", r);
+    } catch (e) {
+    }
+  };
   const goneActs = useMemo(() => {
     const byId = {};
     venues.forEach((x) => {
@@ -4512,7 +4580,8 @@ function ForYouTab({ venues, city, setCity, attended, timeIdx, tastes, setTastes
   useEffect(() => {
     venues.forEach((x) => warmAudio(x.audio));
   }, [venues]);
-  const gigs = venues.filter((v) => v.kind !== "bar" && dateOf(v) >= TODAY && (!v.sample || showSamples));
+  const rangeDays = (FY_RANGES.find((x) => x[0] === range) || FY_RANGES[0])[2];
+  const gigs = venues.filter((v) => v.kind !== "bar" && dateOf(v) >= TODAY && soonDays(dateOf(v)) <= rangeDays && (!v.sample || showSamples));
   const scored = useMemo(() => gigs.map((v) => {
     const gk = genreKeys(v), hit = gk.filter((k) => picked.includes(k));
     const lv = level(hAt(v, timeIdx));
@@ -4522,23 +4591,28 @@ function ForYouTab({ venues, city, setCity, attended, timeIdx, tastes, setTastes
     m = Math.min(98, m);
     const reason = isF ? "You follow them" : hit.length ? "Matches your genres" : "Off your usual sound";
     return { v, m, reason };
-  }).sort((a, b) => b.m - a.m || dateOf(a.v).localeCompare(dateOf(b.v))), [venues, picked, timeIdx, showSamples, follows, favs, goneActs]);
+  }).sort((a, b) => b.m - a.m || dateOf(a.v).localeCompare(dateOf(b.v))), [venues, picked, timeIdx, showSamples, follows, favs, goneActs, range]);
   const feed = useMemo(() => {
     const sp = scored.filter((x) => x.v.sponsored), rest = scored.filter((x) => !x.v.sponsored);
+    if (range !== "today" && rest.length > 1) {
+      const [best, ...others] = rest;
+      others.sort((a, b) => dateOf(a.v).localeCompare(dateOf(b.v)) || b.m - a.m);
+      rest.splice(0, rest.length, best, ...others);
+    }
     rest.splice(Math.min(1, rest.length), 0, ...sp);
     return rest;
-  }, [scored]);
+  }, [scored, range]);
   const toggleTaste = (id) => setTastes((t) => t.includes(id) ? t.filter((x) => x !== id) : [...t, id]);
   const circ = "w-11 h-11 rounded-full grid place-items-center text-white";
-  return /* @__PURE__ */ React.createElement(ReelAudio.Provider, { value: { muted, setMuted, ducked: !!detail || tune } }, /* @__PURE__ */ React.createElement("div", { className: "t-dark relative flex-1 min-h-0", style: { background: "#0B0D12" } }, /* @__PURE__ */ React.createElement("div", { className: "absolute inset-0 overflow-y-auto no-scrollbar", style: { scrollSnapType: "y mandatory" }, onScroll: (e) => {
+  return /* @__PURE__ */ React.createElement(ReelAudio.Provider, { value: { muted, setMuted, ducked: !!detail || tune } }, /* @__PURE__ */ React.createElement("div", { className: "t-dark relative flex-1 min-h-0", style: { background: "#0B0D12" } }, /* @__PURE__ */ React.createElement("div", { key: range, className: "absolute inset-0 overflow-y-auto no-scrollbar", style: { scrollSnapType: "y mandatory" }, onScroll: (e) => {
     const h = e.currentTarget.clientHeight || 1;
     const n = Math.round(e.currentTarget.scrollTop / h);
     if (n !== cur) setCur(n);
-  } }, feed.map(({ v, m, reason }, i) => /* @__PURE__ */ React.createElement(Reel, { key: v.id, v, m, reason, i, timeIdx, fav: favs.has(v.id), onFav: () => toggleFav(v.id), openOnMap, openDetail: setDetailId, say })), /* @__PURE__ */ React.createElement("section", { className: "grid place-items-center px-8 text-center text-white neo-fy-end", style: { height: "100%", minHeight: 320, scrollSnapAlign: "start" } }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h2", { className: "font-display font-extrabold text-[22px]" }, "That is every gig we could read for tonight"), /* @__PURE__ */ React.createElement("p", { className: "text-[13px] mt-2", style: { opacity: 0.7 } }, "Gigs come from UnderTheRadar. Pin a gig from Profile to add one.")))), /* @__PURE__ */ React.createElement("div", { className: "absolute top-0 inset-x-0 z-20 px-4 pb-6 pointer-events-none neo-fy-head", style: { paddingTop: "calc(var(--safe-top) + 8px)", background: "linear-gradient(to bottom, rgba(5,6,10,.55), rgba(5,6,10,0))" } }, /* @__PURE__ */ React.createElement("div", { className: "flex items-center justify-between pointer-events-auto" }, (() => {
+  } }, feed.map(({ v, m, reason }, i) => /* @__PURE__ */ React.createElement(Reel, { key: v.id, v, m, reason, i, timeIdx, fav: favs.has(v.id), onFav: () => toggleFav(v.id), openOnMap, openDetail: setDetailId, say })), /* @__PURE__ */ React.createElement("section", { className: "grid place-items-center px-8 text-center text-white neo-fy-end", style: { height: "100%", minHeight: 320, scrollSnapAlign: "start" } }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h2", { className: "font-display font-extrabold text-[22px]" }, feed.length ? "That is every gig we could read " + (range === "today" ? "for today" : "for the next " + (FY_RANGES.find((x) => x[0] === range) || [])[3]) : range === "today" ? "Nothing on today yet" : "Nothing in this range yet"), /* @__PURE__ */ React.createElement("p", { className: "text-[13px] mt-2", style: { opacity: 0.7 } }, "Gigs come from UnderTheRadar. Pin a gig from Profile to add one.")))), /* @__PURE__ */ React.createElement("div", { className: "absolute top-0 inset-x-0 z-20 px-4 pb-6 pointer-events-none neo-fy-head", style: { paddingTop: "calc(var(--safe-top) + 8px)", background: "linear-gradient(to bottom, rgba(5,6,10,.55), rgba(5,6,10,0))" } }, /* @__PURE__ */ React.createElement("div", { className: "flex items-center justify-between pointer-events-auto" }, (() => {
     const c = feed[cur] || feed[0];
-    const lab = !c ? "" : c.v.sponsored ? "Sponsored" : c.v.featured ? "Featured" : cur === 0 ? "Top match" : c.m + "% match";
+    const lab = !c ? "" : c.v.sponsored ? "Sponsored" : c.v.featured ? "Featured" : cur === 0 ? "Best for you" : c.m + "% match";
     return /* @__PURE__ */ React.createElement("span", { className: "inline-flex items-center justify-center h-8 px-3 text-white text-[12.5px] font-semibold", style: { minWidth: 44, background: lab === "Sponsored" ? "rgba(255,255,255,.18)" : "linear-gradient(90deg,#B3173A,#F27A1A)", borderRadius: 16 } }, lab);
-  })(), /* @__PURE__ */ React.createElement("h1", { className: "flex items-center", "aria-label": "FUZZ, upcoming events" }, /* @__PURE__ */ React.createElement(FuzzLogo, { uid: "rl", h: 26, ghost: true })), /* @__PURE__ */ React.createElement("button", { type: "button", onClick: () => setTune(true), "aria-label": "Tune your sound", className: circ, style: { background: "rgba(0,0,0,.4)" } }, /* @__PURE__ */ React.createElement(IconSliders, { size: 20 })))), tune && /* @__PURE__ */ React.createElement(FyTune, { picked, setPicked, city, setCity, onDone: finishTune }), detail && /* @__PURE__ */ React.createElement("div", { className: "absolute inset-0 z-30 flex flex-col justify-end", style: { background: "rgba(0,0,0,.45)" } }, /* @__PURE__ */ React.createElement("button", { type: "button", "aria-label": "Close details", className: "flex-1 w-full cursor-default", onClick: () => setDetailId(null) }), detail.kind === "bar" ? /* @__PURE__ */ React.createElement("div", { className: "px-2.5 pb-2.5" }, /* @__PURE__ */ React.createElement(VenueSheet, { key: detail.id, live, report, canWrite, now, v: detail, timeIdx, fav: favs.has(detail.id), onFav: () => toggleFav(detail.id), onClose: () => setDetailId(null), say })) : /* @__PURE__ */ React.createElement(DockedSheet, null, /* @__PURE__ */ React.createElement(VenueSheet, { key: detail.id, live, report, canWrite, now, v: detail, timeIdx, fav: favs.has(detail.id), onFav: () => toggleFav(detail.id), onClose: () => setDetailId(null), say })))));
+  })(), /* @__PURE__ */ React.createElement("h1", { className: "flex items-center", "aria-label": "FUZZ, upcoming events" }, /* @__PURE__ */ React.createElement(FuzzLogo, { uid: "rl", h: 26, ghost: true })), /* @__PURE__ */ React.createElement("button", { type: "button", onClick: () => setTune(true), "aria-label": "Tune your sound", className: circ, style: { background: "rgba(0,0,0,.4)" } }, /* @__PURE__ */ React.createElement(IconSliders, { size: 20 }))), /* @__PURE__ */ React.createElement("div", { className: "flex items-center gap-1.5 mt-2 pointer-events-auto overflow-x-auto no-scrollbar", role: "tablist", "aria-label": "How far ahead" }, FY_RANGES.map(([k, l]) => /* @__PURE__ */ React.createElement("button", { key: k, type: "button", role: "tab", "aria-selected": range === k, onClick: () => setRange(k), className: "flex-none h-8 px-3 text-[12.5px] font-semibold text-white", style: { background: range === k ? "linear-gradient(135deg,#FF8A1F,#F0345A 45%,#7C3AED)" : "rgba(0,0,0,.45)", border: "1px solid " + (range === k ? "transparent" : "rgba(255,255,255,.28)") } }, l)), /* @__PURE__ */ React.createElement("button", { type: "button", onClick: () => setTune(true), className: "flex-none h-8 px-3 text-[12.5px] font-semibold text-white", style: { background: "rgba(0,0,0,.45)", border: "1px solid rgba(255,255,255,.28)" } }, "My genres", picked.length ? " " + picked.length : ""))), tune && /* @__PURE__ */ React.createElement(FyTune, { picked, setPicked, city, setCity, onDone: finishTune }), detail && /* @__PURE__ */ React.createElement("div", { className: "absolute inset-0 z-30 flex flex-col justify-end", style: { background: "rgba(0,0,0,.45)" } }, /* @__PURE__ */ React.createElement("button", { type: "button", "aria-label": "Close details", className: "flex-1 w-full cursor-default", onClick: () => setDetailId(null) }), detail.kind === "bar" ? /* @__PURE__ */ React.createElement("div", { className: "px-2.5 pb-2.5" }, /* @__PURE__ */ React.createElement(VenueSheet, { key: detail.id, live, report, canWrite, now, v: detail, timeIdx, fav: favs.has(detail.id), onFav: () => toggleFav(detail.id), onClose: () => setDetailId(null), say })) : /* @__PURE__ */ React.createElement(DockedSheet, null, /* @__PURE__ */ React.createElement(VenueSheet, { key: detail.id, live, report, canWrite, now, v: detail, timeIdx, fav: favs.has(detail.id), onFav: () => toggleFav(detail.id), onClose: () => setDetailId(null), say })))));
 }
 function useFollowNotifs(seen, dis) {
   const { follows, upcoming, alertsOn } = React.useContext(FollowCtx);
