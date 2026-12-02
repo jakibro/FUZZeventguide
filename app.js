@@ -800,7 +800,7 @@ DUN_GIGS.push(
     "Rick Price": "Pop \xB7 Country",
     "Mark Lockett Trio": "Jazz",
     "Synthetic Children": "Synth-pop \xB7 Electronic",
-    "Showponi": "Live music",
+    "Showponi": "Electronic \xB7 DJ night",
     "Bilmuri": "Pop-punk \xB7 Alt-rock",
     "The Reytons": "Indie rock",
     "Show Me The Body": "Hardcore \xB7 Experimental",
@@ -1405,6 +1405,21 @@ const GENRE_TREE = [
   { k: "worldu", l: "World & Pacific", subs: [["island", "Pacific & island", /island|pacific|fiji|polynesian/i], ["latin", "Latin", /latin|salsa|cumbia/i], ["afro", "Afrobeats", /afro/i]] },
   { k: "wordsu", l: "Comedy & words", subs: [["comedy", "Comedy", /comedy/i], ["variety", "Variety & circus", /variety|circus/i], ["poetry", "Poetry & spoken word", /poetry|spoken/i], ["openmic", "Open mic", /open mic/i]] }
 ];
+try {
+  const NOT_GENRE_WORDS = /night|film|show|release|launch|fundrais|crawl|dating|quiz|market|fashion|photograph|textile|clothing|\bart\b|exhibition|award|charity|listening|support|secret|residency|day not|on now|\bbar\b|pub|club|kebab|venue|in-store|\bmore\b|radio|\blive|wax|free|dress|theatre|showcase|talk|^\d|from \d|deep|^tech$/i;
+  const NOT_GENRE = /^(live music|live show|dj|djs|dj night|dj set|club night|xmas party|radio show|radio session|quiz|karaoke|film|dance|talk|sale|fair|summit|festival|workshop|performance|drag|tribute show|art opening|offsite art event|gallery late night|planetarium show|community event|soundbath|bake|jam session|arts|music|gig|show|event|party|open decks|all ages|free|album release|tour|support)$/i;
+  const known = GENRE_TREE.flatMap((u) => u.subs), found = /* @__PURE__ */ new Map();
+  SEED.forEach((v) => {
+    if (v.sample || !v.genre || String(v.id).startsWith("cd-") || !["band", "dj", "both"].includes(v.kind)) return;
+    String(v.genre).split(/\s*[·\/,&]\s*|\s+\+\s+/).map((t) => t.trim()).filter((t) => t.length > 2 && t.length < 28).forEach((t) => {
+      if (NOT_GENRE.test(t) || NOT_GENRE_WORDS.test(t) || known.some((g) => g[2].test(t))) return;
+      const k = t.toLowerCase();
+      if (!found.has(k)) found.set(k, t);
+    });
+  });
+  if (found.size) GENRE_TREE.push({ k: "moreu", l: "More genres", subs: [...found.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([k, t]) => ["x-" + k.replace(/[^a-z0-9]+/g, "-"), t.charAt(0).toUpperCase() + t.slice(1), new RegExp(k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i")]) });
+} catch (e) {
+}
 const GENRES = GENRE_TREE.flatMap((u) => u.subs);
 const genreKeys = (v) => GENRES.filter((g) => g[2].test(v.genre || "")).map((g) => g[0]);
 const DAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
