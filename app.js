@@ -553,6 +553,130 @@ GUIDE4.forEach((g) => {
   const p = fixPos(r);
   if (p) MAP.pos[g.id] = p;
 });
+const GD5 = { wed: "2026-12-02", thu: "2026-12-03", fri: "2026-12-04", sat: "2026-12-05", sun: "2026-12-06", mon: "2026-12-07", tue: "2026-12-08" };
+Object.assign(GV, {
+  rail: { name: "Wellington Railway Station", street: "Bunny St" },
+  cityg: { name: "City Gallery", street: "Civic Square", ref: [1e3, 40] },
+  toiaro: { name: "Toi \u0100ro", street: "Wellington" },
+  massey: { name: "Massey University", street: "Wellington" },
+  nsb: { name: "Newtown Sports Bar", street: "Newtown" },
+  nwtncc: { name: "Newtown Community Centre", street: "Newtown" },
+  spacep: { name: "SpacePlace", street: "Wellington" },
+  dvb: { name: "DVB", street: "Wellington" },
+  bikesh: { name: "The Bike Shop (24C Elizabeth St)", street: "24C Elizabeth St, Mt Victoria" },
+  teohinga: { name: "Te Tai Ohinga", street: "Wellington" },
+  stpw: { name: "St Peter's on Willis", street: "Willis St" },
+  supf: { name: "Superfina", street: "Wellington" },
+  prefab: { name: "Prefab", street: "Wellington" },
+  waitangi: { name: "Waitangi Park", street: "Wellington" },
+  erskine: { name: "Erskine Chapel", street: "Wellington" },
+  dowse: { name: "The Dowse", street: "Lower Hutt" },
+  stph: { name: "St Peter's Hall", street: "Paek\u0101k\u0101riki" },
+  mblock: { name: "Massey Block One", street: "Wellington" },
+  mflat: { name: "Mouthfull Live", street: "Wellington" },
+  vhall: { name: "Vogelmorn Hall", street: "Brooklyn", ref: [-306.2, 2655.1] }
+});
+const w5 = (id, day, v, act, w, kind, genre, o = {}) => gg("img320-" + id, "wed", v, act, w, kind, genre, { src: "The Image gig guide #320", date: GD5[day], ...o });
+const rad = (id, day, v, act, w, time, start, o = {}) => w5(id, day, v, act, w, "other", "Radio show", { time, start, ...o });
+const GUIDE5 = [
+  w5("val-wed", "wed", "val", "Coin Laundry", "Dogmatic + Dressed In Wax", "band", "Live music"),
+  w5("meow-wed", "wed", "meow", "Rick Price", "", "band", "Live music"),
+  w5("moon-wed", "wed", "moon", "Open Decks & DJ Workshop", "Bvrbwyre & DJ Kolour host", "dj", "Open decks \xB7 workshop"),
+  w5("fringe-wed", "wed", "fringe", "Comedy Club", "", "other", "Comedy"),
+  w5("ivy-wed", "wed", "ivy", "Karaoke", "", "other", "Karaoke"),
+  w5("uc-wed", "wed", "uc", "Swing Jazz Jam", "", "band", "Jazz \xB7 Jam"),
+  rad("mouth-wed", "wed", "mouth", "Made in Heaven w/ DJ Mistacool", "", "4:00 PM", "4 to 6 PM", { blurb: "Listen at mouthfull.live" }),
+  rad("ra-top11", "wed", "wam", "The Top 11 w/ Manakin", "RadioActive FM 88.6", "7:00 PM", "7 PM"),
+  rad("ra-wednj", "wed", "wam", "Wed Night Jam", "RadioActive FM 88.6", "9:00 PM", "9 PM"),
+  rad("radio-wed", "wed", "wam", "The Image Radio Show", "Wellington Access Radio", "5:00 PM", "5 PM"),
+  w5("cable-wed", "wed", "cable", "Mark Lockett Trio", "", "band", "Live music"),
+  w5("toiaro-wed", "wed", "toiaro", "Opening: Kedron Parker \xB7 Pipe Dreams: Aspirations for the Streams", "", "other", "Art opening", { time: "5:30 PM", start: "5:30 PM" }),
+  w5("moon-thu", "thu", "moon", "Juna", "Lipstick + Fine Wine Social Club", "band", "Live music"),
+  w5("rogue-thu", "thu", "rogue", "Hip-town Bangers", "", "dj", "DJ night"),
+  w5("rail-thu", "thu", "rail", "Diagrammatica", "Wellington Railway Station becomes a live, shifting world of drawing, film, sound, sculpture and people. 1 to 13 Dec", "other", "Offsite art event", { start: "Runs 1 to 13 Dec" }),
+  w5("vog-thu", "thu", "vog", "Upstairs Open Mic Night", "", "other", "Open mic"),
+  w5("uc-thu", "thu", "uc", "Broat Does Brat", "", "dj", "Club night"),
+  rad("mouth-thu", "thu", "mouth", "Moontalk w/ Juniper May", "", "8:00 PM", "8 to 9 PM", { blurb: "Listen at mouthfull.live" }),
+  rad("ra-floor", "thu", "wam", "The Floor with DJ Coda", "RadioActive FM 88.6", "7:00 PM", "7 PM"),
+  rad("ra-session", "thu", "wam", "The Session", "RadioActive FM 88.6", "9:00 PM", "9 PM"),
+  w5("lyn-thu", "thu", "lyn", "Jazz Jam", "", "band", "Jazz \xB7 Jam"),
+  w5("cityg-thu", "thu", "cityg", "Night Shift", "Exhibition tours of Cornelia Parker, Handmade Darkroom Collective, short talks from writers Pip Adam and Terri Te Tau, behind the scenes Q&A. 2 for 1 tickets from 5:30pm", "other", "Gallery late night", { time: "5:30 PM", start: "From 5:30 PM" }),
+  w5("massey-thu", "thu", "massey", "Creative Tech Summit", "Animation, games and creative tech: talks, workshops, exhibition, networking", "other", "Summit", { time: "All day", start: "All day" }),
+  w5("sf-fri", "fri", "sf", "seini b2b twinkerbell, m.cap + miss doobie", "", "dj", "DJ night", { time: "10:30 PM", start: "10:30 PM" }),
+  w5("val-fri", "fri", "val", "Western Haikus", "Ruminari, Don Frye + 1 of everything", "band", "Live music", { time: "7:00 PM", start: "7 PM" }),
+  w5("val-fri2", "fri", "val", "Stacey Lee: All Night Long", "", "dj", "DJ night", { time: "11:00 PM", start: "11 PM" }),
+  w5("moon-fri", "fri", "moon", "The Rodrigo Brothers", "", "band", "Live music", { entry: "free", start: "Free entry" }),
+  w5("rogue-fri", "fri", "rogue", "Funky Mama", "", "band", "Funk"),
+  w5("afters-fri", "fri", "afters", "Incursion, Malware, Saint G, J Square, Ash, Dani + GEo Wren", "", "dj", "Electronic \xB7 DJ night"),
+  w5("psc-fri", "fri", "psc", "SLAP! House night", "Ugly Disco & Fras Left", "dj", "House"),
+  w5("vhall-fri", "fri", "vhall", "Ecstatic Dance", "", "other", "Dance"),
+  w5("uc-fri", "fri", "uc", "Film Screening: A Serious Man", "", "other", "Film"),
+  w5("ivy-fri", "fri", "ivy", "It's Britney, Bitch! A Britney Spears Drag Show", "", "other", "Drag"),
+  w5("fringe-fri", "fri", "fringe", "Full Puss", "", "other", "Comedy"),
+  rad("mouth-fri", "fri", "mouth", "Wingdings w/ Jerry Watts", "", "9:00 PM", "9 to 10 PM", { blurb: "Listen at mouthfull.live" }),
+  rad("ra-nuflava", "fri", "wam", "Friday Night Nu Flava", "RadioActive FM 88.6", "7:00 PM", "7 PM"),
+  rad("ra-futurefunk", "fri", "wam", "Future Funk", "RadioActive FM 88.6", "9:00 PM", "9 PM"),
+  w5("nsb-fri", "fri", "nsb", "Showponi", "Synthetic Children, Johnny Filter, Helen Kay", "band", "Live music"),
+  w5("spacep-fri", "fri", "spacep", "Phoebe Bridgers Planetarium Experience", "Fri + Sat", "other", "Planetarium show"),
+  w5("nwtncc-fri", "fri", "nwtncc", "Airhorn Comedy Office Party", "", "other", "Comedy"),
+  w5("aro-fri", "fri", "aro", "Octo Herb Weekend: Maz Def", "", "dj", "DJs"),
+  w5("mblock-fri", "fri", "mblock", "Ted Mills: Tales From Nowhereland Sephirot", "Fri + Sat", "other", "Live show"),
+  w5("sf-sat", "sat", "sf", "Call Me Maybe", "2000s + 2010s party", "dj", "Club night \xB7 2000s & 2010s"),
+  w5("val-sat", "sat", "val", "Western Haikus, Crate, Postnatal Abortion, Total Violation, Visions ov Hell + Molosser", "", "band", "Heavy \xB7 Live music"),
+  w5("meow-sat", "sat", "meow", "Kristin Hersh", "", "band", "Alt-rock \xB7 Singer-songwriter"),
+  w5("moon-sat", "sat", "moon", "The Jewel School presents", "Dan Aikido, Mikki Dee, Longboss, Zen, DJ Name", "dj", "DJs \xB7 Live music"),
+  w5("rogue-sat", "sat", "rogue", "Brazza!", "", "band", "Live music"),
+  w5("pyr-sat", "sat", "pyr", "Energy is Eternal Delight", "Narrow Utility Malfunction, Solysium", "band", "Live music"),
+  w5("mn-sat", "sat", "mn", "Josh Butler, CASH, Jack Ritchie, RIZZO", "", "dj", "House \xB7 techno"),
+  w5("afters-sat", "sat", "afters", "Crate Digga ft. Origin8a And Propa", "Time To Rush And Fluid Haunts, M.Cap + BPM Radio", "dj", "Electronic \xB7 DJ night"),
+  w5("psc-sat", "sat", "psc", "Swimcap & Friends", "feat. Inigo & m.cap", "dj", "DJ night"),
+  w5("vog-sat", "sat", "vog", "Them Sundries", "", "band", "Live music"),
+  w5("uc-sat", "sat", "uc", "Vox Ethno", "", "band", "Live music"),
+  w5("ivy-sat", "sat", "ivy", "Formation: A New Performer Show", "", "other", "Drag"),
+  w5("fringe-sat", "sat", "fringe", "Have A Very Merry Caburlesque", "", "other", "Cabaret"),
+  rad("mouth-sat", "sat", "mouth", "badpoiradio w/ ajhoneysuckle", "", "12:00 PM", "12 to 2 PM", { blurb: "Listen at mouthfull.live" }),
+  rad("ra-jewel", "sat", "wam", "Jewel School", "RadioActive FM 88.6", "7:00 PM", "7 PM"),
+  rad("ra-subtitles", "sat", "wam", "Music Without Subtitles", "RadioActive FM 88.6", "9:00 PM", "9 PM"),
+  w5("bike-sat", "sat", "bikesh", "Side Eye", "Playing outside the bike shop. Free, all ages", "band", "Live music", { entry: "free", time: "4:00 PM", start: "4 PM \xB7 free all ages" }),
+  w5("tav-sat", "sat", "tav", "Cuba St Tavern Xmas Party", "Coda, Benthamism, Jen Kyle, Libby K, Martyn Pepperell, DJ Name", "dj", "Xmas party"),
+  w5("supf-sat", "sat", "supf", "Ministry of House", "w/ PockeyLipps", "dj", "House"),
+  w5("dvb-sat", "sat", "dvb", "A Very P\u014Dhatu Christmas", "", "band", "Live music"),
+  w5("spacep-sat", "sat", "spacep", "Phoebe Bridgers Planetarium Experience", "Fri + Sat", "other", "Planetarium show"),
+  w5("prefab-sat", "sat", "prefab", "KowTow Workroom Sale", "", "other", "Sale"),
+  w5("waitangi-sat", "sat", "waitangi", "The Extravaganza Fair", "Sat to Sun", "other", "Fair"),
+  w5("dowse-sat", "sat", "dowse", "Artist Talk: Melanie Tangaere Baldwin", "", "other", "Talk", { time: "11:00 AM", start: "11 AM" }),
+  w5("mblock-sat", "sat", "mblock", "Ted Mills: Tales From Nowhereland Sephirot", "Fri + Sat", "other", "Live show"),
+  w5("aro-sat", "sat", "aro", "Octo Herb Weekend: Orfeo and Numchucks", "", "dj", "DJs"),
+  w5("meow-sun", "sun", "meow", "Wellington Jazz Club: Liberty Swing Band", "", "band", "Jazz"),
+  w5("moon-sun", "sun", "moon", "Songwriters Showcase #118", "Scott Broadley, James Fisk and Hihi and the Stitchbirds", "band", "Songwriters"),
+  w5("rogue-sun", "sun", "rogue", "Sunday Jazz", "Bryn Van Vliet", "band", "Jazz"),
+  w5("uc-sun", "sun", "uc", "Alexander: A Seagull Over Rakiura", "", "other", "Performance"),
+  w5("fringe-sun", "sun", "fringe", "Dope As Sunday Comedy", "", "other", "Comedy"),
+  rad("mouth-sun", "sun", "mouth", "Archive Replays", "", "10:00 PM", "10 PM to 4:59 AM", { blurb: "Listen at mouthfull.live" }),
+  rad("ra-soul", "sun", "wam", "The Soul Affair", "RadioActive FM 88.6", "7:00 PM", "7 PM"),
+  rad("ra-africa", "sun", "wam", "Africa Is Not A Country", "RadioActive FM 88.6", "9:00 PM", "9 PM"),
+  w5("bike-sun", "sun", "bikesh", "The World is Against You", "Free, all ages", "band", "Live music", { entry: "free", start: "Free \xB7 all ages" }),
+  w5("teohinga-sun", "sun", "teohinga", "Youth Ball", "Ages 16 to 21. Live music + themed dress", "band", "Live music \xB7 All ages"),
+  w5("stpw-sun", "sun", "stpw", "Pipe Band Celtic Concert", "", "band", "Celtic \xB7 Pipe band"),
+  w5("hilltop-sun", "sun", "hilltop", "Ali Whitton And The Lost Birds", "", "band", "Live music"),
+  w5("stph-sun", "sun", "stph", "Arahina Mai Tour", "Hine + Jullekke + Casual Healing", "band", "Live music"),
+  w5("erskine-sun", "sun", "erskine", "Deep Listening Soundbath with Erika Grant", "", "other", "Soundbath", { time: "2:00 PM", start: "2 to 4 PM" }),
+  w5("aro-sun", "sun", "aro", "Octo Herb Weekend: Douglas", "", "dj", "DJs"),
+  w5("sf-mon", "mon", "sf", "The Reytons", "Casey Lowery, The Splinters", "band", "Live music"),
+  w5("moon-mon", "mon", "moon", "Moon Quiz", "Hosted by Young Gho$t", "other", "Quiz"),
+  w5("fringe-mon", "mon", "fringe", "Raw Meat Monday", "", "other", "Comedy"),
+  rad("ra-teao", "mon", "wam", "Te \u0100o Tech", "RadioActive FM 88.6", "7:00 PM", "7 PM"),
+  rad("ra-indie", "mon", "wam", "The Indie Show", "RadioActive FM 88.6", "9:00 PM", "9 PM"),
+  w5("sf-tue", "tue", "sf", "Show Me The Body", "w/ Evanora", "band", "Hardcore \xB7 Live music"),
+  w5("mn-tue", "tue", "mn", "Bilmuri", "w/ HAAST HUNTER", "band", "Live music"),
+  rad("ra-nzmusic", "tue", "wam", "NZ Music Show", "RadioActive FM 88.6", "7:00 PM", "7 PM"),
+  rad("ra-across", "tue", "wam", "Across the Board", "RadioActive FM 88.6", "9:00 PM", "9 PM")
+];
+GUIDE5.forEach((g) => {
+  const r = GV[Object.keys(GV).find((k) => GV[k].name === g.name)].ref;
+  const p = fixPos(r);
+  if (p) MAP.pos[g.id] = p;
+});
 ["utr-ska", "utr-carli", "utr-nicholas"].forEach((id) => {
   MAP.pos[id] = GV.moon.ref;
 });
@@ -631,6 +755,46 @@ const DUN_GIGS = [
   dg("pl-bog-1117", "2026-11-17", "bog", "Open Mic", "", "other", "Open mic", { start: "8 PM", time: "8:00 PM" }),
   dg("pl-inch-1117", "2026-11-17", "inch", "Open Mic", "", "other", "Open mic")
 ];
+Object.assign(DV, {
+  rukutia: { name: "Te Whare o Rukutia", street: "Dunedin", p: null, u: DUN_PLAN, s: "The Plan gig guide" },
+  glen: { name: "Glenfalloch Cafe", street: "Dunedin", p: null, u: DUN_PLAN, s: "The Plan gig guide" },
+  adjo: { name: "ADJO", street: "Dunedin", p: null, u: DUN_PLAN, s: "The Plan gig guide" },
+  r1: { name: "Radio One 91FM", street: "On air", p: null, u: DUN_PLAN, s: "The Plan gig guide" },
+  dnis: { name: "Dunedin North Intermediate School", street: "Dunedin North", p: null, u: DUN_PLAN, s: "The Plan gig guide" }
+});
+const dp = (id, date, v, act, w, kind, genre, o = {}) => dg("pl-" + id, date, v, act, w, kind, genre, o);
+DUN_GIGS.push(
+  dp("crown-1204", "2026-12-04", "crown", "Ghost Bells", "Blithenian Mysteries, Sewage", "band", "Live music"),
+  dp("pearl-1203", "2026-12-03", "pearl", "DJ The Yemenite", "", "dj", "DJ set"),
+  dp("pearl-1205", "2026-12-05", "pearl", "Negative Space Festival II", "Actual, Carcass Lotery, DB Deathblast, Digital Racoon, Euthanasia Rack, Goose b2b Grella, Sarah G, Scapegrace, Wally Funk", "band", "Festival \xB7 Heavy \xB7 Electronic"),
+  dp("yours-1202", "2026-12-02", "yours", "Bake", "", "other", "Bake"),
+  dp("yours-1204", "2026-12-04", "yours", "Bake", "", "other", "Bake"),
+  dp("yours-1205", "2026-12-05", "yours", "Cringe Fest", "", "band", "Live music"),
+  dp("yours-1206", "2026-12-06", "yours", "Lucky Pot Luck + Gig", "", "band", "Live music"),
+  dp("rukutia-1205", "2026-12-05", "rukutia", "Stitched Up", "Sick Of You!, Closing Distance, Fastplant, Strap", "band", "Punk \xB7 Hardcore", { start: "6 PM \xB7 all ages \xB7 no drugs, no alcohol", time: "6:00 PM" }),
+  dp("inch-1202", "2026-12-02", "inch", "Weekly Wednesday Comedy", "", "other", "Comedy"),
+  dp("inch-1208", "2026-12-08", "inch", "Open Mic", "", "other", "Open mic"),
+  dp("folk-1206", "2026-12-06", "folk", "Bob McNeill", "Songs paint vivid pictures of the moments of decision in people\u2019s lives", "band", "Folk"),
+  dp("social-1203", "2026-12-03", "social", "Liam Boyne", "3AM", "band", "Live music"),
+  dp("social-1204", "2026-12-04", "social", "The Stephen Young Band", "R&D", "band", "Live music"),
+  dp("r1-1202", "2026-12-02", "r1", "Deep Dive w/ Ruby + Jules", "Radio One 91FM", "other", "Radio show", { start: "7 PM", time: "7:00 PM" }),
+  dp("r1-1203", "2026-12-03", "r1", "Live to Air: Horn", "Radio One 91FM", "band", "Radio session", { start: "4:05 PM", time: "4:05 PM" }),
+  dp("r1-1204", "2026-12-04", "r1", "Outer Space w/ Doll", "Radio One 91FM", "other", "Radio show", { start: "11 AM", time: "11:00 AM" }),
+  dp("r1-1205", "2026-12-05", "r1", "The Sat Night Carnival w/ Lochlan", "Radio One 91FM", "other", "Radio show", { start: "7 PM", time: "7:00 PM" }),
+  dp("r1-1206", "2026-12-06", "r1", "Losing My Edge w/ Aaron Hawkins", "Radio One 91FM", "other", "Radio show", { start: "4 PM", time: "4:00 PM" }),
+  dp("r1-1207", "2026-12-07", "r1", "The A&P Show w/ AlleTHEanna + P Dizzle", "Radio One 91FM", "other", "Radio show", { start: "11 AM", time: "11:00 AM" }),
+  dp("r1-1208", "2026-12-08", "r1", "Tonsillitis w/ Eve", "Radio One 91FM", "other", "Radio show", { start: "2 PM", time: "2:00 PM" }),
+  dp("adjo-1202", "2026-12-02", "adjo", "Burger + Pub Quiz", "", "other", "Quiz"),
+  dp("relics-1203", "2026-12-03", "relics", "Deaf Racoon", "", "band", "Live music", { start: "5 PM", time: "5:00 PM" }),
+  dp("pequeno-1203", "2026-12-03", "pequeno", "Jazz Night", "", "band", "Jazz"),
+  dp("rukutia-1204", "2026-12-04", "rukutia", "Walkin Down Princes Street: DJC End of Year Jam Session", "", "band", "Jam session"),
+  dp("glen-1204", "2026-12-04", "glen", "Michelle Beck", "", "band", "Live music", { start: "5 PM", time: "5:00 PM" }),
+  dp("dnis-1204", "2026-12-04", "dnis", "Summer In The Valley", "", "other", "Community event"),
+  dp("regent-1206b", "2026-12-06", "regent", "Taylor Swift tribute", "", "band", "Tribute show", { start: "2 PM", time: "2:00 PM" }),
+  dp("loft-1206", "2026-12-06", "loft", "Jazz Loft: Mix Tape Choir, Wolken play Jazz Standards", "", "band", "Jazz", { start: "4:30 PM", time: "4:30 PM" }),
+  dp("albar-1208", "2026-12-08", "albar", "Celtic Jam", "", "band", "Celtic \xB7 Jam"),
+  dp("bog-1208", "2026-12-08", "bog", "Open Mic", "", "other", "Open mic", { start: "8 to 11 PM", time: "8:00 PM" })
+);
 const CD_STAGES = {
   cd1: { name: "Ng\u0101 Toi o Te Aro Stage", street: "Manners St / Cuba St", ref: [836, 234] },
   cd2: { name: "Te Aro Park", street: "Cuba St", ref: [725, 205] },
@@ -1111,13 +1275,13 @@ function CdPoiLayer({ k, kmin }) {
 const actKey = (a) => String(a || "").toLowerCase().replace(/&/g, "and").replace(/^the /, "").replace(/[^a-z0-9]/g, "");
 const REAL_ACTS = (() => {
   const m = {};
-  [...REAL, ...GUIDE, ...GUIDE2, ...GUIDE3, ...GUIDE4, ...EVENTS, EA_GIG, ...DUN_GIGS].forEach((x) => {
+  [...REAL, ...GUIDE, ...GUIDE2, ...GUIDE3, ...GUIDE4, ...GUIDE5, ...EVENTS, EA_GIG, ...DUN_GIGS].forEach((x) => {
     const kk = actKey(x && x.act);
     if (x && x.act && x.kind !== "bar" && !m[kk]) m[kk] = BIOS[x.id] && !x.blurb ? { ...x, blurb: BIOS[x.id] } : x;
   });
   return m;
 })();
-const SEED = (FEST ? [...CUBA] : [SAMPLE_RAW[0], ...REAL, ...GUIDE, ...GUIDE2, ...GUIDE3, ...GUIDE4, ...EVENTS, EA_GIG, ...OSM_VENUES, ...KEBAB_SHOPS, ...DUN_GIGS, ...DUN_BARS]).map((v) => BIOS[v.id] && !v.blurb ? { ...v, blurb: BIOS[v.id] } : v).map((v) => MAP.pos[v.id] ? { ...v, x: MAP.pos[v.id][0], y: MAP.pos[v.id][1] } : v).map((v) => REEL_FOR[v.id] != null ? { ...v, reel: REELS[REEL_FOR[v.id]] } : v).map((v) => REELS_BY[v.id] ? { ...v, reels: REELS_BY[v.id].map((n) => REELS[n]) } : v).map((v) => FEST && v.id.startsWith("g-cd-") && REAL_ACTS[actKey(v.act)] && REAL_ACTS[actKey(v.act)].genre ? { ...v, genre: REAL_ACTS[actKey(v.act)].genre } : v);
+const SEED = (FEST ? [...CUBA] : [SAMPLE_RAW[0], ...REAL, ...GUIDE, ...GUIDE2, ...GUIDE3, ...GUIDE4, ...GUIDE5, ...EVENTS, EA_GIG, ...OSM_VENUES, ...KEBAB_SHOPS, ...DUN_GIGS, ...DUN_BARS]).map((v) => BIOS[v.id] && !v.blurb ? { ...v, blurb: BIOS[v.id] } : v).map((v) => MAP.pos[v.id] ? { ...v, x: MAP.pos[v.id][0], y: MAP.pos[v.id][1] } : v).map((v) => REEL_FOR[v.id] != null ? { ...v, reel: REELS[REEL_FOR[v.id]] } : v).map((v) => REELS_BY[v.id] ? { ...v, reels: REELS_BY[v.id].map((n) => REELS[n]) } : v).map((v) => FEST && v.id.startsWith("g-cd-") && REAL_ACTS[actKey(v.act)] && REAL_ACTS[actKey(v.act)].genre ? { ...v, genre: REAL_ACTS[actKey(v.act)].genre } : v);
 const TASTES = [
   { id: "indie", label: "Indie & Alt-Rock" },
   { id: "punk", label: "Punk & Hardcore" },
