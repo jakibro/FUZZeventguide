@@ -3028,7 +3028,7 @@ function StreetMap({ venues, isVisible, selectedId, onSelect, onHeatTap, heatOn,
       const sx = v.x * k + tx, sy = v.y * k + ty;
       if ((!inView(sx, sy) || !isVisible(v)) && v.id !== selectedId && !(route && route.some((q) => q.id === v.id))) return null;
       return /* @__PURE__ */ React.createElement(Pin, { key: v.id, v, wx: v.x, wy: v.y, k, following: !v.osm && !v.sample && !!v.act && v.kind !== "bar" && isFollowing(v.act), selected: v.id === selectedId, fav: favs.has(v.id), hot: level(hAt(v, timeIdx)).k === "hot", scale: 0.62 + 0.38 * zs, onSelect });
-    }), FEST && /* @__PURE__ */ React.createElement(CdPoiLayer, { k, kmin: fit(size.w, size.h).k * 1.6 }), !FEST && city === "wlg" && k >= 0.012 && /* @__PURE__ */ React.createElement(CdHubPin, { k }), onSets && k >= 0.012 && city === "wlg" && SETS_LOC.map((l) => {
+    }), FEST && /* @__PURE__ */ React.createElement(CdPoiLayer, { k, kmin: fit(size.w, size.h).k * 1.6 }), onSets && k >= 0.012 && city === "wlg" && SETS_LOC.map((l) => {
       const sx = l.x * k + tx, sy = l.y * k + ty;
       if (!inView(sx, sy)) return null;
       return /* @__PURE__ */ React.createElement("g", { key: l.id, className: "pin", role: "button", tabIndex: 0, "aria-label": "SETS earplug stockist, " + l.area + " (sample)", onClick: () => onSets(l.id), onKeyDown: (e) => {
