@@ -1579,7 +1579,7 @@ function SocialRow({ v, keys }) {
   const all = [["spotify", "Spotify", "#1DB954", "#06210F"], ["ig", "Instagram", "linear-gradient(135deg,#A8123C,#F27A1A)", "#fff"], ["fb", "Facebook", "#1877F2", "#fff"], ["apple", "Apple Music", "#FA243C", "#fff"]];
   const items = all.filter(([k]) => (!keys || keys.includes(k)) && v[k] && /^https:\/\//.test(v[k]));
   if (!items.length) return null;
-  return /* @__PURE__ */ React.createElement("div", { className: "flex items-center flex-wrap gap-y-2 mt-2.5" }, items.map(([k, l, bg, fg], i) => /* @__PURE__ */ React.createElement(React.Fragment, { key: k }, i > 0 && /* @__PURE__ */ React.createElement("span", { "aria-hidden": "true", className: "font-display font-extrabold text-[18px] px-1.5", style: { background: "linear-gradient(135deg,#FFD84A,#FF8A1F,#E5254A,#7C3AED)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" } }, "Z"), /* @__PURE__ */ React.createElement("a", { href: v[k], target: "_blank", rel: "noopener noreferrer", className: "h-10 px-3.5 rounded-full inline-flex items-center justify-center text-[13px] font-bold", style: { background: bg, color: fg } }, l))));
+  return /* @__PURE__ */ React.createElement("div", { className: "flex items-center flex-wrap gap-2 mt-2.5" }, items.map(([k, l, bg, fg], i) => /* @__PURE__ */ React.createElement(React.Fragment, { key: k }, /* @__PURE__ */ React.createElement("a", { href: v[k], target: "_blank", rel: "noopener noreferrer", className: "h-10 px-3.5 rounded-full inline-flex items-center justify-center text-[13px] font-bold", style: { background: bg, color: fg } }, l))));
 }
 function ShareBtn({ v, size = 40 }) {
   const [done, setDone] = useState(false);
