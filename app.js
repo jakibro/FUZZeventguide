@@ -2746,10 +2746,7 @@ function StreetMap({ venues, isVisible, selectedId, onSelect, onHeatTap, heatOn,
       setView(viewRef.current);
     });
   };
-  const [me, setMe] = useState(() => {
-    const q = fromLL(-41.3196, 174.7952);
-    return { x: q.x, y: q.y, acc: 55 };
-  });
+  const [me, setMe] = useState(null);
   const [locMsg, setLocMsg] = useState("");
   const watchId = useRef(null);
   const msgT = useRef(null);
@@ -2791,13 +2788,17 @@ function StreetMap({ venues, isVisible, selectedId, onSelect, onHeatTap, heatOn,
       const p = fromLL(pos.coords.latitude, pos.coords.longitude);
       const m = { x: p.x, y: p.y, acc: pos.coords.accuracy || 30 };
       setMe(m);
-      if (first) fly(m);
+      if (first) {
+        if (Math.hypot(p.x, p.y) > 4e4) flash("You are outside this map (Wellington). Your dot will show when you are in town.");
+        else fly(m);
+      }
     };
     if (me) {
       fly(me);
       return;
     }
     flash("Finding you\u2026");
+    setTimeout(() => setLocMsg((m) => m === "Finding you\u2026" ? "" : m), 16e3);
     try {
       geo.getCurrentPosition(
         (pos) => {
@@ -2809,8 +2810,8 @@ function StreetMap({ venues, isVisible, selectedId, onSelect, onHeatTap, heatOn,
           } catch (e) {
           }
         },
-        () => flash("Location is blocked here. It works once the app is on your home screen."),
-        { enableHighAccuracy: true, timeout: 1e4, maximumAge: 15e3 }
+        (err) => flash(err && err.code === 1 ? "Location is off for FUZZ. Allow it in your browser or phone settings, then tap again." : err && err.code === 3 ? "Could not get a fix in time. Try again, ideally outside." : "Location is blocked in this preview. It works in the installed app."),
+        { enableHighAccuracy: true, timeout: 15e3, maximumAge: 15e3 }
       );
     } catch (e) {
       flash("Location is not available here");
