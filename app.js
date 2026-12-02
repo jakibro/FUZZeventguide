@@ -1273,6 +1273,15 @@ function CdPoiLayer({ k, kmin }) {
   })());
 }
 const actKey = (a) => String(a || "").toLowerCase().replace(/&/g, "and").replace(/^the /, "").replace(/[^a-z0-9]/g, "");
+try {
+  if (/github\.io$/.test(location.hostname)) {
+    const UI = { "utr-negative": "100445-996388.jpg", "utr-terror": "105305-246308.jpg", "utr-mortiis": "102932-339058.jpg", "utr-moneysock": "105494-836260.jpg", "utr-freakshow": "105509-849052.jpeg", "utr-delphine": "105308-36165.jpg", "utr-ska": "105444-550234.jpg", "utr-arturo": "105485-496534.jpg", "utr-flowering": "105094-241130.jpeg", "utr-carli": "105002-380890.jpg", "utr-deceits": "decietsPoster2026.jpg", "utr-nicholas": "104452-612582.jpg", "g-w3-utr-ardon": "105154-423195.jpg", "g-w3-utr-movement": "105177-477086.jpg", "g-w3-utr-homeless": "105155-564903.jpg", "g-w3-utr-cookie": "105736-410114.jpg", "g-w3-utr-timeline": "105515-998911.jpg" };
+    [...REAL, ...GUIDE3].forEach((g) => {
+      if (UI[g.id] && !g.cover) g.cover = "https://www.undertheradar.co.nz/images/showImages/" + UI[g.id];
+    });
+  }
+} catch (e) {
+}
 const REAL_ACTS = (() => {
   const m = {};
   [...REAL, ...GUIDE, ...GUIDE2, ...GUIDE3, ...GUIDE4, ...GUIDE5, ...EVENTS, EA_GIG, ...DUN_GIGS].forEach((x) => {
