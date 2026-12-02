@@ -2512,6 +2512,26 @@ function GenreTree({ venues, picked, setPicked, inline }) {
     return c;
   }, [venues]);
   const box = (state, sz = 18) => /* @__PURE__ */ React.createElement("span", { className: "grid place-items-center flex-none", style: { width: sz, height: sz, borderRadius: 4, border: "1.5px solid " + (state ? "#E5254A" : "rgba(255,255,255,.4)"), background: state ? "#E5254A" : "transparent", color: "#fff", fontSize: 12, fontWeight: 800, lineHeight: 1 } }, state === "all" ? /* @__PURE__ */ React.createElement(IconCheck, { size: sz - 5 }) : state === "some" ? "\u2013" : null);
+  if (inline) {
+    const rowB = (on) => ({ background: on ? "linear-gradient(#0C0C12,#0C0C12) padding-box, " + FS_GRAD + " border-box" : "linear-gradient(#0E0E14,#0E0E14) padding-box, linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.08)) border-box", border: "1.5px solid transparent", borderRadius: 16 });
+    const act = (fn) => ({ role: "button", tabIndex: 0, onClick: fn, onKeyDown: (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        fn();
+      }
+    } });
+    return /* @__PURE__ */ React.createElement("div", { role: "tree", "aria-label": "Genre", className: "flex flex-col gap-2" }, picked.length > 0 && /* @__PURE__ */ React.createElement("div", { ...act(() => setPicked(picked, false)), className: "flex items-center justify-center h-8 font-display font-extrabold uppercase", style: { borderRadius: 999, fontSize: 12, border: "1.5px solid rgba(255,255,255,.3)", color: "#fff" } }, "Clear ", picked.length, " picked"), GENRE_TREE.map((u) => {
+      const keys = u.subs.map((x) => x[0]);
+      const n = keys.filter((x) => picked.includes(x)).length;
+      const all = n === keys.length, some = n > 0 && !all;
+      const total = keys.reduce((q, x) => q + (counts[x] || 0), 0);
+      const ex = !!open[u.k];
+      return /* @__PURE__ */ React.createElement("div", { key: u.k, role: "treeitem", "aria-expanded": ex }, /* @__PURE__ */ React.createElement("div", { className: "flex items-center gap-2 px-3.5", style: { ...rowB(all || some), minHeight: 44, borderBottomLeftRadius: ex ? 6 : 16, borderBottomRightRadius: ex ? 6 : 16 } }, /* @__PURE__ */ React.createElement("div", { ...act(() => setPicked(keys, !all)), "aria-label": "Select all " + u.l, className: "flex items-center gap-2 flex-1 min-w-0 h-11" }, /* @__PURE__ */ React.createElement("span", { className: "font-display font-extrabold uppercase truncate", style: { fontSize: 14, letterSpacing: ".02em", color: all || some ? "#fff" : "rgba(255,255,255,.6)" } }, u.l), total > 0 && /* @__PURE__ */ React.createElement("span", { className: "text-[11.5px] font-bold flex-none", style: { color: "#FF8A5C" } }, total)), /* @__PURE__ */ React.createElement("div", { ...act(() => setOpen((o) => ({ ...o, [u.k]: !o[u.k] }))), "aria-label": (ex ? "Hide " : "Show ") + u.l + " subgenres", className: "w-8 h-8 grid place-items-center", style: { transform: ex ? "none" : "rotate(-90deg)", transition: "transform .2s" } }, /* @__PURE__ */ React.createElement("svg", { width: "18", height: "18", viewBox: "0 0 24 24", fill: "none", stroke: "#fff", strokeWidth: "2.6", strokeLinecap: "round", strokeLinejoin: "round" }, /* @__PURE__ */ React.createElement("path", { d: "M6 9l6 6 6-6" }))), /* @__PURE__ */ React.createElement("div", { ...act(() => setPicked(keys, !all)), "aria-label": "Toggle " + u.l }, /* @__PURE__ */ React.createElement(FsBox, { on: all, part: some }))), ex && /* @__PURE__ */ React.createElement("div", { className: "flex flex-col gap-1.5 mt-1.5 pl-9 pr-0.5" }, u.subs.map(([k, l]) => {
+        const on = picked.includes(k);
+        return /* @__PURE__ */ React.createElement("div", { key: k, ...act(() => setPicked([k], !on)), role: "checkbox", "aria-checked": on, className: "flex items-center gap-2 px-4", style: { minHeight: 38, background: "rgba(255,255,255,.06)", border: "1px solid rgba(255,255,255,.12)", borderRadius: 14 } }, /* @__PURE__ */ React.createElement("span", { className: "flex-1 font-display font-extrabold uppercase", style: { fontSize: 13, color: on ? "#fff" : "rgba(255,255,255,.6)" } }, l), counts[k] > 0 && /* @__PURE__ */ React.createElement("span", { className: "text-[11px] font-bold", style: { color: "#FF8A5C" } }, counts[k]), /* @__PURE__ */ React.createElement(FsBox, { on }));
+      })));
+    }));
+  }
   return /* @__PURE__ */ React.createElement("ul", { role: "tree", "aria-label": "Genre", className: inline ? "" : "absolute left-0 right-0", style: inline ? { background: "rgba(255,255,255,.04)", border: "1px solid rgba(255,255,255,.12)", borderRadius: 16, overflow: "hidden" } : { top: "100%", marginTop: 6, zIndex: 40, background: "linear-gradient(160deg,#3A0F2E,#231040)", border: "1px solid rgba(255,140,170,.34)", borderRadius: 10, boxShadow: "0 14px 34px rgba(0,0,0,.45)", overflowY: "auto", maxHeight: "min(60dvh, 470px)" } }, picked.length > 0 && /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("button", { type: "button", onClick: () => setPicked(picked, false), className: "w-full h-9 px-3.5 text-left text-[12.5px] font-bold", style: { color: "#E5254A", background: "rgba(179,23,58,.07)" } }, "Clear ", picked.length, " picked")), GENRE_TREE.map((u, i) => {
     const keys = u.subs.map((x) => x[0]);
     const n = keys.filter((x) => picked.includes(x)).length;
