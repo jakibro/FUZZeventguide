@@ -7515,4 +7515,81 @@ function App() {
     }, className: "flex-1 h-9 text-[12.5px] font-bold", style: on ? { background: "#16120E", color: "#F6F0E2" } : void 0 }, l);
   })), /* @__PURE__ */ React.createElement(BrandSwitch, null), /* @__PURE__ */ React.createElement("p", { className: "text-[12px] mt-3 mb-2", style: { color: "#6A6050" } }, "Only you see this. View the app as:"), /* @__PURE__ */ React.createElement(DemoSwitcher, { acct, setAcct, venues: baseVenues, say }))))));
 }
-ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(App, null));
+const STORE_RE = /^(nm_|fuzz_)/, STORE_SKIP = /^(fuzz_art_v1|fuzz_boot|fuzz_seed)$/;
+const idbOpen = () => new Promise((res, rej) => {
+  try {
+    const r = indexedDB.open("fuzz-store", 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("kv");
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  } catch (e) {
+    rej(e);
+  }
+});
+const idbGet = (db) => new Promise((res) => {
+  try {
+    const q = db.transaction("kv").objectStore("kv").get("all");
+    q.onsuccess = () => res(q.result || null);
+    q.onerror = () => res(null);
+  } catch (e) {
+    res(null);
+  }
+});
+const idbSet = (db, v) => {
+  try {
+    db.transaction("kv", "readwrite").objectStore("kv").put(v, "all");
+  } catch (e) {
+  }
+};
+const snapStore = () => {
+  const o = {};
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (STORE_RE.test(k) && !STORE_SKIP.test(k)) o[k] = localStorage.getItem(k);
+    }
+  } catch (e) {
+  }
+  return o;
+};
+async function bootStore() {
+  try {
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+  } catch (e) {
+  }
+  let db = null;
+  try {
+    db = await idbOpen();
+    let first = false;
+    try {
+      first = localStorage.getItem("fuzz_boot") !== "1";
+    } catch (e) {
+    }
+    if (first) {
+      const saved = await idbGet(db);
+      if (saved) {
+        Object.keys(saved).forEach((k) => {
+          try {
+            if (localStorage.getItem(k) == null) localStorage.setItem(k, saved[k]);
+          } catch (e) {
+          }
+        });
+      }
+      try {
+        localStorage.setItem("fuzz_boot", "1");
+      } catch (e) {
+      }
+    }
+    let last = JSON.stringify(snapStore());
+    setInterval(() => {
+      const s = JSON.stringify(snapStore());
+      if (s !== last) {
+        last = s;
+        idbSet(db, JSON.parse(s));
+      }
+    }, 2e3);
+    idbSet(db, JSON.parse(last));
+  } catch (e) {
+  }
+}
+bootStore().then(() => ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(App, null)), () => ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(App, null)));
