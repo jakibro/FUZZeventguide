@@ -2888,12 +2888,12 @@ function StreetMap({ venues, isVisible, selectedId, onSelect, onHeatTap, heatOn,
       const vx02 = -tx2 / k2, vx12 = (w - tx2) / k2, vy02 = -ty2 / k2, vy12 = (h - ty2) / k2;
       const g0 = glowRef.current;
       if (g0 && g0.k && Math.abs(g0.k / k2 - 1) < 1e-3) {
-        const sx = (vx12 - vx02) * 0.3, sy = (vy12 - vy02) * 0.3;
+        const sx = (vx12 - vx02) * 0.5, sy = (vy12 - vy02) * 0.5;
         if (vx02 - sx > g0.x && vx12 + sx < g0.x + g0.w && vy02 - sy > g0.y && vy12 + sy < g0.y + g0.h) return;
       }
-      const PRE = 0.5, mx = (vx12 - vx02) * PRE, my = (vy12 - vy02) * PRE;
+      const PRE = 0.9, mx = (vx12 - vx02) * PRE, my = (vy12 - vy02) * PRE;
       const px = (vx12 - vx02 + 2 * mx) * k2 * (vy12 - vy02 + 2 * my) * k2;
-      const budget = 6e6;
+      const budget = 12e6;
       if (px * dpr * dpr > budget) dpr = Math.max(1, Math.sqrt(budget / px));
       const r = [vx02 - mx, vy02 - my, vx12 + mx, vy12 + my];
       const inWL = vx02 > WL_BOX[0] && vx12 < WL_BOX[2] && vy02 > WL_BOX[1] && vy12 < WL_BOX[3];
