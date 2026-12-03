@@ -4122,6 +4122,12 @@ function MapTab(p) {
   const prof = !!sel && sel.kind !== "bar" && !stg;
   const [listOpen, setListOpen] = useState(false);
   useEffect(() => {
+    window.dispatchEvent(new CustomEvent("fuzz:liststate", { detail: listOpen }));
+    return () => {
+      if (listOpen) window.dispatchEvent(new CustomEvent("fuzz:liststate", { detail: false }));
+    };
+  }, [listOpen]);
+  useEffect(() => {
     const on = () => setListOpen((o) => !o);
     const off = () => setListOpen(false);
     window.addEventListener("fuzz:list", on);
@@ -6609,6 +6615,12 @@ async function packArtist(a) {
 }
 function App() {
   const [tab, setTab0] = useState("map");
+  const [navList, setNavList] = useState(false);
+  useEffect(() => {
+    const on = (e) => setNavList(!!e.detail);
+    window.addEventListener("fuzz:liststate", on);
+    return () => window.removeEventListener("fuzz:liststate", on);
+  }, []);
   const setTab = (t) => setTab0(FUTURE || LAUNCH_TABS.includes(t) ? t : "map");
   useEffect(() => {
     try {
@@ -7308,14 +7320,17 @@ function App() {
       now
     }
   ), tab === "foryou" && /* @__PURE__ */ React.createElement(ForYouTab, { city, setCity, attended, goMap: () => setTab("map"), showSamples, setShowSamples, venues: venues.filter((x) => !x.awaiting && !x.unconfirmed), timeIdx, tastes, setTastes, favs, toggleFav, openOnMap, say, live, report, canWrite, now }), tab === "scene" && /* @__PURE__ */ React.createElement(SceneTab, { venues, favs, toggleFav, timeIdx, setTimeIdx, openOnMap, goMap: () => setTab("map"), city, say }), tab === "mix" && /* @__PURE__ */ React.createElement(MixPlayer, { embedded: true, tracks: mixTracks, onClose: () => setTab("map"), openOnMap, say }), tab === "drop" && /* @__PURE__ */ React.createElement(ProfileTab, { openDemo: () => setDemoOpen(true), orgs, saveOrg, flags, resolveFlag, editGig, setAcct, acct, openAcct: () => setAcctOpen(true), approveGig, declineGig, setTickets, report, openOnMap, verified, setVerifiedFor, onDrop: drop, venues, say, artist, artists, aIdx: ai, setAIdx, addArtist, saveArtist, isArtist, setIsArtist, favs, toggleFav, tickets, attended, myDrops, me, setMe, notes, setNotes }), toast && /* @__PURE__ */ React.createElement("div", { role: "status", className: "glass rounded-full px-4 h-10 inline-flex items-center text-[13px] font-medium absolute left-1/2 z-50 rise whitespace-nowrap max-w-[92%]", style: { bottom: 86, transform: "translateX(-50%)" } }, toast), /* @__PURE__ */ React.createElement("nav", { "aria-label": "FUZZ", className: "t-dark grid px-2 pt-1.5 z-20 absolute left-0 right-0 bottom-0", style: { gridTemplateColumns: `repeat(${NAV_ITEMS.length}, minmax(0, 1fr))`, paddingBottom: "max(8px, env(safe-area-inset-bottom, 0px))", background: "linear-gradient(135deg, rgba(122,16,54,.34), rgba(66,24,112,.32))", WebkitBackdropFilter: "blur(18px) saturate(150%)", backdropFilter: "blur(18px) saturate(150%)", borderTop: "1px solid rgba(255,140,170,.34)", boxShadow: "0 -8px 28px rgba(40,6,40,.4)" } }, NAV_ITEMS.map((it) => {
-    if (it.act) return /* @__PURE__ */ React.createElement("button", { key: it.act, type: "button", onClick: () => {
-      const fire = () => window.dispatchEvent(new Event("fuzz:" + it.act));
-      if (tab !== "map") {
-        setTab("map");
-        setTimeout(fire, 300);
-      } else fire();
-    }, "aria-label": it.full, className: "relative flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl min-h-[50px]", style: { color: "var(--ink)" } }, /* @__PURE__ */ React.createElement(it.Icon, { size: 25, sw: 1.9 }));
-    const { id, label, full, Icon } = it, on = tab === id;
+    if (it.act) {
+      const lon = navList && tab === "map";
+      return /* @__PURE__ */ React.createElement("button", { key: it.act, type: "button", "aria-current": lon ? "page" : void 0, onClick: () => {
+        const fire = () => window.dispatchEvent(new Event("fuzz:" + it.act));
+        if (tab !== "map") {
+          setTab("map");
+          setTimeout(fire, 300);
+        } else fire();
+      }, "aria-label": it.full, className: "relative flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl min-h-[50px]", style: { color: lon ? "#FF6B8A" : "var(--ink)" } }, /* @__PURE__ */ React.createElement(it.Icon, { size: lon ? 27 : 25, sw: 1.9 }), lon && /* @__PURE__ */ React.createElement("span", { className: "text-[13px] font-semibold leading-none" }, it.label));
+    }
+    const { id, label, full, Icon } = it, on = tab === id && !(id === "map" && navList);
     return /* @__PURE__ */ React.createElement("button", { key: id, type: "button", onClick: () => {
       setTab(id);
       if (id === "map") window.dispatchEvent(new Event("fuzz:closelist"));
