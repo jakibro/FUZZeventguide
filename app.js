@@ -3628,11 +3628,14 @@ function DbMeter({ onLoud, bar }) {
   const [mode, setMode] = useState("mic");
   const [hint, setHint] = useState("");
   const ref = React.useRef({});
-  const stop = () => {
+  const stop = (keep) => {
     const r = ref.current;
     if (r.raf) cancelAnimationFrame(r.raf);
     if (r.demo) clearInterval(r.demo);
-    if (r.stream) r.stream.getTracks().forEach((t) => t.stop());
+    if (r.stream && keep !== true) {
+      r.stream.getTracks().forEach((t) => t.stop());
+      if (window.__fuzzMic === r.stream) window.__fuzzMic = null;
+    }
     if (r.ctx && r.ctx.state !== "closed") {
       try {
         r.ctx.close();
@@ -3642,8 +3645,31 @@ function DbMeter({ onLoud, bar }) {
     ref.current = {};
   };
   useEffect(() => {
-    start();
-    return stop;
+    let dead = false;
+    (async () => {
+      let ok = false;
+      try {
+        if (window.__fuzzMic && window.__fuzzMic.active) ok = true;
+        else if (localStorage.getItem("fuzz_mic") === "1") {
+          if (navigator.permissions && navigator.permissions.query) {
+            try {
+              ok = (await navigator.permissions.query({ name: "microphone" })).state === "granted";
+            } catch (e) {
+              ok = true;
+            }
+          } else ok = true;
+        }
+      } catch (e) {
+        ok = false;
+      }
+      if (dead) return;
+      if (ok) start();
+      else setOn(false);
+    })();
+    return () => {
+      dead = true;
+      stop(true);
+    };
   }, []);
   const loudSince = React.useRef(0);
   useEffect(() => {
@@ -3675,7 +3701,21 @@ function DbMeter({ onLoud, bar }) {
     setHint("");
     try {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error("no mic");
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+      let stream = window.__fuzzMic && window.__fuzzMic.active ? window.__fuzzMic : null;
+      if (!stream) {
+        stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+        window.__fuzzMic = stream;
+      }
+      try {
+        localStorage.setItem("fuzz_mic", "1");
+      } catch (e) {
+      }
+      try {
+        stream.getAudioTracks().forEach((k) => {
+          k.enabled = true;
+        });
+      } catch (e) {
+      }
       const Ctx = window.AudioContext || window.webkitAudioContext;
       const ctx = new Ctx();
       const an = ctx.createAnalyser();
@@ -3705,7 +3745,13 @@ function DbMeter({ onLoud, bar }) {
   };
   const toggle = () => {
     if (on) {
-      stop();
+      try {
+        if (ref.current.stream) ref.current.stream.getAudioTracks().forEach((k) => {
+          k.enabled = false;
+        });
+      } catch (e) {
+      }
+      stop(true);
       setOn(false);
     } else start();
   };
