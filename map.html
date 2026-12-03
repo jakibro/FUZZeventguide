@@ -142,6 +142,7 @@
     ['pins', 'bars'].forEach(function (id) {
       map.on('click', id, function (e) {
         var p = e.features[0].properties, el = document.createElement('div'); el.className = 'pp';
+        if (p.act && p.kind !== 'bar') art(p.act, function (u) { if (!u) return; var im = new Image(); im.src = u; im.alt = ''; im.style.cssText = 'width:100%;height:120px;object-fit:cover;border-radius:10px;margin-bottom:8px'; el.insertBefore(im, el.firstChild); });
         var t = document.createElement('b'); t.textContent = p.act || p.name; el.appendChild(t);
         [p.act ? p.name : null, p.time || p.start, p.genre, p.with, p.street].forEach(function (s) { if (s) { var r = document.createElement('span'); r.textContent = s; el.appendChild(r); } });
         if (p.url && /^https?:\/\//.test(p.url)) { var a = document.createElement('a'); a.href = p.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Details'; el.appendChild(a); }
@@ -151,6 +152,15 @@
       map.on('mouseleave', id, function () { map.getCanvas().style.cursor = ''; });
     });
     refresh();
+  }
+  var artC = {}, norm = function (s) { return String(s || '').toLowerCase().replace(/&/g, 'and').replace(/^the\s+/, '').replace(/[^a-z0-9]+/g, ''); };
+  function art(name, cb) {
+    var k = norm(name); if (k in artC) return cb(artC[k]);
+    var fn = '__a' + Math.random().toString(36).slice(2), s = document.createElement('script');
+    window[fn] = function (r) { var h = ((r && r.results) || []).filter(function (x) { return norm(x.artistName) === k && x.artworkUrl100; })[0]; artC[k] = h ? h.artworkUrl100.replace(/\/\d+x\d+bb\./, '/600x600bb.') : null; s.remove(); delete window[fn]; cb(artC[k]); };
+    s.onerror = function () { s.remove(); cb(null); };
+    s.src = 'https://itunes.apple.com/search?media=music&entity=album&attribute=artistTerm&limit=8&country=NZ&term=' + encodeURIComponent(name) + '&callback=' + fn;
+    document.head.appendChild(s);
   }
   var loaded = false, pending = null;
   fetch('gigs.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) { gigs = j; if (loaded) addPins(); }).catch(function () { fail('Could not load gigs.json'); document.getElementById('count').textContent = 'No gigs loaded'; });
