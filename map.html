@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FUZZ map (vector test)</title>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<style>
+  :root { --pink:#FF2DAA; --org:#FF8A1F; --vio:#9B5CFF; --bg:#06080F; --ink:#fff; --mut:#9AA3B8; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); font:14px/1.35 Inter, system-ui, -apple-system, sans-serif; overflow:hidden; }
+  #map { position:absolute; inset:0; }
+  .top { position:absolute; left:0; right:0; top:0; z-index:5; padding: calc(env(safe-area-inset-top,0px) + 10px) 12px 0; display:flex; gap:8px; align-items:center; pointer-events:none; }
+  .top > * { pointer-events:auto; }
+  .logo { font-weight:900; letter-spacing:.12em; font-size:15px; line-height:.95; text-shadow:0 0 10px var(--pink); }
+  .chips { display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; }
+  .chip { flex:none; border:1.5px solid rgba(255,255,255,.28); background:rgba(8,10,18,.82); color:#fff; border-radius:999px; padding:7px 13px; font:600 13px Inter, system-ui, sans-serif; backdrop-filter: blur(6px); }
+  .chip.on { border-color:var(--pink); box-shadow:0 0 12px rgba(255,45,170,.55); }
+  .bottom { position:absolute; left:0; right:0; bottom:0; z-index:5; padding:10px 0 calc(env(safe-area-inset-bottom,0px) + 10px); background:linear-gradient(to top, rgba(6,8,15,.96) 55%, rgba(6,8,15,0)); }
+  .days { display:flex; gap:6px; overflow-x:auto; padding:0 12px; scrollbar-width:none; }
+  .day { flex:none; min-width:54px; text-align:center; border:1.5px solid rgba(255,255,255,.22); background:rgba(8,10,18,.85); color:#fff; border-radius:12px; padding:6px 8px; font:600 12px Inter, system-ui, sans-serif; }
+  .day small { display:block; font-weight:500; color:var(--mut); font-size:10px; text-transform:uppercase; letter-spacing:.06em; }
+  .day.on { border-color:var(--pink); box-shadow:0 0 12px rgba(255,45,170,.55); }
+  .status { padding:8px 14px 0; color:var(--mut); font-size:12px; display:flex; justify-content:space-between; gap:10px; }
+  .status label { display:flex; gap:6px; align-items:center; color:#fff; }
+  #msg { position:absolute; left:12px; right:12px; top:70px; z-index:6; padding:10px 12px; border-radius:12px; background:rgba(255,80,80,.16); border:1px solid rgba(255,120,120,.6); color:#ffd7d7; display:none; font-size:12px; }
+  .maplibregl-popup-content { background:#10131f; color:#fff; border:1px solid rgba(255,45,170,.6); border-radius:14px; padding:12px 14px; min-width:200px; box-shadow:0 0 22px rgba(255,45,170,.3); }
+  .maplibregl-popup-tip { border-top-color:#10131f !important; border-bottom-color:#10131f !important; }
+  .maplibregl-popup-close-button { color:#fff; font-size:20px; padding:2px 8px; }
+  .pp b { display:block; font-size:16px; }
+  .pp span { color:var(--mut); display:block; }
+  .pp a { display:inline-block; margin-top:8px; color:#fff; text-decoration:none; font-weight:700; border-radius:999px; padding:6px 12px; background:linear-gradient(90deg,var(--pink),var(--org)); }
+  .maplibregl-ctrl-attrib { font-size:9px; opacity:.7; margin-bottom:96px; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div class="top"><div class="logo">FUZZ<br>FUZZ</div><div class="chips" id="cities"></div></div>
+<div id="msg"></div>
+<div class="bottom">
+  <div class="days" id="days"></div>
+  <div class="status"><span id="count">Loading…</span><label><input type="checkbox" id="bars"> Show bars</label></div>
+</div>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script>
+(function () {
+  var msg = document.getElementById('msg');
+  function fail(t) { msg.textContent = t; msg.style.display = 'block'; }
+  if (!window.maplibregl) { fail('Map library did not load. Check your connection.'); return; }
+
+  var CITIES = [
+    { id: 'akl', name: 'Auckland', c: [174.7633, -36.8485], z: 12.2 },
+    { id: 'wlg', name: 'Wellington', c: [174.7762, -41.2924], z: 13.2 },
+    { id: 'dun', name: 'Dunedin', c: [170.5036, -45.8788], z: 13 }
+  ];
+  var city = CITIES[0], day = null, bars = false, gigs = [];
+
+  /* ---- neon dark style on free OpenFreeMap vector tiles ---- */
+  var SRC = 'ofm';
+  var roadClass = function (list) { return ['in', ['get', 'class']].concat([list]); };
+  var style = {
+    version: 8,
+    glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
+    sources: { ofm: { type: 'vector', url: 'https://tiles.openfreemap.org/planet' } },
+    layers: [
+      { id: 'bg', type: 'background', paint: { 'background-color': '#0A0C14' } },
+      { id: 'land-park', type: 'fill', source: SRC, 'source-layer': 'landcover', filter: ['in', ['get', 'class'], ['literal', ['wood', 'grass']]], paint: { 'fill-color': '#0C1710', 'fill-opacity': 0.9 } },
+      { id: 'park', type: 'fill', source: SRC, 'source-layer': 'park', paint: { 'fill-color': '#0D1C12', 'fill-opacity': 0.9 } },
+      { id: 'water', type: 'fill', source: SRC, 'source-layer': 'water', paint: { 'fill-color': '#060D1B' } },
+      /* coast glow: two wide soft strokes under a thin bright one */
+      { id: 'coast-glow2', type: 'line', source: SRC, 'source-layer': 'water', paint: { 'line-color': '#7FB6FF', 'line-width': ['interpolate', ['linear'], ['zoom'], 8, 7, 14, 22], 'line-blur': ['interpolate', ['linear'], ['zoom'], 8, 6, 14, 16], 'line-opacity': 0.16 } },
+      { id: 'coast-glow1', type: 'line', source: SRC, 'source-layer': 'water', paint: { 'line-color': '#BFD9FF', 'line-width': ['interpolate', ['linear'], ['zoom'], 8, 2.5, 14, 6], 'line-blur': 2, 'line-opacity': 0.4 } },
+      { id: 'coast', type: 'line', source: SRC, 'source-layer': 'water', paint: { 'line-color': '#FFFFFF', 'line-width': ['interpolate', ['linear'], ['zoom'], 8, 0.5, 14, 1.2], 'line-opacity': 0.9 } },
+      { id: 'waterway', type: 'line', source: SRC, 'source-layer': 'waterway', paint: { 'line-color': '#1B3558', 'line-width': 1 } },
+      { id: 'bldg', type: 'fill', source: SRC, 'source-layer': 'building', minzoom: 14.5, paint: { 'fill-color': '#12151F', 'fill-opacity': 0.9 } },
+      /* small streets */
+      { id: 'r-minor', type: 'line', source: SRC, 'source-layer': 'transportation', minzoom: 12.5, filter: roadClass(['ofm-never'].concat(['minor', 'service', 'track', 'path'])), layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#5A6486', 'line-opacity': 0.75, 'line-width': ['interpolate', ['linear'], ['zoom'], 12.5, 0.4, 16, 2.2] } },
+      { id: 'r-tert', type: 'line', source: SRC, 'source-layer': 'transportation', minzoom: 11, filter: roadClass(['tertiary', 'secondary']), layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#C9D1F0', 'line-opacity': 0.9, 'line-width': ['interpolate', ['linear'], ['zoom'], 11, 0.6, 16, 3.4] } },
+      /* main roads: neon glow + core */
+      { id: 'r-main-glow', type: 'line', source: SRC, 'source-layer': 'transportation', minzoom: 7, filter: roadClass(['motorway', 'trunk', 'primary']), layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['match', ['get', 'class'], 'motorway', '#FF2DAA', 'trunk', '#FF5A6E', '#FF8A1F'], 'line-blur': 3, 'line-opacity': 0.55, 'line-width': ['interpolate', ['linear'], ['zoom'], 7, 2, 12, 7, 16, 14] } },
+      { id: 'r-main', type: 'line', source: SRC, 'source-layer': 'transportation', minzoom: 7, filter: roadClass(['motorway', 'trunk', 'primary']), layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['match', ['get', 'class'], 'motorway', '#FF7BD0', 'trunk', '#FF9AA6', '#FFC079'], 'line-width': ['interpolate', ['linear'], ['zoom'], 7, 0.5, 12, 1.8, 16, 4] } },
+      /* labels */
+      { id: 'road-names', type: 'symbol', source: SRC, 'source-layer': 'transportation_name', minzoom: 14.5, layout: { 'symbol-placement': 'line', 'text-field': ['coalesce', ['get', 'name:en'], ['get', 'name']], 'text-font': ['Noto Sans Regular'], 'text-size': 11 }, paint: { 'text-color': '#B8C0DD', 'text-halo-color': '#0A0C14', 'text-halo-width': 1.4 } },
+      { id: 'place-sub', type: 'symbol', source: SRC, 'source-layer': 'place', minzoom: 11, maxzoom: 15, filter: ['in', ['get', 'class'], ['literal', ['suburb', 'neighbourhood', 'quarter']]], layout: { 'text-field': ['coalesce', ['get', 'name:en'], ['get', 'name']], 'text-font': ['Noto Sans Regular'], 'text-size': 11, 'text-transform': 'uppercase', 'text-letter-spacing': 0.12 }, paint: { 'text-color': '#8A93B3', 'text-halo-color': '#0A0C14', 'text-halo-width': 1.4 } },
+      { id: 'place-city', type: 'symbol', source: SRC, 'source-layer': 'place', maxzoom: 12, filter: ['in', ['get', 'class'], ['literal', ['city', 'town']]], layout: { 'text-field': ['coalesce', ['get', 'name:en'], ['get', 'name']], 'text-font': ['Noto Sans Regular'], 'text-size': ['interpolate', ['linear'], ['zoom'], 4, 12, 10, 18] }, paint: { 'text-color': '#FFFFFF', 'text-halo-color': '#0A0C14', 'text-halo-width': 1.6 } }
+    ]
+  };
+  /* the minor road filter above is written defensively; fix to plain list */
+  style.layers.forEach(function (l) { if (l.id === 'r-minor') l.filter = ['in', ['get', 'class'], ['literal', ['minor', 'service', 'track', 'path']]]; if (l.id === 'r-tert') l.filter = ['in', ['get', 'class'], ['literal', ['tertiary', 'secondary']]]; if (l.id.indexOf('r-main') === 0) l.filter = ['in', ['get', 'class'], ['literal', ['motorway', 'trunk', 'primary']]]; });
+
+  var map = new maplibregl.Map({
+    container: 'map', style: style, center: city.c, zoom: city.z, minZoom: 4, maxZoom: 19,
+    attributionControl: { compact: true, customAttribution: 'Tiles: OpenFreeMap · © OpenMapTiles · Data © OpenStreetMap' },
+    pitchWithRotate: false, dragRotate: false
+  });
+  map.touchZoomRotate.disableRotation();
+  var errs = 0;
+  map.on('error', function (e) { if (errs++ < 2) fail('Map problem: ' + ((e && e.error && e.error.message) || 'tiles could not load')); });
+
+  /* ---- UI ---- */
+  var cEl = document.getElementById('cities');
+  CITIES.forEach(function (c) {
+    var b = document.createElement('div'); b.className = 'chip' + (c === city ? ' on' : ''); b.textContent = c.name; b.setAttribute('role', 'button');
+    b.onclick = function () { city = c; [].forEach.call(cEl.children, function (x) { x.classList.toggle('on', x === b); }); map.flyTo({ center: c.c, zoom: c.z, duration: 1200 }); refresh(); };
+    cEl.appendChild(b);
+  });
+  var iso = function (d) { var y = d.getFullYear(), m = ('0' + (d.getMonth() + 1)).slice(-2), dd = ('0' + d.getDate()).slice(-2); return y + '-' + m + '-' + dd; };
+  var dEl = document.getElementById('days'), now = new Date();
+  for (var i = 0; i < 21; i++) {
+    (function (i) {
+      var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i), k = iso(d);
+      var b = document.createElement('div'); b.className = 'day'; b.setAttribute('role', 'button'); b.dataset.iso = k;
+      b.innerHTML = '<small></small><span></span>';
+      b.firstChild.textContent = i === 0 ? 'Today' : d.toLocaleDateString('en-NZ', { weekday: 'short' });
+      b.lastChild.textContent = d.getDate();
+      b.onclick = function () { day = k; [].forEach.call(dEl.children, function (x) { x.classList.toggle('on', x === b); }); refresh(); };
+      dEl.appendChild(b); if (i === 0) { day = k; b.classList.add('on'); }
+    })(i);
+  }
+  document.getElementById('bars').onchange = function (e) { bars = e.target.checked; refresh(); };
+
+  /* ---- pins: separate gigs.json, drawn by the GPU as circle layers ---- */
+  function geo() {
+    return { type: 'FeatureCollection', features: gigs.map(function (g) { return { type: 'Feature', properties: g, geometry: { type: 'Point', coordinates: [g.lon, g.lat] } }; }) };
+  }
+  function refresh() {
+    if (!map.getLayer('pins')) return;
+    var gig = ['all', ['!=', ['get', 'kind'], 'bar'], ['==', ['get', 'iso'], day]];
+    var barF = ['==', ['get', 'kind'], 'bar'];
+    map.setFilter('pins', gig); map.setFilter('pins-glow', gig);
+    map.setFilter('bars', bars ? barF : ['==', ['get', 'id'], '']);
+    var n = gigs.filter(function (g) { return g.kind !== 'bar' && g.iso === day && g.city === city.id; }).length;
+    var tot = gigs.filter(function (g) { return g.kind !== 'bar' && g.iso === day; }).length;
+    document.getElementById('count').textContent = n + ' gig' + (n === 1 ? '' : 's') + ' in ' + city.name + ' · ' + tot + ' in NZ this day';
+  }
+  function addPins() {
+    map.addSource('gigs', { type: 'geojson', data: geo() });
+    map.addLayer({ id: 'bars', type: 'circle', source: 'gigs', filter: ['==', ['get', 'id'], ''], paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 2.5, 16, 5], 'circle-color': '#38E8FF', 'circle-opacity': 0.85, 'circle-stroke-color': '#06080F', 'circle-stroke-width': 1 } });
+    map.addLayer({ id: 'pins-glow', type: 'circle', source: 'gigs', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 8, 9, 16, 24], 'circle-color': '#FF2DAA', 'circle-blur': 0.9, 'circle-opacity': 0.55 } });
+    map.addLayer({ id: 'pins', type: 'circle', source: 'gigs', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 8, 5, 16, 11], 'circle-color': '#FF2DAA', 'circle-stroke-color': '#FFFFFF', 'circle-stroke-width': 2 } });
+    ['pins', 'bars'].forEach(function (id) {
+      map.on('click', id, function (e) {
+        var p = e.features[0].properties, el = document.createElement('div'); el.className = 'pp';
+        var t = document.createElement('b'); t.textContent = p.act || p.name; el.appendChild(t);
+        [p.act ? p.name : null, p.time || p.start, p.genre, p.with, p.street].forEach(function (s) { if (s) { var r = document.createElement('span'); r.textContent = s; el.appendChild(r); } });
+        if (p.url && /^https?:\/\//.test(p.url)) { var a = document.createElement('a'); a.href = p.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Details'; el.appendChild(a); }
+        new maplibregl.Popup({ offset: 14, closeButton: true, maxWidth: '260px' }).setLngLat(e.features[0].geometry.coordinates).setDOMContent(el).addTo(map);
+      });
+      map.on('mouseenter', id, function () { map.getCanvas().style.cursor = 'pointer'; });
+      map.on('mouseleave', id, function () { map.getCanvas().style.cursor = ''; });
+    });
+    refresh();
+  }
+  var loaded = false, pending = null;
+  fetch('gigs.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) { gigs = j; if (loaded) addPins(); }).catch(function () { fail('Could not load gigs.json'); document.getElementById('count').textContent = 'No gigs loaded'; });
+  map.on('load', function () { loaded = true; if (gigs.length) addPins(); });
+})();
+</script>
+</body>
+</html>
