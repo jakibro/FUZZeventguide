@@ -4122,9 +4122,14 @@ function MapTab(p) {
   const prof = !!sel && sel.kind !== "bar" && !stg;
   const [listOpen, setListOpen] = useState(false);
   useEffect(() => {
-    const on = () => setListOpen(true);
+    const on = () => setListOpen((o) => !o);
+    const off = () => setListOpen(false);
     window.addEventListener("fuzz:list", on);
-    return () => window.removeEventListener("fuzz:list", on);
+    window.addEventListener("fuzz:closelist", off);
+    return () => {
+      window.removeEventListener("fuzz:list", on);
+      window.removeEventListener("fuzz:closelist", off);
+    };
   }, []);
   const cityObj = CITIES.find((c) => c.id === city);
   const { openWallet, hasTonight, openOnMap: navOpen } = React.useContext(NavCtx);
@@ -4303,7 +4308,7 @@ function MapTab(p) {
     setsCool.current = Date.now() + 3 * 60 * 1e3;
     markSetsSeen();
     setSetsOpen({ loud: Math.round(d) });
-  } })), FEST && /* @__PURE__ */ React.createElement(FestBar, { day, hide: !!sel, onOpen: (id) => setSelId(id) }), showDb && NEO && !prof && /* @__PURE__ */ React.createElement(DbMeter, { bar: true, onLoud: (d) => {
+  } })), FEST && /* @__PURE__ */ React.createElement(FestBar, { day, hide: !!sel, onOpen: (id) => setSelId(id) }), showDb && NEO && !prof && !listOpen && /* @__PURE__ */ React.createElement(DbMeter, { bar: true, onLoud: (d) => {
     if (Date.now() < setsCool.current || setsSeen()) return;
     setsCool.current = Date.now() + 3 * 60 * 1e3;
     markSetsSeen();
@@ -7302,7 +7307,7 @@ function App() {
       canWrite,
       now
     }
-  ), tab === "foryou" && /* @__PURE__ */ React.createElement(ForYouTab, { city, setCity, attended, goMap: () => setTab("map"), showSamples, setShowSamples, venues: venues.filter((x) => !x.awaiting && !x.unconfirmed), timeIdx, tastes, setTastes, favs, toggleFav, openOnMap, say, live, report, canWrite, now }), tab === "scene" && /* @__PURE__ */ React.createElement(SceneTab, { venues, favs, toggleFav, timeIdx, setTimeIdx, openOnMap, goMap: () => setTab("map"), city, say }), tab === "mix" && /* @__PURE__ */ React.createElement(MixPlayer, { embedded: true, tracks: mixTracks, onClose: () => setTab("map"), openOnMap, say }), tab === "drop" && /* @__PURE__ */ React.createElement(ProfileTab, { openDemo: () => setDemoOpen(true), orgs, saveOrg, flags, resolveFlag, editGig, setAcct, acct, openAcct: () => setAcctOpen(true), approveGig, declineGig, setTickets, report, openOnMap, verified, setVerifiedFor, onDrop: drop, venues, say, artist, artists, aIdx: ai, setAIdx, addArtist, saveArtist, isArtist, setIsArtist, favs, toggleFav, tickets, attended, myDrops, me, setMe, notes, setNotes }), toast && /* @__PURE__ */ React.createElement("div", { role: "status", className: "glass rounded-full px-4 h-10 inline-flex items-center text-[13px] font-medium absolute left-1/2 z-50 rise whitespace-nowrap max-w-[92%]", style: { bottom: 86, transform: "translateX(-50%)" } }, toast), /* @__PURE__ */ React.createElement("nav", { "aria-label": "FUZZ", className: "t-dark grid px-2 pt-1.5 z-20 absolute left-0 right-0 bottom-0", style: { gridTemplateColumns: `repeat(${NAV_ITEMS.length}, minmax(0, 1fr))`, paddingBottom: "max(8px, env(safe-area-inset-bottom, 0px))", background: "linear-gradient(135deg, rgba(122,16,54,.58), rgba(66,24,112,.55))", WebkitBackdropFilter: "blur(18px) saturate(150%)", backdropFilter: "blur(18px) saturate(150%)", borderTop: "1px solid rgba(255,140,170,.34)", boxShadow: "0 -8px 28px rgba(40,6,40,.4)" } }, NAV_ITEMS.map((it) => {
+  ), tab === "foryou" && /* @__PURE__ */ React.createElement(ForYouTab, { city, setCity, attended, goMap: () => setTab("map"), showSamples, setShowSamples, venues: venues.filter((x) => !x.awaiting && !x.unconfirmed), timeIdx, tastes, setTastes, favs, toggleFav, openOnMap, say, live, report, canWrite, now }), tab === "scene" && /* @__PURE__ */ React.createElement(SceneTab, { venues, favs, toggleFav, timeIdx, setTimeIdx, openOnMap, goMap: () => setTab("map"), city, say }), tab === "mix" && /* @__PURE__ */ React.createElement(MixPlayer, { embedded: true, tracks: mixTracks, onClose: () => setTab("map"), openOnMap, say }), tab === "drop" && /* @__PURE__ */ React.createElement(ProfileTab, { openDemo: () => setDemoOpen(true), orgs, saveOrg, flags, resolveFlag, editGig, setAcct, acct, openAcct: () => setAcctOpen(true), approveGig, declineGig, setTickets, report, openOnMap, verified, setVerifiedFor, onDrop: drop, venues, say, artist, artists, aIdx: ai, setAIdx, addArtist, saveArtist, isArtist, setIsArtist, favs, toggleFav, tickets, attended, myDrops, me, setMe, notes, setNotes }), toast && /* @__PURE__ */ React.createElement("div", { role: "status", className: "glass rounded-full px-4 h-10 inline-flex items-center text-[13px] font-medium absolute left-1/2 z-50 rise whitespace-nowrap max-w-[92%]", style: { bottom: 86, transform: "translateX(-50%)" } }, toast), /* @__PURE__ */ React.createElement("nav", { "aria-label": "FUZZ", className: "t-dark grid px-2 pt-1.5 z-20 absolute left-0 right-0 bottom-0", style: { gridTemplateColumns: `repeat(${NAV_ITEMS.length}, minmax(0, 1fr))`, paddingBottom: "max(8px, env(safe-area-inset-bottom, 0px))", background: "linear-gradient(135deg, rgba(122,16,54,.34), rgba(66,24,112,.32))", WebkitBackdropFilter: "blur(18px) saturate(150%)", backdropFilter: "blur(18px) saturate(150%)", borderTop: "1px solid rgba(255,140,170,.34)", boxShadow: "0 -8px 28px rgba(40,6,40,.4)" } }, NAV_ITEMS.map((it) => {
     if (it.act) return /* @__PURE__ */ React.createElement("button", { key: it.act, type: "button", onClick: () => {
       const fire = () => window.dispatchEvent(new Event("fuzz:" + it.act));
       if (tab !== "map") {
@@ -7311,7 +7316,10 @@ function App() {
       } else fire();
     }, "aria-label": it.full, className: "relative flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl min-h-[50px]", style: { color: "var(--ink)" } }, /* @__PURE__ */ React.createElement(it.Icon, { size: 25, sw: 1.9 }));
     const { id, label, full, Icon } = it, on = tab === id;
-    return /* @__PURE__ */ React.createElement("button", { key: id, type: "button", onClick: () => setTab(id), "aria-label": full, "aria-current": on ? "page" : void 0, className: "relative flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl min-h-[50px]", style: { color: on ? "#FF6B8A" : "var(--ink)" } }, /* @__PURE__ */ React.createElement(Icon, { size: on ? 27 : 25, sw: 1.9 }), on && /* @__PURE__ */ React.createElement("span", { className: "text-[13px] font-semibold leading-none" }, label));
+    return /* @__PURE__ */ React.createElement("button", { key: id, type: "button", onClick: () => {
+      setTab(id);
+      if (id === "map") window.dispatchEvent(new Event("fuzz:closelist"));
+    }, "aria-label": full, "aria-current": on ? "page" : void 0, className: "relative flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl min-h-[50px]", style: { color: on ? "#FF6B8A" : "var(--ink)" } }, /* @__PURE__ */ React.createElement(Icon, { size: on ? 27 : 25, sw: 1.9 }), on && /* @__PURE__ */ React.createElement("span", { className: "text-[13px] font-semibold leading-none" }, label));
   })), orgView && /* @__PURE__ */ React.createElement(OrgPage, { org: orgOf(orgs, orgView.kind, orgView.name), onClose: () => setOrgView(null), say }), acctOpen && /* @__PURE__ */ React.createElement(AccountSheet, { acct, setAcct, onClose: () => setAcctOpen(false), openIntro: setIntro, say, openDemo: () => setDemoOpen(true) }), demoOpen && /* @__PURE__ */ React.createElement("div", { role: "dialog", "aria-label": "Prototype controls", className: "absolute inset-0 z-[86] flex items-end" }, /* @__PURE__ */ React.createElement("button", { type: "button", "aria-label": "Close", onClick: () => setDemoOpen(false), className: "absolute inset-0", style: { background: "rgba(0,0,0,.5)" } }), /* @__PURE__ */ React.createElement("div", { className: "relative w-full px-5 pt-4 pb-6", style: { background: "#F8F3E8", color: "#1B1710" } }, /* @__PURE__ */ React.createElement("h2", { className: "font-display font-extrabold text-[18px] mb-2" }, "Prototype controls"), /* @__PURE__ */ React.createElement(BrandSwitch, null), /* @__PURE__ */ React.createElement("p", { className: "text-[12px] mt-3 mb-2" }, "View the app as:"), /* @__PURE__ */ React.createElement(DemoSwitcher, { acct, setAcct, venues: baseVenues, say, after: () => setDemoOpen(false) }))), intro && /* @__PURE__ */ React.createElement(Intro, { key: intro, start: intro, city, setCity, me, setMe, setAcct, onClose: () => setIntro(null), say })), /* @__PURE__ */ React.createElement("aside", { className: "demo-panel", "aria-label": "Prototype controls" }, /* @__PURE__ */ React.createElement("h2", { className: "font-display font-extrabold text-[15px]" }, "Prototype controls"), /* @__PURE__ */ React.createElement("div", { className: "flex mt-2", role: "group", "aria-label": "Layout", style: { border: "1.5px solid #16120E" } }, [["desktop", "Computer"], ["phone", "Phone"]].map(([k, l]) => {
     const on = document.documentElement.dataset.layout === k;
     return /* @__PURE__ */ React.createElement("button", { key: k, type: "button", "aria-pressed": on, onClick: () => {
