@@ -2874,6 +2874,14 @@ function PlanSheet({ stops, gigs, anchorId, setAnchor, onShuffle, onClose, onPic
 }
 const VEC_WANT = typeof window !== "undefined" && !!window.FUZZ_VEC;
 const ML_Z = (k) => Math.log2(78271.517 * k * PL0.cl);
+const FLOW_FRAMES = (() => {
+  const D = 18, G = 22, P = D + G, n = 16, out = [];
+  for (let i = 0; i < n; i++) {
+    const sft = i * P / n;
+    out.push(sft < D ? [D - sft, G, sft, 0] : [0, G - (sft - D), D, sft - D]);
+  }
+  return out;
+})();
 const vecStyle = () => {
   const SRC = "ofm", cls = (l) => ["in", ["get", "class"], ["literal", l]];
   const zw = (a, b) => ["interpolate", ["exponential", 1.7], ["zoom"], 4, a, 17, b];
@@ -2889,19 +2897,14 @@ const vecStyle = () => {
       { id: "park", type: "fill", source: SRC, "source-layer": "park", paint: { "fill-color": GREEN_COL } },
       { id: "parkuse", type: "fill", source: SRC, "source-layer": "landuse", filter: cls(["park", "cemetery", "pitch", "playground", "recreation_ground", "grass", "forest"]), paint: { "fill-color": GREEN_COL } },
       { id: "water", type: "fill", source: SRC, "source-layer": "water", paint: { "fill-color": "#060D1B" } },
-      /* coast glow: soft blurred white falloff, wide when zoomed in and narrow when zoomed out, under one crisp white line */
-      { id: "cg5", type: "line", source: SRC, "source-layer": "water", layout: { "line-join": "round" }, paint: { "line-color": "#FFFFFF", "line-opacity": 0.07, "line-blur": zw(14, 90), "line-width": zw(18, 120) } },
-      { id: "cg4", type: "line", source: SRC, "source-layer": "water", layout: { "line-join": "round" }, paint: { "line-color": "#FFFFFF", "line-opacity": 0.1, "line-blur": zw(9, 56), "line-width": zw(12, 76) } },
-      { id: "cg3", type: "line", source: SRC, "source-layer": "water", layout: { "line-join": "round" }, paint: { "line-color": "#FFFFFF", "line-opacity": 0.14, "line-blur": zw(5, 30), "line-width": zw(7, 40) } },
-      { id: "cg2", type: "line", source: SRC, "source-layer": "water", layout: { "line-join": "round" }, paint: { "line-color": "#FFFFFF", "line-opacity": 0.22, "line-blur": zw(2.5, 14), "line-width": zw(3.5, 18) } },
-      { id: "cg1", type: "line", source: SRC, "source-layer": "water", layout: { "line-join": "round" }, paint: { "line-color": "#FFFFFF", "line-opacity": 0.5, "line-blur": zw(1, 5), "line-width": zw(1.8, 7) } },
-      { id: "coast", type: "line", source: SRC, "source-layer": "water", layout: { "line-join": "round" }, paint: { "line-color": "#FFFFFF", "line-width": ["interpolate", ["linear"], ["zoom"], 4, 1, 12, 1.6, 17, 2.4] } },
-      /* simpler streets: only real streets, no paths, tracks or service lanes */
-      road("r-minor", ["minor"], 14, "#273F68", 0.4, 5),
-      road("r-tert", ["tertiary"], 11, "#3A5A92", 0.5, 7),
-      /* rainbow roads: each road class glows its own colour */
-      road("rb-glow", ["motorway", "trunk", "primary", "secondary"], 6, rain, 3, 30, { "line-blur": 5, "line-opacity": 0.5 }),
-      road("rb-core", ["motorway", "trunk", "primary", "secondary"], 6, rain, 0.6, 9, { "line-opacity": 1 })
+      /* one crisp white coast line, no glow */
+      { id: "coast", type: "line", source: SRC, "source-layer": "water", layout: { "line-join": "round" }, paint: { "line-color": "#FFFFFF", "line-width": ["interpolate", ["linear"], ["zoom"], 4, 2, 12, 3, 17, 3.4] } },
+      /* simpler streets: only real streets, light grey, a little thicker */
+      road("r-minor", ["minor"], 13.5, "#6B707E", 0.8, 8),
+      road("r-tert", ["tertiary"], 10.5, "#9096A6", 0.9, 11),
+      /* main roads: white, with a band of colour that flows along the centre */
+      road("r-main", ["motorway", "trunk", "primary", "secondary"], 6, "#FFFFFF", 1.2, 14, { "line-opacity": 1 }),
+      Object.assign(road("rb-flow", ["motorway", "trunk", "primary", "secondary"], 6, rain, 0.7, 7, { "line-dasharray": FLOW_FRAMES[0] }), { layout: { "line-cap": "butt", "line-join": "round" } })
     ]
   };
 };
@@ -2953,10 +2956,19 @@ function StreetMap({ venues, isVisible, selectedId, onSelect, onHeatTap, heatOn,
       return void 0;
     }
     ml.current = m;
+    let fi = 0, flow = 0;
     m.on("load", () => {
       loaded = true;
       clearTimeout(to);
       mlSync(viewRef.current, false);
+      flow = setInterval(() => {
+        if (document.hidden) return;
+        fi = (fi + 1) % FLOW_FRAMES.length;
+        try {
+          m.setPaintProperty("rb-flow", "line-dasharray", FLOW_FRAMES[fi]);
+        } catch (e) {
+        }
+      }, 130);
     });
     m.on("error", (ev) => {
       if (!loaded) {
@@ -2971,6 +2983,7 @@ function StreetMap({ venues, isVisible, selectedId, onSelect, onHeatTap, heatOn,
     return () => {
       dead = true;
       clearTimeout(to);
+      clearInterval(flow);
       try {
         m.remove();
       } catch (e) {
