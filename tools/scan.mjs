@@ -7,7 +7,7 @@ import { parseGig, actFromTitle, norm } from './parse.mjs';
 const UA = 'FUZZ-prototype/1.0 (NZ live music map; https://jakibro.github.io/FUZZeventguide/)';
 const BASE = 'https://www.undertheradar.co.nz';
 const MAX_GIGS = +process.env.MAX_GIGS || 1200, MAX_DAYS = 100;
-const REGIONS = ['Northland', 'Auckland', 'Waikato', 'Bay of Plenty', 'Gisborne', "Hawke's Bay", 'Taranaki', 'Manawatu', 'Wellington', 'Nelson', 'Marlborough', 'West Coast', 'Canterbury', 'Otago', 'Southland', 'Online'];
+const REGIONS = ['Northland', 'Auckland', 'Waikato', 'Coromandel', 'Bay of Plenty', 'Gisborne', "Hawke's Bay", 'Hawkes Bay', 'Taranaki', 'Manawatu', 'Manawatu-Whanganui', 'Whanganui', 'Wairarapa', 'Wellington', 'Nelson', 'Tasman', 'Marlborough', 'West Coast', 'Canterbury', 'Christchurch', 'Otago', 'Central Otago', 'Queenstown', 'Dunedin', 'Southland', 'Stewart Island', 'Chatham Islands', 'Online'];
 const readJSON = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { return d; } };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const known = readJSON('tools/known-venues.json', {});
@@ -32,9 +32,24 @@ async function collectLinks() {
   };
   await page.goto(BASE + '/utr/gig_guide', { waitUntil: 'networkidle', timeout: 60000 }).catch((e) => log('goto', e.message));
   await sleep(2500); await grab('all');
-  for (const r of REGIONS) {
-    try { const el = page.getByText(r, { exact: true }).first(); if (!(await el.count())) continue; await el.click({ timeout: 3000 }); await sleep(1800); await grab(r); } catch (e) { log('  region skipped', r); }
+  /* every region the guide offers: read them off the page itself, plus a full list of NZ regions as a backup */
+  const fromPage = await page.evaluate(() => {
+    const out = new Set();
+    document.querySelectorAll('select option').forEach((o) => out.add(o.textContent.trim()));
+    const el = [...document.querySelectorAll('a,button,li,option,span,div,label')].find((e) => e.children.length === 0 && /^(Canterbury|Wellington|Auckland)$/.test(e.textContent.trim()));
+    if (el && el.parentElement) [...el.parentElement.children].forEach((c) => out.add(c.textContent.trim()));
+    return [...out].filter((t) => t && t.length < 30);
+  }).catch(() => []);
+  const all = [...new Set([...fromPage, ...REGIONS])]; log('regions to try:', all.join(' | '));
+  let done = 0;
+  for (const r of all) {
+    try {
+      let el = page.getByText(r, { exact: true }).first();
+      if (!(await el.count())) { const sel = page.locator('select').first(); if (await sel.count() && fromPage.includes(r)) { await sel.selectOption({ label: r }).catch(() => {}); await sleep(1800); await grab(r); done++; } else log('  region not on page:', r); continue; }
+      await el.click({ timeout: 3000 }); await sleep(1800); await grab(r); done++;
+    } catch (e) { log('  region skipped', r, '-', String(e.message).slice(0, 80)); }
   }
+  log('regions scanned:', done);
   fs.mkdirSync('tools/debug', { recursive: true }); await page.screenshot({ path: 'tools/debug/guide.png', fullPage: false }).catch(() => {}); fs.writeFileSync('tools/debug/guide.html', await page.content().catch(() => ''));
   await browser.close(); return [...found.keys()];
 }
