@@ -2211,8 +2211,8 @@ function drawNeonColour(cv, k, dpr, r, vis) {
   if (vis.rg) one(RG, "rg", WL_BOX);
   if (vis.dn) one(DN, "dn", DN.box || DN_BOX);
 }
-const COAST_VEC = true;
-const COAST_GLOW = EV ? [["#585858", 0.14, 14], ["#9a9a9a", 0.22, 8], ["#e6e6e6", 0.4, 3.4], ["#ffffff", 0.9, 1.6]] : [["#B02AA8", 0.1, 15], ["#E8307A", 0.16, 8], ["#FF8A3A", 0.3, 3.4], ["#FFC24A", 0.9, 1.6]];
+const COAST_VEC = false;
+const COAST_GLOW = [["#ffffff", 0.05, 46], ["#ffffff", 0.09, 26], ["#ffffff", 0.16, 13], ["#ffffff", 0.4, 5], ["#ffffff", 0.95, 1.6]];
 const CoastVec = React.memo(function CoastVec2({ kq, f, nz, hi, rg, dn, ak, wl, wla }) {
   const hol = (boxes, sc) => "M-1e8 -1e8H1e8V1e8H-1e8Z" + boxes.map((B) => `M${B[0] / sc} ${B[1] / sc}H${B[2] / sc}V${B[3] / sc}H${B[0] / sc}Z`).join("");
   const wbox = `M${WL_BOX[0]} ${WL_BOX[1]}H${WL_BOX[2]}V${WL_BOX[3]}H${WL_BOX[0]}Z`;
@@ -2236,13 +2236,14 @@ function drawCoastGlow(cv, k, dpr, r, vis, kFit) {
     } });
   }
   const S = k * dpr;
+  const gs = Math.max(0.3, Math.min(5, k / 0.05));
   const go = COAST_VEC ? () => {
   } : (path, m, a) => {
     ctx.__raw = true;
-    for (const [c, o, w] of GLOW) {
+    for (const [c, o, w] of COAST_GLOW) {
       ctx.globalAlpha = o * a;
       ctx.strokeStyle = c;
-      ctx.lineWidth = w / (k * m);
+      ctx.lineWidth = w * gs / (k * m);
       ctx.lineJoin = "bevel";
       ctx.lineCap = "butt";
       ctx.stroke(path);
@@ -2264,8 +2265,33 @@ function drawCoastGlow(cv, k, dpr, r, vis, kFit) {
   };
   ctx.globalAlpha = 1;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.fillStyle = LAND_COL;
+  ctx.fillStyle = GREEN_COL;
   ctx.fillRect(0, 0, cv.width, cv.height);
+  if (k >= K_LOD) {
+    const urb = (path, w) => {
+      ctx.strokeStyle = LAND_COL;
+      ctx.lineWidth = w;
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
+      ctx.stroke(path);
+    };
+    if (vis.rg) {
+      base(1);
+      ["n", "m", "M"].forEach((f) => RG[f] && urb(P2("rg" + f, RG[f]), 110));
+    }
+    if (vis.dn) {
+      base(1);
+      ["n", "m", "M"].forEach((f) => DN[f] && urb(P2("dn" + f, DN[f]), 110));
+    }
+    if (vis.ak) {
+      base(1);
+      ["n", "m", "M"].forEach((f) => AK[f] && urb(P2("ak" + f, AK[f]), 110));
+    }
+    if (vis.wl) {
+      base(1);
+      ["tiny", "minor", "main", "major"].forEach((c) => urb(P2("mr" + c, MAP.roads[c]), 90));
+    }
+  }
   if (vis.nz) {
     const hi = k >= K_LOD, holes = [];
     if (vis.rg) holes.push(REG_BOX);
