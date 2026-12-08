@@ -2920,6 +2920,7 @@ function StreetMap({ venues, isVisible, selectedId, onSelect, onHeatTap, heatOn,
   const [glow, setGlow] = useState(null);
   const [vecOn, setVecOn] = useState(VEC_WANT && typeof window !== "undefined" && !!window.maplibregl);
   const mlDiv = React.useRef(null), ml = React.useRef(null);
+  const [vecWhy, setVecWhy] = useState("");
   const mlSync = (v, animate) => {
     const m = ml.current;
     if (!m || !v) return;
@@ -2932,9 +2933,10 @@ function StreetMap({ venues, isVisible, selectedId, onSelect, onHeatTap, heatOn,
   };
   useEffect(() => {
     if (!vecOn) return void 0;
-    let dead = false, loaded = false, errs = 0, m = null, to = 0;
-    const fail = () => {
+    let dead = false, loaded = false, errs = 0, m = null, to = 0, lastErr = "";
+    const fail = (why) => {
       if (dead) return;
+      setVecWhy(String(why || "tiles did not load in time").slice(0, 160));
       dead = true;
       clearTimeout(to);
       try {
@@ -2947,7 +2949,7 @@ function StreetMap({ venues, isVisible, selectedId, onSelect, onHeatTap, heatOn,
     try {
       m = new window.maplibregl.Map({ container: mlDiv.current, style: vecStyle(), center: [174.77, -41.29], zoom: 12, interactive: false, attributionControl: false, fadeDuration: 0, renderWorldCopies: false, maxZoom: 21 });
     } catch (e) {
-      fail();
+      fail(e && e.message);
       return void 0;
     }
     ml.current = m;
@@ -2956,11 +2958,14 @@ function StreetMap({ venues, isVisible, selectedId, onSelect, onHeatTap, heatOn,
       clearTimeout(to);
       mlSync(viewRef.current, false);
     });
-    m.on("error", () => {
-      if (!loaded && ++errs >= 3) fail();
+    m.on("error", (ev) => {
+      if (!loaded) {
+        lastErr = ev && ev.error && ev.error.message || "error";
+        if (++errs >= 3) fail(lastErr);
+      }
     });
     to = setTimeout(() => {
-      if (!loaded) fail();
+      if (!loaded) fail(lastErr || "tiles did not load in 9s");
     }, 9e3);
     mlSync(viewRef.current, false);
     return () => {
@@ -3447,7 +3452,7 @@ function StreetMap({ venues, isVisible, selectedId, onSelect, onHeatTap, heatOn,
     const hot = lv.k === "hot", buzz = lv.k === "buzz";
     return /* @__PURE__ */ React.createElement("g", { key: v.id, style: { opacity: op, transition: "opacity .5s" } }, lay("v0", "url(#hz-v)", hot ? 1.05 : buzz ? 0.9 : 0.8, 0, 0, 1), lay("v1", "url(#hz-v)", 0.6, Math.cos(ang) * d1, Math.sin(ang) * d1, 0.9), lay("v2", "url(#hz-v)", 0.5, Math.cos(ang2) * d1 * 1.1, -Math.sin(ang2) * d1 * 1.1, 0.8), lay("m0", "url(#hz-m)", hot ? 0.72 : buzz ? 0.55 : 0.42, 0, 0, 1), lay("m1", "url(#hz-m)", 0.36, Math.cos(ang) * d2, Math.sin(ang) * d2, 0.85), (buzz || hot) && lay("o0", "url(#hz-o)", hot ? 0.5 : 0.36, 0, 0, 1), hot && lay("y0", "url(#hz-y)", 0.24, 0, 0, 1), h >= 88 && lay("p0", "url(#heat-peak)", 0.22 + 0.2 * Math.max(0, Math.min(1, (h - 88) / 12)), 0, 0, 0.9));
   })))) : null, [placed, timeIdx, heatOn, heatOn_]);
-  return /* @__PURE__ */ React.createElement("div", { ref: wrapRef, className: "absolute inset-0 overflow-hidden", style: { background: LAND_COL } }, vecOn && /* @__PURE__ */ React.createElement("div", { ref: mlDiv, style: { position: "absolute", inset: 0, filter: dimmed ? "blur(3px) brightness(.55)" : "none", transition: "filter .3s" } }), /* @__PURE__ */ React.createElement(
+  return /* @__PURE__ */ React.createElement("div", { ref: wrapRef, className: "absolute inset-0 overflow-hidden", style: { background: LAND_COL } }, VEC_WANT && !vecOn && /* @__PURE__ */ React.createElement("div", { style: { position: "absolute", left: 8, right: 8, bottom: 96, zIndex: 20, fontSize: 11, color: "#ffd7d7", background: "rgba(120,20,20,.8)", padding: "6px 8px", borderRadius: 8, pointerEvents: "none" } }, "Vector map off: ", window.maplibregl ? vecWhy || "starting\u2026" : "map library did not load"), vecOn && /* @__PURE__ */ React.createElement("div", { ref: mlDiv, style: { position: "absolute", inset: 0, filter: dimmed ? "blur(3px) brightness(.55)" : "none", transition: "filter .3s" } }), /* @__PURE__ */ React.createElement(
     "svg",
     {
       width: size.w,
