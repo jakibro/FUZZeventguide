@@ -57,15 +57,27 @@ async function collectLinks() {
 /* 2. venues: known ones from the app, else look up on OpenStreetMap (cached, one request a second) */
 const slug = (s) => norm(s).slice(0, 24) || 'v';
 const knownKey = (name) => Object.keys(known).find((k) => norm(known[k].name) === norm(name));
+const hav = (a, b, c, d) => { const r = Math.PI / 180, x = (c - a) * r, y = (d - b) * r * Math.cos(((a + c) / 2) * r); return Math.hypot(x, y) * 6371; };
+async function nom(q, n) {
+  await sleep(1100);
+  try { const r = await fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(q)}&format=json&limit=${n}&addressdetails=1&countrycodes=nz`, { headers: { 'User-Agent': UA } }); return r.ok ? await r.json() : []; } catch (e) { return []; }
+}
+/* a venue only gets a pin when OpenStreetMap finds it within 30 km of the town the guide names; no match means no pin (better than a pin in the wrong place) */
+async function cityCentre(city) {
+  const k = 'city|' + norm(city); if (vcache[k]) return vcache[k];
+  const j = await nom(city + ', New Zealand', 1); if (!j[0]) return null; vcache[k] = [+j[0].lat, +j[0].lon]; return vcache[k];
+}
 async function venueFor(name, city) {
   const k = knownKey(name); if (k) return { key: k, known: true };
-  const ck = norm(name) + '|' + norm(city); if (ck in vcache) return vcache[ck] ? { key: 'u-' + slug(name) + slug(city).slice(0, 4), v: vcache[ck] } : null;
-  await sleep(1100);
-  try {
-    const q = encodeURIComponent(`${name}, ${city}, New Zealand`); const r = await fetch(`https://nominatim.openstreetmap.org/search?q=${q}&format=json&limit=1&addressdetails=1&countrycodes=nz`, { headers: { 'User-Agent': UA } });
-    const j = r.ok ? await r.json() : []; if (j[0]) { const a = j[0].address || {}; vcache[ck] = { name, street: a.road || a.suburb || city, lat: +(+j[0].lat).toFixed(6), lon: +(+j[0].lon).toFixed(6) }; } else vcache[ck] = null;
-  } catch (e) { return null; }
-  return vcache[ck] ? { key: 'u-' + slug(name) + slug(city).slice(0, 4), v: vcache[ck] } : null;
+  const ck = norm(name) + '|' + norm(city); const key = 'u-' + slug(name) + slug(city).slice(0, 4);
+  if (vcache[ck]) return { key, v: vcache[ck] };
+  const cc = city ? await cityCentre(city) : null;
+  for (const q of [`${name}, ${city}, New Zealand`, `${name} ${city}`, name]) {
+    const j = await nom(q, 5);
+    const ok = j.find((x) => !cc || hav(cc[0], cc[1], +x.lat, +x.lon) < 30);
+    if (ok) { const a = ok.address || {}; vcache[ck] = { name, street: a.road || a.suburb || city, lat: +(+ok.lat).toFixed(6), lon: +(+ok.lon).toFixed(6) }; return { key, v: vcache[ck] }; }
+  }
+  return null;
 }
 
 /* 3. bios from Wikipedia, only when the page title is the act's exact name and it reads like a music act */

@@ -146,7 +146,7 @@ const GV = {
   chap: { name: "Wellington Chapel", street: "Te Aro", ref: [770, 590] },
   thistle: { name: "Thistle Hall", street: "Cuba St", ref: "utr-moneysock" }
 };
-const gg = (id, day, v, act, w, kind, genre, o = {}) => ({ id: "g-" + id, guide: true, src: "The Image gig guide", act, name: GV[v].name, street: GV[v].street, kind, genre, with: w, cap: null, entry: null, start: "Time not listed", time: "Evening", date: GD[day], heat: null, lab: "r", tags: [], ...GV[v].ref ? { x: 0, y: 0 } : { x: null, y: null, offmap: true }, ...o });
+const gg = (id, day, v, act, w, kind, genre, o = {}) => ({ id: "g-" + id, guide: true, vk: v, src: "The Image gig guide", act, name: GV[v].name, street: GV[v].street, kind, genre, with: w, cap: null, entry: null, start: "Time not listed", time: "Evening", date: GD[day], heat: null, lab: "r", tags: [], ...GV[v].ref ? { x: 0, y: 0 } : { x: null, y: null, offmap: true }, ...o });
 const FOTC = {
   utr: "https://www.ticketmaster.co.nz/search?q=Flight+of+the+Conchords",
   src: "Ticketmaster",
@@ -282,7 +282,7 @@ const GUIDE = [
   gg("chap-sun", "sun", "chap", "The Last Night of The Proms", "", "band", "Orchestral")
 ];
 GUIDE.forEach((g) => {
-  const r = GV[Object.keys(GV).find((k) => GV[k].name === g.name)].ref;
+  const r = GV[g.vk || Object.keys(GV).find((k) => GV[k].name === g.name)].ref;
   const p = fixPos(r);
   if (p) MAP.pos[g.id] = p;
 });
@@ -319,7 +319,7 @@ const EVENTS = [
   ...["wed", "thu", "fri", "sat", "sun", "mon", "tue"].map((d) => gg("massey-" + d, d, "massey", "Massey Exposure Exhibition", "", "other", "Art exhibition \xB7 open daily 10am to 4pm until 20 Nov", { time: "10:00 AM", start: "10 AM to 4 PM" }))
 ];
 EVENTS.forEach((g) => {
-  const r = GV[Object.keys(GV).find((k) => GV[k].name === g.name)].ref;
+  const r = GV[g.vk || Object.keys(GV).find((k) => GV[k].name === g.name)].ref;
   const p = fixPos(r);
   if (p) MAP.pos[g.id] = p;
 });
@@ -425,7 +425,7 @@ const GUIDE2 = [
   w2("radio-wed", "wed", "wam", "The Image Radio Show", "", "other", "Radio show", { time: "5:00 PM", start: "5 PM" })
 ];
 GUIDE2.forEach((g) => {
-  const r = GV[Object.keys(GV).find((k) => GV[k].name === g.name)].ref;
+  const r = GV[g.vk || Object.keys(GV).find((k) => GV[k].name === g.name)].ref;
   const p = fixPos(r);
   if (p) MAP.pos[g.id] = p;
 });
@@ -458,7 +458,7 @@ const GUIDE3 = [
   g3("utr-timeline", "smich", "Timeline \xB7 300 Years of Music for Saxophone", "", "band", "Classical / saxophone", { "src": "Under The Radar", "utr": "https://www.undertheradar.co.nz/ticket/36502/Timeline---300-Years-Of-Music-For-Saxophone.utr", "ticketing": "Under The Radar", "date": "2026-12-04", "entry": "ticketed", "start": "5 PM \xB7 All ages", "time": "5:00 PM", "price": "NZ$10 concession \xB7 NZ$25 general + BF" })
 ];
 GUIDE3.forEach((g) => {
-  const r = GV[Object.keys(GV).find((k) => GV[k].name === g.name)].ref;
+  const r = GV[g.vk || Object.keys(GV).find((k) => GV[k].name === g.name)].ref;
   const p = fixPos(r);
   if (p) MAP.pos[g.id] = p;
 });
@@ -552,7 +552,7 @@ const GUIDE4 = [
   w4("quarry-sat", "sat", "quarry", "FOUR4: Park Doof", "Flatmate, Pearly, Magazine, Kensington, M.Cap, Jswizzle, Blacktop, Elvie, Legspin", "dj", "Music, clothing, art & more", { time: "4:00 PM", start: "4 PM" })
 ];
 GUIDE4.forEach((g) => {
-  const r = GV[Object.keys(GV).find((k) => GV[k].name === g.name)].ref;
+  const r = GV[g.vk || Object.keys(GV).find((k) => GV[k].name === g.name)].ref;
   const p = fixPos(r);
   if (p) MAP.pos[g.id] = p;
 });
@@ -676,7 +676,7 @@ const GUIDE5 = [
   rad("ra-across", "tue", "wam", "Across the Board", "RadioActive FM 88.6", "9:00 PM", "9 PM")
 ];
 GUIDE5.forEach((g) => {
-  const r = GV[Object.keys(GV).find((k) => GV[k].name === g.name)].ref;
+  const r = GV[g.vk || Object.keys(GV).find((k) => GV[k].name === g.name)].ref;
   const p = fixPos(r);
   if (p) MAP.pos[g.id] = p;
 });
@@ -783,7 +783,7 @@ const GUIDE6 = [
   });
 });
 GUIDE6.forEach((g) => {
-  const r = GV[Object.keys(GV).find((k) => GV[k].name === g.name)].ref;
+  const r = GV[g.vk || Object.keys(GV).find((k) => GV[k].name === g.name)].ref;
   const p = fixPos(r);
   if (p) MAP.pos[g.id] = p;
 });
@@ -1289,7 +1289,7 @@ const CUBA = [
   gg("cd-drop2", "sun", "cddrop2", "Giveaway drop: free tasting flight", "", "other", "Sponsor drop", { date: CD_DAY.sun, entry: "free", start: "Drops 3:30 PM \xB7 first 50 scans", time: "3:30 PM", endMin: 1080, src: "CubaDupa 2026 (sample)", sponsored: true, sponsor: "Sample sponsor", blurb: "A sponsor map-drop on Leeds St: the first 50 people to scan get a free tasting flight." + CD_NOTE, night: true })
 ];
 CUBA.forEach((g) => {
-  const r = GV[Object.keys(GV).find((k) => GV[k].name === g.name)].ref;
+  const r = GV[g.vk || Object.keys(GV).find((k) => GV[k].name === g.name)].ref;
   const p = fixPos(r);
   if (p) MAP.pos[g.id] = p;
 });

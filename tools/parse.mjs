@@ -33,7 +33,7 @@ export const parseGig = (html, url) => {
   const wh = after(L, 'When', ['where']); const date = parseDate(wh && wh[0]);
   const wr = after(L, 'Where', ['doors', 'gig starts', 'entry', 'cover', 'share', 'info_outline']) || [];
   const wtxt = wr.join(' ').replace(/\s*,\s*/g, ', ').replace(/,\s*$/, ''); const parts = wtxt.split(',').map((x) => x.trim()).filter(Boolean);
-  const venue = parts[0] || '', city = parts.length > 1 ? parts[parts.length - 1] : '';
+  const venue = parts[0] || '', cparts = parts.slice(1).filter((x) => !/^(new zealand|nz|aotearoa)$/i.test(x)), city = cparts.length ? cparts[cparts.length - 1] : '';
   const g = (lab) => { const a = after(L, lab, ['doors', 'gig starts', 'entry', 'cover', 'share', 'gig information', 'when', 'where']); return a && a[0] ? a[0] : ''; };
   const doors = g('Doors open'), start = g('Gig starts'), entry = g('Entry');
   let price = g('Cover charge*') || g('Cover charge'); if (!price) { const f = L.find((x) => /^FREE!?$/i.test(x)); if (f) price = 'Free'; }
