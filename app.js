@@ -1475,6 +1475,29 @@ const CITIES = [
   { id: "akl", name: "Auckland", cc: "NZ", hoods: "K Road, Ponsonby Rd, Britomart" },
   { id: "mel", name: "Melbourne", cc: "AU", hoods: "Fitzroy, Collingwood, Brunswick St" }
 ];
+const NZ_TOWNS = [["Northland", -35.11, 173.26], ["Northland", -35.23, 173.95], ["Northland", -35.725, 174.32], ["Auckland", -36.85, 174.76], ["Waikato", -37.787, 175.28], ["Waikato", -37.8, 174.87], ["Waikato", -37.14, 175.54], ["Waikato", -38.69, 176.07], ["Bay of Plenty", -37.69, 176.17], ["Bay of Plenty", -38.14, 176.25], ["Bay of Plenty", -37.95, 176.99], ["Gisborne", -38.66, 178.02], ["Hawke's Bay", -39.49, 176.91], ["Taranaki", -39.06, 174.08], ["Manawat\u016B-Whanganui", -39.93, 175.05], ["Manawat\u016B-Whanganui", -40.35, 175.61], ["Wellington", -41.29, 174.78], ["Wellington", -40.95, 175.66], ["Nelson", -41.27, 173.28], ["Tasman", -40.85, 172.81], ["Marlborough", -41.51, 173.96], ["Marlborough", -41.29, 174], ["Canterbury", -42.4, 173.68], ["West Coast", -42.72, 170.97], ["West Coast", -42.45, 171.21], ["West Coast", -41.75, 171.6], ["Canterbury", -43.53, 172.64], ["Canterbury", -44.4, 171.25], ["Otago", -44.7, 169.14], ["Otago", -45.03, 168.66], ["Otago", -45.1, 170.97], ["Otago", -45.87, 170.5], ["Southland", -46.41, 168.35], ["Southland", -45.41, 167.72]];
+const NZ_PLACES = [["Whang\u0101rei", -35.725, 174.32], ["Auckland", -36.85, 174.76], ["Hamilton", -37.787, 175.28], ["Raglan", -37.8, 174.87], ["Tauranga", -37.69, 176.17], ["Rotorua", -38.14, 176.25], ["Gisborne", -38.66, 178.02], ["Taup\u014D", -38.69, 176.07], ["Napier", -39.49, 176.91], ["New Plymouth", -39.06, 174.08], ["Whanganui", -39.93, 175.05], ["Palmerston North", -40.35, 175.61], ["Masterton", -40.95, 175.66], ["Wellington", -41.29, 174.78], ["Nelson", -41.27, 173.28], ["Blenheim", -41.51, 173.96], ["Kaik\u014Dura", -42.4, 173.68], ["Greymouth", -42.45, 171.21], ["Christchurch", -43.53, 172.64], ["Timaru", -44.4, 171.25], ["W\u0101naka", -44.7, 169.14], ["Queenstown", -45.03, 168.66], ["Oamaru", -45.1, 170.97], ["Dunedin", -45.87, 170.5], ["Invercargill", -46.41, 168.35]];
+function areaName(b) {
+  if (!b) return "Aotearoa";
+  const a = toLL(b.x0, b.y0), z = toLL(b.x1, b.y1), lat = (a.lat + z.lat) / 2, lon = (a.lon + z.lon) / 2;
+  const span = Math.max(Math.abs(a.lat - z.lat), Math.abs(a.lon - z.lon) * Math.cos(lat * Math.PI / 180));
+  const near = (L) => {
+    let best = null, bd = 1e9;
+    L.forEach((t) => {
+      const d2 = Math.hypot(t[1] - lat, (t[2] - lon) * Math.cos(lat * Math.PI / 180));
+      if (d2 < bd) {
+        bd = d2;
+        best = t;
+      }
+    });
+    return [best, bd];
+  };
+  if (span > 8) return "Aotearoa";
+  if (span > 3.6) return lat < -40.4 && lon < 174.1 ? "South Island" : "North Island";
+  if (span > 0.6) return near(NZ_TOWNS)[0][0];
+  const [p, d] = near(NZ_PLACES);
+  return d < 0.4 ? p[0] : near(NZ_TOWNS)[0][0];
+}
 const STREET_SLOTS = MAP.slots;
 function level(h) {
   if (h == null) return { k: "nodata", label: "No crowd data", sub: "Live crowd counts are not connected yet", color: "var(--ink-3)", hex: "#7F869B" };
@@ -2996,7 +3019,7 @@ const vecStyle = () => {
     ]
   };
 };
-function StreetMap({ venues, isVisible, selectedId, onSelect, onHeatTap, heatOn, timeIdx, favs, dimmed, route, city, onAutoCity, onSets }) {
+function StreetMap({ venues, isVisible, selectedId, onSelect, onHeatTap, heatOn, timeIdx, favs, dimmed, route, city, onAutoCity, onSets, onView }) {
   const wrapRef = React.useRef(null);
   const viewRef = React.useRef(null);
   const gest = React.useRef({ pts: /* @__PURE__ */ new Map(), moved: false, bg: false, pd: 0, pm: null });
@@ -3367,6 +3390,11 @@ function StreetMap({ venues, isVisible, selectedId, onSelect, onHeatTap, heatOn,
     const c = city === "dun" ? DN_C : city === "akl" ? AK_C : [760, 572.7], nk = kBase(w, h) * (city === "akl" ? 0.2 : 1);
     apply({ k: nk, tx: w / 2 - c[0] * nk, ty: h / 2 - c[1] * nk }, true);
   }, [city]);
+  useEffect(() => {
+    if (!view || !onView) return;
+    const { w, h } = sizeRef.current;
+    onView({ x0: -view.tx / view.k, x1: (w - view.tx) / view.k, y0: -view.ty / view.k, y1: (h - view.ty) / view.k });
+  }, [view]);
   useEffect(() => {
     if (!view || !onAutoCity) return void 0;
     const t = setTimeout(() => {
@@ -4737,6 +4765,18 @@ function MapTab(p) {
   const stg = FEST && !!sel && sel.id.startsWith("g-cd-") && !sel.sponsored;
   const prof = !!sel && sel.kind !== "bar" && !stg;
   const [listOpen, setListOpen] = useState(false);
+  const [vb, setVb] = useState(null);
+  const vbRef = useRef(null);
+  const listRef = useRef(false);
+  listRef.current = listOpen;
+  const onView = React.useCallback((b) => {
+    vbRef.current = b;
+    if (listRef.current) setVb(b);
+  }, []);
+  useEffect(() => {
+    if (listOpen) setVb(vbRef.current);
+  }, [listOpen]);
+  const inVB = (v) => !vb || v.x == null || v.x >= vb.x0 && v.x <= vb.x1 && v.y >= vb.y0 && v.y <= vb.y1;
   const fromListRef = useRef(false);
   useEffect(() => {
     if (!sel && fromListRef.current) {
@@ -4966,7 +5006,7 @@ function MapTab(p) {
       const act = sp.id === cur.id;
       return /* @__PURE__ */ React.createElement("button", { key: sp.id + (act ? ":" + spI : ":prev"), type: "button", tabIndex: act ? 0 : -1, "aria-hidden": act ? void 0 : "true", onClick: () => setSelId(sp.id), "aria-label": `${sp.sponsored ? "Sponsored: " : "Featured: "}${actOf(sp)}, ${sp.name}, ${dl(sp)}`, className: "absolute inset-0 flex items-center w-full overflow-hidden text-left", style: { zIndex: act ? 2 : 1, pointerEvents: act ? "auto" : "none", animation: spI > 0 ? act ? "spin 1.1s cubic-bezier(.65,0,.25,1) both" : "spout 1.1s cubic-bezier(.65,0,.25,1) both" : "none", backgroundImage: `url(${sp.cover})`, backgroundSize: "cover", backgroundPosition: "center 30%" } }, /* @__PURE__ */ React.createElement("span", { className: "relative block min-w-0 truncate px-4 font-display font-extrabold text-[13px] tracking-[.1em] text-white whitespace-nowrap", style: { textShadow: "0 1px 5px rgba(0,0,0,.75), 0 0 2px rgba(0,0,0,.5)" } }, actOf(sp).toUpperCase(), /* @__PURE__ */ React.createElement("span", { "aria-hidden": "true", className: "mx-2.5", style: { opacity: 0.7 } }, "\xB7"), dl(sp), /* @__PURE__ */ React.createElement("span", { "aria-hidden": "true", className: "mx-2.5", style: { opacity: 0.7 } }, "\xB7"), sp.name.toUpperCase()));
     }), cur.audio && /* @__PURE__ */ React.createElement(NowPlaying, { bare: true, key: cur.id, sp: cur, hold: !!sel || !!plan, onEnd: spList.length > 1 ? () => setSpI((i) => i + 1) : void 0 }))));
-  })(), /* @__PURE__ */ React.createElement("div", { className: "flex-1 min-h-0 relative", style: { overflow: "hidden" } }, /* @__PURE__ */ React.createElement(StreetMap, { route: plan && planStops.length > 1 ? planStops.map((x) => ({ id: x.v.id, x: x.v.x, y: x.v.y })) : null, venues: p.allVenues || venues, isVisible: isVisibleMap, selectedId: selId, onSelect: (id) => {
+  })(), /* @__PURE__ */ React.createElement("div", { className: "flex-1 min-h-0 relative", style: { overflow: "hidden" } }, /* @__PURE__ */ React.createElement(StreetMap, { onView, route: plan && planStops.length > 1 ? planStops.map((x) => ({ id: x.v.id, x: x.v.x, y: x.v.y })) : null, venues: p.allVenues || venues, isVisible: isVisibleMap, selectedId: selId, onSelect: (id) => {
     if (id == null && heatInfo) {
       closeHeat();
       return;
@@ -5028,7 +5068,7 @@ function MapTab(p) {
         setSelId(id);
       }, className: "w-full text-left py-3" }, /* @__PURE__ */ React.createElement("span", { className: "flex items-baseline justify-between gap-3" }, /* @__PURE__ */ React.createElement("span", { className: "font-display font-extrabold text-[17px] leading-tight truncate" }, v.name), /* @__PURE__ */ React.createElement("span", { className: "text-[13px] font-bold flex-none", style: { color: ink } }, lv.label, " \xB7 ", Math.round(hh), "%")), /* @__PURE__ */ React.createElement("span", { className: "block text-[12.5px] text-ink2 truncate mt-0.5" }, v.kebab ? "Kebab shop" : v.kind === "bar" ? isOpenNow(v, now) ? "Bar, open now" : "Bar" : v.act, " \xB7 ", v.street), /* @__PURE__ */ React.createElement("span", { className: "block mt-2 rounded-full overflow-hidden", style: { height: 5, background: "rgba(60,45,20,.12)" } }, /* @__PURE__ */ React.createElement("span", { className: "block h-full rounded-full", style: { width: Math.max(4, Math.min(100, hh)) + "%", background: "linear-gradient(90deg,#8B4DF5,#F27A1A,#B3173A)" } }))));
     }))
-  ))), listOpen && /* @__PURE__ */ React.createElement(MapListView, { items: shown, pool: venues, passFn: (v) => passes(v, { filters, showBars, showKebab, day: dateOf(v), showSamples, q, now, city }), title: (cityObj ? cityObj.name : "") + " events", onPick: (id) => {
+  ))), listOpen && /* @__PURE__ */ React.createElement(MapListView, { items: venues.filter((v) => isVisibleMap(v) && inVB(v)), pool: venues, passFn: (v) => passes(v, { filters, showBars, showKebab, day: dateOf(v), showSamples, q, now, city: null }) && inVB(v), title: areaName(vb) + " events", onPick: (id) => {
     setSelId(id);
   }, onClose: () => setListOpen(false) }), notifOpen && /* @__PURE__ */ React.createElement("div", { className: "t-cream absolute inset-0 z-40 flex flex-col rise", role: "dialog", "aria-label": "Notifications", style: { background: "var(--obsidian)" } }, /* @__PURE__ */ React.createElement("div", { className: "flex-none flex items-center justify-between px-4 pb-2", style: { paddingTop: "calc(var(--safe-top) + 12px)" } }, /* @__PURE__ */ React.createElement("h2", { className: "font-display font-extrabold text-[20px]" }, "Notifications"), /* @__PURE__ */ React.createElement("div", { className: "flex items-center gap-2" }, notifs.unseen > 0 && /* @__PURE__ */ React.createElement("button", { type: "button", onClick: () => markSeen(notifs.items.map((x) => x.id)), className: "h-9 px-3 text-[12.5px] font-bold", style: { background: "rgba(60,45,20,.09)" } }, "Mark all read"), /* @__PURE__ */ React.createElement("button", { type: "button", onClick: () => setNotifOpen(false), "aria-label": "Close notifications", className: "w-9 h-9 rounded-full grid place-items-center", style: { background: "rgba(60,45,20,.09)" } }, /* @__PURE__ */ React.createElement(IconX, { size: 17 })))), /* @__PURE__ */ React.createElement(NotifList, { notifs, markSeen, onDismiss: dismissN, onGig: (id) => {
     setNotifOpen(false);
