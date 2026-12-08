@@ -1,0 +1,77 @@
+{
+ "at": "2026-12-08T15:38:30.147Z",
+ "sites": [
+  {
+   "site": "moshtix",
+   "robots": "unreachable",
+   "sitemapUrls": 0,
+   "pages": 0,
+   "events": 0,
+   "kept": 0,
+   "linked": 0
+  },
+  {
+   "site": "ticketek",
+   "robots": "ok",
+   "sitemapUrls": 0,
+   "pages": 0,
+   "events": 0,
+   "kept": 0,
+   "linked": 0
+  },
+  {
+   "site": "flicket",
+   "robots": "ok",
+   "sitemapUrls": 0,
+   "pages": 0,
+   "events": 0,
+   "kept": 0,
+   "linked": 0
+  },
+  {
+   "site": "iticket",
+   "robots": "ok",
+   "sitemapUrls": 0,
+   "pages": 0,
+   "events": 0,
+   "kept": 0,
+   "linked": 0
+  },
+  {
+   "site": "humanitix",
+   "robots": "ok",
+   "sitemapUrls": 9967,
+   "pages": 150,
+   "events": 940,
+   "kept": 5,
+   "linked": 0
+  },
+  {
+   "site": "ticketmaster",
+   "robots": "unreachable",
+   "sitemapUrls": 0,
+   "pages": 0,
+   "events": 0,
+   "kept": 0,
+   "linked": 0
+  },
+  {
+   "site": "eventfinda",
+   "robots": "ok",
+   "sitemapUrls": 0,
+   "pages": 0,
+   "events": 0,
+   "kept": 0,
+   "linked": 0
+  },
+  {
+   "site": "ticketfairy",
+   "robots": "ok",
+   "sitemapUrls": 0,
+   "pages": 0,
+   "events": 0,
+   "kept": 0,
+   "linked": 0
+  }
+ ]
+}
