@@ -2106,7 +2106,7 @@ const REG_BOX = RG.box;
 const FOOT_ST = "M688 -360 l-45 -121 -6 -24M755 -1128 l7 -11 23 -19 30 -23M637 -505 l-13 -46 -4 -29 1 -32M689 -1072 l-19 29 -7 25 2 37 13 125 -8 27 -35 97M755 -1128 l58 -42M932 -1258 l1 -8 43 -25 9 0M923 -1243 l-55 40M1001 -1300 l-14 15M932 -1258 l44 -25 9 -8M943 -1255 l-12 5M931 -1250 l-8 7M625 -736 l44 -117 1 -16 -16 -125 -1 -17 6 -31 14 -29 51 -40M626 -670 l5 9 8 7M637 -505 l6 10 9 10 5 3 10 1M626 -670 l-1 39 -4 19M621 -612 l-2 -19 1 -71 5 -34M635 -732 l-7 23 -2 39M724 -1111 l17 -12 14 -5M868 -1203 l-19 17 -91 68M758 -1118 l-13 7 -56 39M987 -1285 l-39 24 -5 6M1015 -1307 l-14 7M1015 -1307 l3 -4M985 -1291 l16 -9M985 -1291 l2 2 0 4M987 -1285 l-13 17 -9 7 -22 6M865 -1207 l18 -19 49 -32M815 -1181 l32 -24M813 -1170 l35 -21 17 -16M1037 -1314 l-22 7M926 -1254 l2 -7 -1 -10 4 -6 25 -15 20 1M558 -60 l9 -14 38 -92M558 -60 l-24 57M219 746 l15 -38M338 458 l52 -121M219 746 l-1 -15 -2 -4M605 -166 l73 -170M268 622 l55 -129M323 493 l15 -35M534 -3 l-114 267M234 708 l34 -86M390 337 l19 -46M678 -336 l10 -24M203 784 l16 -38M420 264 l-11 27M741 167 l59 -138M473 800 l101 -241M10179 -7836 l36 -85M10167 -7810 l12 -26M9823 -7001 l194 -498 94 -218M10159 -7836 l46 -89 8 -12 8 2M620 451 l24 -58M9672 -6627 l93 -227M10145 -7809 l-31 70M10121 -7731 l31 -49 15 -30M10215 -7921 l17 -46 27 -50M464 821 l9 -21M438 883 l26 -62M9765 -6854 l16 -38M9793 -6923 l30 -78M10111 -7717 l10 -14M9781 -6892 l12 -31M9655 -6586 l17 -41M10283 -8079 l16 -42M10259 -8017 l17 -32 1 -6M10277 -8055 l6 -24M574 559 l46 -108M1276 472 l-2 8 -3 4 -9 3 -76 -32 -7 -5 -3 -5M1315 475 l-11 3 -14 -2M909 301 l16 5 80 61 145 63 24 6M1295 469 l20 6M1170 443 l-70 -27 -98 -42 -82 -62 -11 -11M1315 475 l24 4M1174 436 l80 23M1290 476 l-38 -9 -82 -24M1254 459 l41 10M869 267 l-20 -14M625 46 l-60 -91 -7 -15M645 74 l96 93M625 46 l20 28M758 182 l-17 -15M909 301 l-14 -15 -26 -19M849 253 l-49 -37M800 216 l-1 -2M799 214 l-41 -32M287 43 l58 24 6 1 3 -4M909 301 l-11 1 -15 -6M413 101 l6 -1 37 16M643 194 l-164 -69M456 116 l23 9M883 296 l-240 -102M727 -455 l31 -70M688 -360 l27 -63M913 -857 l-13 25M841 -720 l40 -101M758 -525 l27 -66M785 -591 l7 -17 10 -6M802 -614 l3 -21 8 -19M813 -654 l28 -66M894 -851 l20 -31M922 -870 l-9 13M879 -780 l-27 65M715 -423 l12 -32M852 -715 l-27 66M900 -832 l-21 52M825 -649 l-7 25 -2 14M881 -821 l13 -30M1298 331 l-55 124M1231 302 l-57 134M1174 436 l-4 7";
 const GLOW_ST = "M741 167 l59 -138M741 167 l-31 75 -7 6 -17 41 2 6 -13 34 -24 56 -7 8M473 800 l101 -241M10179 -7836 l36 -85M10167 -7810 l12 -26M9823 -7001 l194 -498 94 -218M10159 -7836 l46 -89 8 -12 8 2M620 451 l24 -58M9672 -6627 l93 -227M10145 -7809 l-31 70M10121 -7731 l31 -49 15 -30M10215 -7921 l17 -46 27 -50M464 821 l9 -21M438 883 l26 -62M9765 -6854 l16 -38M9793 -6923 l30 -78M10111 -7717 l10 -14M9781 -6892 l12 -31M9655 -6586 l17 -41M10283 -8079 l13 -36 3 -6M10259 -8017 l17 -32 1 -6M10277 -8055 l6 -24M574 559 l46 -108";
 const kBase = (w, h) => document.documentElement.dataset.layout === "desktop" ? Math.min(w / 860, h / 1500) : w / 860;
-const RAINBOW_ROADS = false, DENSITY_GLOW = true;
+const RAINBOW_ROADS = false, DENSITY_GLOW = false;
 const K_CAP = 0.09, K_REGCAP = 1.6, K_WL = 0.03, K_LOD = 6e-3, K_REG = 0.012;
 const hitBox = (B, x0, x1, y0, y1) => x1 > B[0] && x0 < B[2] && y1 > B[1] && y0 < B[3];
 const BRAND = document.documentElement.dataset.brand, MIX = BRAND === "mix", EV = BRAND === "event" || MIX, NEO = document.documentElement.dataset.neo === "1";
@@ -2127,7 +2127,7 @@ const cm = (c) => {
   const L = 0.299 * r + 0.587 * g + 0.114 * b, v = Math.round(L < 24 ? L * 0.55 : Math.min(255, 12 + (L - 24) * 1.7)), h = v.toString(16).padStart(2, "0");
   return "#" + h + h + h;
 };
-const GLOW0 = [["#4A1FB8", 0.08, 70], ["#5B21C9", 0.096, 58], ["#6D22C4", 0.112, 47], ["#8E1FC0", 0.128, 37], ["#AE1FAA", 0.144, 28], ["#D02490", 0.16, 20], ["#E8307A", 0.192, 13], ["#FF5A47", 0.24, 8], ["#FF8A3A", 0.32, 4.5], ["#FFC24A", 0.9, 2]];
+const GLOW0 = [["#8E1FC0", 0.12, 34], ["#C42A9A", 0.16, 20], ["#E8307A", 0.2, 11], ["#FF8A3A", 0.32, 4.5], ["#FFC24A", 0.9, 2]];
 const GLOW = EV ? [["#1c1c1c", 0.1, 70], ["#262626", 0.12, 58], ["#323232", 0.14, 47], ["#424242", 0.16, 37], ["#585858", 0.18, 28], ["#767676", 0.2, 20], ["#9a9a9a", 0.24, 13], ["#c4c4c4", 0.3, 8], ["#e6e6e6", 0.42, 4.5], ["#ffffff", 0.95, 2]] : GLOW0;
 const RG_EXT = [-20004, -59721, 99433, 40663], DN_EXT = [-383828, 504257, -326866, 548061], AK_EXT = [-12378, -482548, 9364, -464898];
 const KNZ = Math.min(390 / (NZ_BOX[2] - NZ_BOX[0]), 720 / (NZ_BOX[3] - NZ_BOX[1]));
@@ -2986,16 +2986,16 @@ function StreetMap({ venues, isVisible, selectedId, onSelect, onHeatTap, heatOn,
     if (!view) return void 0;
     const t = setTimeout(() => {
       const { k: k2, tx: tx2, ty: ty2 } = view, { w, h } = size;
-      let dpr = Math.min(2, window.devicePixelRatio || 1);
+      let dpr = Math.min(1.75, window.devicePixelRatio || 1);
       const vx02 = -tx2 / k2, vx12 = (w - tx2) / k2, vy02 = -ty2 / k2, vy12 = (h - ty2) / k2;
       const g0 = glowRef.current;
       if (g0 && g0.k && Math.abs(g0.k / k2 - 1) < 1e-3) {
         const sx = (vx12 - vx02) * 0.5, sy = (vy12 - vy02) * 0.5;
         if (vx02 - sx > g0.x && vx12 + sx < g0.x + g0.w && vy02 - sy > g0.y && vy12 + sy < g0.y + g0.h) return;
       }
-      const PRE = 0.9, mx = (vx12 - vx02) * PRE, my = (vy12 - vy02) * PRE;
+      const PRE = 0.6, mx = (vx12 - vx02) * PRE, my = (vy12 - vy02) * PRE;
       const px = (vx12 - vx02 + 2 * mx) * k2 * (vy12 - vy02 + 2 * my) * k2;
-      const budget = 12e6;
+      const budget = 5e6;
       if (px * dpr * dpr > budget) dpr = Math.max(1, Math.sqrt(budget / px));
       const r = [vx02 - mx, vy02 - my, vx12 + mx, vy12 + my];
       const inWL = vx02 > WL_BOX[0] && vx12 < WL_BOX[2] && vy02 > WL_BOX[1] && vy12 < WL_BOX[3];
@@ -3003,8 +3003,11 @@ function StreetMap({ venues, isVisible, selectedId, onSelect, onHeatTap, heatOn,
       const cv = document.createElement("canvas");
       cv.width = Math.round((r[2] - r[0]) * k2 * dpr);
       cv.height = Math.round((r[3] - r[1]) * k2 * dpr);
+      const t0 = performance.now();
       try {
         drawCoastGlow(cv, k2, dpr, r, vis, kBase(size.w, size.h));
+        window.__dms = Math.round(performance.now() - t0);
+        window.__dpx = cv.width * cv.height;
       } catch (e) {
         try {
           console.error("map draw", e);
@@ -3012,7 +3015,9 @@ function StreetMap({ venues, isVisible, selectedId, onSelect, onHeatTap, heatOn,
         }
         return;
       }
+      const t1 = performance.now();
       cv.toBlob((bl) => {
+        window.__enc = Math.round(performance.now() - t1);
         if (!bl) return;
         const url = URL.createObjectURL(bl), im = new Image();
         im.onload = () => setGlow((g) => {
@@ -3020,7 +3025,7 @@ function StreetMap({ venues, isVisible, selectedId, onSelect, onHeatTap, heatOn,
           return { url, k: k2, x: r[0], y: r[1], w: r[2] - r[0], h: r[3] - r[1] };
         });
         im.src = url;
-      });
+      }, "image/jpeg", 0.9);
     }, 120);
     return () => clearTimeout(t);
   }, [view, size]);
