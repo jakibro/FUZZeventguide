@@ -2227,6 +2227,24 @@ const CoastVec = React.memo(function CoastVec2({ kq, f, nz, hi, rg, dn, ak, wl, 
   const W = hi ? NZ.wB : NZ.wA, C = hi ? NZ.cB : NZ.cA;
   return /* @__PURE__ */ React.createElement("g", { pointerEvents: "none", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("defs", null, nz && /* @__PURE__ */ React.createElement("clipPath", { id: "cv-nzw" }, /* @__PURE__ */ React.createElement("path", { d: W, transform: "scale(10)" })), nz && holes.length > 0 && /* @__PURE__ */ React.createElement("clipPath", { id: "cv-nzh" }, /* @__PURE__ */ React.createElement("path", { d: hol(holes, 10), transform: "scale(10)", clipRule: "evenodd" })), nz && rg && /* @__PURE__ */ React.createElement("clipPath", { id: "cv-rg" }, /* @__PURE__ */ React.createElement("path", { d: RG.w })), nz && rg && rg === 2 && /* @__PURE__ */ React.createElement("clipPath", { id: "cv-rgh" }, /* @__PURE__ */ React.createElement("path", { d: hol([WL_BOX], 1), clipRule: "evenodd" })), nz && dn && /* @__PURE__ */ React.createElement("clipPath", { id: "cv-dn" }, /* @__PURE__ */ React.createElement("path", { d: DN.w })), nz && ak && /* @__PURE__ */ React.createElement("clipPath", { id: "cv-ak" }, /* @__PURE__ */ React.createElement("path", { d: AK.w, clipRule: "evenodd" })), wl && /* @__PURE__ */ React.createElement("clipPath", { id: "cv-wlb" }, /* @__PURE__ */ React.createElement("path", { d: wbox })), wl && /* @__PURE__ */ React.createElement("clipPath", { id: "cv-wlw" }, /* @__PURE__ */ React.createElement("path", { d: MAP.water, clipRule: "evenodd" }))), nz && /* @__PURE__ */ React.createElement("g", { clipPath: holes.length ? "url(#cv-nzh)" : void 0 }, /* @__PURE__ */ React.createElement("g", { clipPath: "url(#cv-nzw)" }, /* @__PURE__ */ React.createElement("g", { transform: "scale(10)" }, lines(C, 10, 1)))), nz && rg && /* @__PURE__ */ React.createElement("g", { clipPath: "url(#cv-rg)" }, /* @__PURE__ */ React.createElement("g", { clipPath: rg === 2 ? "url(#cv-rgh)" : void 0 }, lines(RG.c, 1, 1))), nz && dn && /* @__PURE__ */ React.createElement("g", { clipPath: "url(#cv-dn)" }, lines(DN.c, 1, 1)), nz && ak && /* @__PURE__ */ React.createElement("g", { clipPath: "url(#cv-ak)" }, lines(AK.c, 1, 1)), wl && /* @__PURE__ */ React.createElement("g", { clipPath: "url(#cv-wlb)" }, /* @__PURE__ */ React.createElement("g", { clipPath: "url(#cv-wlw)" }, lines(MAP.shore, 1, wla))));
 });
+const buildCoastGlow = () => {
+  const M = 2e5, X0 = NZ_BOX[0] - M, Y0 = NZ_BOX[1] - M, bw = NZ_BOX[2] - NZ_BOX[0] + 2 * M, bh = NZ_BOX[3] - NZ_BOX[1] + 2 * M, S = 1500 / (NZ_BOX[3] - NZ_BOX[1]), cv = document.createElement("canvas");
+  cv.width = Math.round(bw * S);
+  cv.height = Math.round(bh * S);
+  const ctx = cv.getContext("2d");
+  ctx.setTransform(S * 10, 0, 0, S * 10, -X0 * S, -Y0 * S);
+  ctx.clip(new Path2D(NZ.wA));
+  const c = new Path2D(NZ.cA);
+  for (const [col, o, w] of COAST_GLOW) {
+    if (w < 5) continue;
+    ctx.globalAlpha = o;
+    ctx.strokeStyle = col;
+    ctx.lineWidth = w * 2.2 / (S * 10);
+    ctx.lineJoin = "bevel";
+    ctx.stroke(c);
+  }
+  return new Promise((res) => cv.toBlob((bl) => res(bl ? { url: URL.createObjectURL(bl), x: X0, y: Y0, w: bw, h: bh } : null), "image/png"));
+};
 function drawCoastGlow(cv, k, dpr, r, vis, kFit) {
   const ctx = cv.getContext("2d");
   ctx.clearRect(0, 0, cv.width, cv.height);
@@ -2244,7 +2262,9 @@ function drawCoastGlow(cv, k, dpr, r, vis, kFit) {
   } : (path, m, a) => {
     ctx.__raw = true;
     for (const [c, o, w] of COAST_GLOW) {
-      ctx.globalAlpha = o * a;
+      const ga = w >= 5 ? Math.min(1, Math.max(0, (k - 2e-3) / 8e-3)) : 1;
+      if (!ga) continue;
+      ctx.globalAlpha = o * a * ga;
       ctx.strokeStyle = c;
       ctx.lineWidth = Math.max(w * gs, w < 2 ? 1.6 : 0) / (k * m);
       ctx.lineJoin = "bevel";
@@ -2855,6 +2875,19 @@ function StreetMap({ venues, isVisible, selectedId, onSelect, onHeatTap, heatOn,
   const gRef = useRef(null);
   const thr = useRef(0);
   const [glow, setGlow] = useState(null);
+  const [cglow, setCglow] = useState(null);
+  useEffect(() => {
+    let on = true;
+    const t = setTimeout(() => {
+      buildCoastGlow().then((g) => {
+        if (on && g) setCglow(g);
+      });
+    }, 30);
+    return () => {
+      on = false;
+      clearTimeout(t);
+    };
+  }, []);
   const [glowC, setGlowC] = useState(null);
   const kFit = kBase(size.w, size.h);
   const fit = (w, h) => {
@@ -3313,7 +3346,7 @@ function StreetMap({ venues, isVisible, selectedId, onSelect, onHeatTap, heatOn,
     },
     /* @__PURE__ */ React.createElement("defs", null, MAP.labels.map((l, n) => /* @__PURE__ */ React.createElement("path", { key: n, id: "lp" + n, d: l.d })), /* @__PURE__ */ React.createElement("linearGradient", { id: "pinfill", gradientUnits: "userSpaceOnUse", x1: "0", y1: "-44", x2: "0", y2: "0" }, /* @__PURE__ */ React.createElement("stop", { offset: "0", stopColor: "#FFF1DC" }), /* @__PURE__ */ React.createElement("stop", { offset: ".38", stopColor: "#E8506A" }), /* @__PURE__ */ React.createElement("stop", { offset: ".62", stopColor: "#B3173A" }), /* @__PURE__ */ React.createElement("stop", { offset: "1", stopColor: "#FF8A2B" })), /* @__PURE__ */ React.createElement("linearGradient", { id: "pinfill-bar", gradientUnits: "userSpaceOnUse", x1: "0", y1: "-44", x2: "0", y2: "0" }, /* @__PURE__ */ React.createElement("stop", { offset: "0", stopColor: "#F3E6FF" }), /* @__PURE__ */ React.createElement("stop", { offset: ".38", stopColor: "#B06CF0" }), /* @__PURE__ */ React.createElement("stop", { offset: ".62", stopColor: "#7A2FC9" }), /* @__PURE__ */ React.createElement("stop", { offset: "1", stopColor: "#C58BFF" })), /* @__PURE__ */ React.createElement("linearGradient", { id: "pinfill-ev", gradientUnits: "userSpaceOnUse", x1: "0", y1: "-44", x2: "0", y2: "0" }, /* @__PURE__ */ React.createElement("stop", { offset: "0", stopColor: "#FFE9D2" }), /* @__PURE__ */ React.createElement("stop", { offset: ".38", stopColor: "#FF9A4A" }), /* @__PURE__ */ React.createElement("stop", { offset: ".62", stopColor: "#F26A12" }), /* @__PURE__ */ React.createElement("stop", { offset: "1", stopColor: "#FFB070" })), /* @__PURE__ */ React.createElement("linearGradient", { id: "pinfill-kb", gradientUnits: "userSpaceOnUse", x1: "0", y1: "-44", x2: "0", y2: "0" }, /* @__PURE__ */ React.createElement("stop", { offset: "0", stopColor: "#FFE0E4" }), /* @__PURE__ */ React.createElement("stop", { offset: ".38", stopColor: "#F2506A" }), /* @__PURE__ */ React.createElement("stop", { offset: ".62", stopColor: "#C8102E" }), /* @__PURE__ */ React.createElement("stop", { offset: "1", stopColor: "#FF7A7A" })), [["cool", [[0, "#A06BFF", 0.8], [0.4, "#6A2FE0", 0.4], [1, "#4B1FB8", 0]]], ["buzz", [[0, "#FFD21F", 0.95], [0.22, "#FFC21A", 0.8], [0.55, "#8B3DF0", 0.45], [1, "#5B22C9", 0]]], ["hot", [[0, "#FF8A1F", 1], [0.2, "#FF7A1A", 0.9], [0.45, "#FFA01F", 0.5], [0.72, "#8B3DF0", 0.35], [1, "#5B22C9", 0]]]].map(([n, stops]) => /* @__PURE__ */ React.createElement("radialGradient", { id: "heat-" + n, key: n }, stops.map(([o, c, a]) => /* @__PURE__ */ React.createElement("stop", { key: o, offset: o, stopColor: c, stopOpacity: a })))), [["hz-v", [[0, "#7B2DF2", 0.95], [0.62, "#6A24E2", 0.8], [0.88, "#5A20CC", 0.4], [1, "#4B1FB8", 0]]], ["hz-m", [[0, "#FF3A9C", 1], [0.62, "#F0268A", 0.85], [0.9, "#C21F8E", 0.35], [1, "#A01CB0", 0]]], ["hz-o", [[0, "#FFB22E", 1], [0.62, "#FF8A1F", 0.95], [0.92, "#FF6A2A", 0.4], [1, "#FF5A3A", 0]]], ["hz-y", [[0, "#FFEE80", 1], [0.65, "#FFCB3A", 0.75], [1, "#FFB02E", 0]]]].map(([n, stops]) => /* @__PURE__ */ React.createElement("radialGradient", { id: n, key: n }, stops.map(([o, c, a]) => /* @__PURE__ */ React.createElement("stop", { key: o, offset: o, stopColor: c, stopOpacity: a })))), /* @__PURE__ */ React.createElement("radialGradient", { id: "dens-red" }, /* @__PURE__ */ React.createElement("stop", { offset: "0", stopColor: "#FF1F2D", stopOpacity: "1" }), /* @__PURE__ */ React.createElement("stop", { offset: ".45", stopColor: "#E5121F", stopOpacity: ".6" }), /* @__PURE__ */ React.createElement("stop", { offset: "1", stopColor: "#B80F1A", stopOpacity: "0" })), /* @__PURE__ */ React.createElement("radialGradient", { id: "heat-peak" }, /* @__PURE__ */ React.createElement("stop", { offset: "0", stopColor: "#FF1F2D", stopOpacity: "1" }), /* @__PURE__ */ React.createElement("stop", { offset: ".4", stopColor: "#FF1F2D", stopOpacity: ".95" }), /* @__PURE__ */ React.createElement("stop", { offset: ".75", stopColor: "#E5121F", stopOpacity: ".5" }), /* @__PURE__ */ React.createElement("stop", { offset: "1", stopColor: "#E5121F", stopOpacity: "0" }))),
     /* @__PURE__ */ React.createElement("rect", { x: "0", y: "0", width: "100%", height: "100%", fill: "rgba(0,0,0,0.004)", pointerEvents: "all" }),
-    /* @__PURE__ */ React.createElement("g", { ref: gRef, transform: `translate(${tx} ${ty}) scale(${k})` }, glow && /* @__PURE__ */ React.createElement("image", { href: glow.url, x: glow.x, y: glow.y, width: glow.w, height: glow.h, preserveAspectRatio: "none", style: { pointerEvents: "none" } }), COAST_VEC && (() => {
+    /* @__PURE__ */ React.createElement("g", { ref: gRef, transform: `translate(${tx} ${ty}) scale(${k})` }, glow && /* @__PURE__ */ React.createElement("image", { href: glow.url, x: glow.x, y: glow.y, width: glow.w, height: glow.h, preserveAspectRatio: "none", style: { pointerEvents: "none" } }), cglow && k < 0.01 && /* @__PURE__ */ React.createElement("image", { style: { opacity: Math.min(1, Math.max(0, (0.01 - k) / 8e-3)), pointerEvents: "none" }, href: cglow.url, x: cglow.x, y: cglow.y, width: cglow.w, height: cglow.h, preserveAspectRatio: "none" }), COAST_VEC && (() => {
       const kq = Math.pow(2, Math.round(Math.log2(k) * 2) / 2), inWL = vx0 > WL_BOX[0] && vx1 < WL_BOX[2] && vy0 > WL_BOX[1] && vy1 < WL_BOX[3], nz = k < 0.045 || !inWL, rg = k >= K_REG && hitBox(REG_BOX, vx0, vx1, vy0, vy1), dn = k >= K_REG && hitBox(DN_BOX, vx0, vx1, vy0, vy1), ak = k >= 0.018 && hitBox(AK_BOX, vx0, vx1, vy0, vy1), wl = k >= 0.012;
       return /* @__PURE__ */ React.createElement(CoastVec, { kq, f: Math.max(0.35, Math.min(1, Math.sqrt(kq / 0.05))), nz, hi: k >= K_LOD, rg: nz && rg ? k >= 0.03 ? 2 : 1 : 0, dn: nz && dn, ak: nz && ak, wl, wla: Math.round(Math.min(1, (k - 0.012) / 0.018) * 10) / 10 });
     })(), DENSITY_GLOW && k >= 6e-3 && dens.length > 0 && /* @__PURE__ */ React.createElement("g", { pointerEvents: "none", "aria-hidden": "true", style: { opacity: densFade, mixBlendMode: "lighten" } }, dens.filter((c) => c.x > vx0 - 500 && c.x < vx1 + 500 && c.y > vy0 - 500 && c.y < vy1 + 500).map((c, i) => {
