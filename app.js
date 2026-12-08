@@ -2212,10 +2212,7 @@ function drawNeonColour(cv, k, dpr, r, vis) {
   if (vis.dn) one(DN, "dn", DN.box || DN_BOX);
 }
 const COAST_VEC = false;
-const COAST_GLOW = Array.from({ length: 18 }, (_, i) => {
-  const t = i / 17;
-  return ["#ffffff", i === 17 ? 1 : 0.03 + 0.34 * Math.pow(t, 2.6), 80 * Math.pow(1.6 / 80, t)];
-});
+const COAST_GLOW = [["#ffffff", 1, 6.5]];
 const CoastVec = React.memo(function CoastVec2({ kq, f, nz, hi, rg, dn, ak, wl, wla }) {
   const hol = (boxes, sc) => "M-1e8 -1e8H1e8V1e8H-1e8Z" + boxes.map((B) => `M${B[0] / sc} ${B[1] / sc}H${B[2] / sc}V${B[3] / sc}H${B[0] / sc}Z`).join("");
   const wbox = `M${WL_BOX[0]} ${WL_BOX[1]}H${WL_BOX[2]}V${WL_BOX[3]}H${WL_BOX[0]}Z`;
@@ -2250,7 +2247,7 @@ const buildNZStatic = () => {
   const M = 6e5, X0 = NZ_BOX[0] - M, Y0 = NZ_BOX[1] - M, bw = NZ_BOX[2] - NZ_BOX[0] + 2 * M, bh = NZ_BOX[3] - NZ_BOX[1] + 2 * M, S = 1100 / (NZ_BOX[3] - NZ_BOX[1]), cv = document.createElement("canvas");
   cv.width = Math.round(bw * S);
   cv.height = Math.round(bh * S);
-  COAST_CS = 3;
+  COAST_CS = 1;
   try {
     drawCoastGlow(cv, S, 1, [X0, Y0, X0 + bw, Y0 + bh], { nz: true, rg: false, dn: false, ak: false, wl: false }, 0.45);
   } finally {
@@ -2275,7 +2272,7 @@ function drawCoastGlow(cv, k, dpr, r, vis, kFit) {
   } : (path, m, a) => {
     ctx.__raw = true;
     for (const [c, o, w] of COAST_GLOW) {
-      const ga = w >= 5 ? Math.min(1, Math.max(0, (k - 2e-3) / 8e-3)) : 1;
+      const ga = 1;
       if (!ga) continue;
       ctx.globalAlpha = o * a * ga;
       ctx.strokeStyle = c;
@@ -2894,12 +2891,6 @@ function StreetMap({ venues, isVisible, selectedId, onSelect, onHeatTap, heatOn,
   useEffect(() => {
     let on = true;
     const t = setTimeout(() => {
-      buildNZStatic().then((g) => {
-        if (on && g) {
-          nzRef.current = g;
-          setNzimg(g);
-        }
-      });
     }, 10);
     return () => {
       on = false;
@@ -2909,9 +2900,6 @@ function StreetMap({ venues, isVisible, selectedId, onSelect, onHeatTap, heatOn,
   useEffect(() => {
     let on = true;
     const t = setTimeout(() => {
-      buildCoastGlow().then((g) => {
-        if (on && g) setCglow(g);
-      });
     }, 30);
     return () => {
       on = false;
