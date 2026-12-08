@@ -3003,7 +3003,21 @@ function StreetMap({ venues, isVisible, selectedId, onSelect, onHeatTap, heatOn,
       const mm = ml.current;
       if (!mm) return;
       const { w, h } = sizeRef.current, c = mm.getCenter(), k2 = Math.pow(2, mm.getZoom()) / (78271.517 * PL0.cl), p = fromLL(c.lat, c.lng);
-      if (gRef.current) gRef.current.setAttribute("transform", "translate(" + (w / 2 - p.x * k2) + " " + (h / 2 - p.y * k2) + ") scale(" + k2 + ")");
+      const ky = k2 * 111320 / 110574;
+      if (gRef.current) gRef.current.setAttribute("transform", "translate(" + (w / 2 - p.x * k2) + " " + (h / 2 - p.y * ky) + ") scale(" + k2 + " " + ky + ")");
+      if (/[?&]debug=pins/.test(location.search)) {
+        let d = document.getElementById("fuzz-dbg");
+        if (!d) {
+          d = document.createElement("div");
+          d.id = "fuzz-dbg";
+          d.style.cssText = "position:fixed;left:6px;top:60px;z-index:99999;background:#000c;color:#0f0;font:11px monospace;padding:6px;border-radius:6px;pointer-events:none;white-space:pre";
+          document.body.appendChild(d);
+        }
+        d.textContent = [["Wgtn stn", -41.2787, 174.7806], ["Auckland Sky Tower", -36.8485, 174.7622], ["Chch Cathedral Sq", -43.5309, 172.6365], ["Dunedin Octagon", -45.8742, 170.5036]].map(([n, la, lo]) => {
+          const q = fromLL(la, lo), a = mm.project([lo, la]), px = w / 2 + (q.x - p.x) * k2, py = h / 2 + (q.y - p.y) * ky;
+          return n + " map(" + Math.round(a.x) + "," + Math.round(a.y) + ") pin(" + Math.round(px) + "," + Math.round(py) + ") off " + Math.round(Math.hypot(a.x - px, a.y - py)) + "px";
+        }).join("\n") + "\nz " + mm.getZoom().toFixed(2) + " k " + k2.toExponential(2);
+      }
       if (svgRef.current) svgRef.current.style.setProperty("--ik", String(1 / k2));
     } catch (e) {
     }
