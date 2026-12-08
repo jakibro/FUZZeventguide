@@ -1859,11 +1859,20 @@ function DirBtn({ v }) {
     "Get directions"
   );
 }
+const TICKET_HOST = /(^|\.)(ticketmaster|moshtix|ticketek|flicket|iticket|humanitix|eventbrite|eventfinda|oztix|ticketfairy|ticketebo|tickettailor|ticketsrus|dice|eventix|tixr|universe|ticketweb|astralpeople|ticketco|bookme|frontier-tickets|ticketbooth|seetickets|ticketlink|tickets)\./i;
+const isTicketUrl = (u) => {
+  try {
+    const x = new URL(u);
+    return TICKET_HOST.test(x.hostname) || /undertheradar\.co\.nz$/i.test(x.hostname) && /^\/ticket\//.test(x.pathname);
+  } catch (e) {
+    return false;
+  }
+};
 function TicketBtn({ v, say, compact }) {
   const cls = `cta w-full ${compact ? "h-11 text-[15px]" : "h-[54px] text-[18px]"} rounded-full font-bold inline-flex items-center justify-center gap-2 no-underline`;
   if (v.osm) return /* @__PURE__ */ React.createElement("a", { className: cls, href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.name + " " + v.street + " " + cityName(v))}`, target: "_blank", rel: "noopener noreferrer" }, "Directions");
   if (v.guide && !v.utr) return /* @__PURE__ */ React.createElement("a", { className: cls, href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.name + " " + v.street + " " + cityName(v))}`, target: "_blank", rel: "noopener noreferrer" }, v.entry === "free" ? "Free entry \xB7 Directions" : "Directions");
-  if (v.utr) return /* @__PURE__ */ React.createElement("a", { className: cls, href: v.utr, target: "_blank", rel: "noopener noreferrer" }, "Buy Tickets");
+  if (v.utr) return /* @__PURE__ */ React.createElement("a", { className: cls, href: v.utr, target: "_blank", rel: "noopener noreferrer" }, isTicketUrl(v.utr) ? "Buy Tickets" : "Event page");
   if (v.entry === "free" && !v.diy) return /* @__PURE__ */ React.createElement("a", { className: cls, href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.name + " " + v.street + " " + cityName(v))}`, target: "_blank", rel: "noopener noreferrer" }, "Free entry \xB7 Directions");
   if (v.diy) return /* @__PURE__ */ React.createElement("button", { type: "button", className: cls, onClick: () => say("The organiser shares the address") }, "Free \xB7 Ask for the address");
   return null;
