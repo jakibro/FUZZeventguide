@@ -769,6 +769,19 @@ const GUIDE6 = [
   w6("erskine-sun", "sun", "erskine", "Christmas Carols", "", "band", "Carols"),
   w6("museum-tue", "tue", "museum", "Carmen Forever", "Celebrating the life and legacy of Carmen Tione Rupe on the anniversary of her passing. Special events all day", "other", "Tribute", { time: "10:00 AM", start: "10 AM to 4 PM" })
 ];
+(window.FUZZ_GUIDES || []).forEach((gd) => {
+  const mer = (lat, lon) => {
+    const R = 6378137, cl = Math.cos((-41.28971 + -41.317085) / 2 * Math.PI / 180), m0 = R * Math.log(Math.tan(Math.PI / 4 + -41.28971 * Math.PI / 360)), m = R * Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360));
+    return [Math.round((lon - 174.76802) * 111320 * cl * 10) / 10, Math.round((m0 - m) * cl * 110574 / 111320 * 10) / 10];
+  };
+  Object.entries(gd.venues || {}).forEach(([k, v]) => {
+    if (!GV[k]) GV[k] = { name: v.name, street: v.street || "", ref: v.lat != null ? mer(v.lat, v.lon) : null };
+  });
+  (gd.gigs || []).forEach((r) => {
+    if (!GV[r.venue]) return;
+    GUIDE6.push(gg("x-" + r.id, "wed", r.venue, r.act, r.with || "", r.kind || "band", r.genre || "", { src: gd.src || "Gig guide", date: r.date, ...r.time ? { time: r.time } : {}, ...r.start ? { start: r.start } : {}, ...r.utr ? { utr: r.utr } : {}, ...r.url ? { url: r.url } : {}, ...r.fb ? { fb: r.fb } : {} }));
+  });
+});
 GUIDE6.forEach((g) => {
   const r = GV[Object.keys(GV).find((k) => GV[k].name === g.name)].ref;
   const p = fixPos(r);
@@ -2067,7 +2080,7 @@ function PinRaw({ v, wx, wy, k, selected, fav, hot, scale, onSelect, following }
           onSelect(v.id);
         }
       },
-      transform: `translate(${wx} ${wy}) scale(${(scale || 1) * (v.sponsored ? 1.7 : following ? 1.8 : v.kind === "bar" || v.kebab ? 0.8 : 1.3) / k})`,
+      transform: `translate(${wx} ${wy}) scale(${(scale || 1) * (v.sponsored ? 2.2 : following ? 2.3 : v.kind === "bar" || v.kebab ? 1.05 : 1.7) / k})`,
       style: { cursor: "pointer", outline: "none" }
     },
     /* @__PURE__ */ React.createElement("g", { className: "pin-in", style: { transform: selected ? "scale(1.2)" : void 0 } }, selected && /* @__PURE__ */ React.createElement("circle", { className: "ping", cy: "-24", r: "14", fill: "none", stroke: pk === "bar" ? "#C58BFF" : pk === "other" ? "#FF9A4A" : pk === "kebab" ? "#F2506A" : "#FF5C8A", strokeWidth: "2" }), following && /* @__PURE__ */ React.createElement("g", { pointerEvents: "none" }, /* @__PURE__ */ React.createElement("defs", null, /* @__PURE__ */ React.createElement("linearGradient", { id: "fzPin", x1: "0", y1: "0", x2: "1", y2: "1" }, /* @__PURE__ */ React.createElement("stop", { offset: "0", stopColor: "#FF8A1F" }), /* @__PURE__ */ React.createElement("stop", { offset: ".35", stopColor: "#F0345A" }), /* @__PURE__ */ React.createElement("stop", { offset: ".65", stopColor: "#E5254A" }), /* @__PURE__ */ React.createElement("stop", { offset: "1", stopColor: "#7C3AED" })), /* @__PURE__ */ React.createElement("radialGradient", { id: "fzGlow" }, /* @__PURE__ */ React.createElement("stop", { offset: "0", stopColor: "#FF8A1F", stopOpacity: ".75" }), /* @__PURE__ */ React.createElement("stop", { offset: ".45", stopColor: "#E5254A", stopOpacity: ".4" }), /* @__PURE__ */ React.createElement("stop", { offset: "1", stopColor: "#7C3AED", stopOpacity: "0" }))), /* @__PURE__ */ React.createElement("circle", { cy: "-26", r: "34", fill: "url(#fzGlow)" })), NEO ? (() => {
@@ -2899,12 +2912,13 @@ const vecStyle = () => {
       { id: "water", type: "fill", source: SRC, "source-layer": "water", paint: { "fill-color": "#060D1B" } },
       /* one crisp white coast line, no glow */
       { id: "coast", type: "line", source: SRC, "source-layer": "water", layout: { "line-join": "round" }, paint: { "line-color": "#FFFFFF", "line-width": ["interpolate", ["linear"], ["zoom"], 4, 2, 12, 3, 17, 3.4] } },
-      /* simpler streets: only real streets, light grey, a little thicker */
-      road("r-minor", ["minor"], 13.5, "#6B707E", 0.8, 8),
-      road("r-tert", ["tertiary"], 10.5, "#9096A6", 0.9, 11),
-      /* main roads: white, with a band of colour that flows along the centre */
-      road("r-main", ["motorway", "trunk", "primary", "secondary"], 6, "#FFFFFF", 1.2, 14, { "line-opacity": 1 }),
-      Object.assign(road("rb-flow", ["motorway", "trunk", "primary", "secondary"], 6, rain, 0.7, 7, { "line-dasharray": FLOW_FRAMES[0] }), { layout: { "line-cap": "butt", "line-join": "round" } })
+      { id: "bldg", type: "fill", source: SRC, "source-layer": "building", minzoom: 15, paint: { "fill-color": "#25252D", "fill-opacity": ["interpolate", ["linear"], ["zoom"], 15, 0, 16, 1] } },
+      { id: "river", type: "line", source: SRC, "source-layer": "waterway", minzoom: 9, paint: { "line-color": "#0B1830", "line-width": ["interpolate", ["linear"], ["zoom"], 9, 0.5, 16, 3] } },
+      road("r-svc", ["service"], 15, "#4A4E5A", 0.5, 4),
+      road("r-minor", ["minor"], 12.5, "#6B707E", 0.9, 9),
+      road("r-tert", ["tertiary"], 10, "#9096A6", 1, 12),
+      road("r-sec", ["secondary"], 8, "#D5D8E2", 1.2, 15),
+      road("r-main", ["motorway", "trunk", "primary"], 5, "#FFFFFF", 1.6, 19, { "line-opacity": 1 })
     ]
   };
 };
@@ -2956,19 +2970,10 @@ function StreetMap({ venues, isVisible, selectedId, onSelect, onHeatTap, heatOn,
       return void 0;
     }
     ml.current = m;
-    let fi = 0, flow = 0;
     m.on("load", () => {
       loaded = true;
       clearTimeout(to);
       mlSync(viewRef.current, false);
-      flow = setInterval(() => {
-        if (document.hidden) return;
-        fi = (fi + 1) % FLOW_FRAMES.length;
-        try {
-          m.setPaintProperty("rb-flow", "line-dasharray", FLOW_FRAMES[fi]);
-        } catch (e) {
-        }
-      }, 130);
     });
     m.on("error", (ev) => {
       if (!loaded) {
@@ -2983,7 +2988,6 @@ function StreetMap({ venues, isVisible, selectedId, onSelect, onHeatTap, heatOn,
     return () => {
       dead = true;
       clearTimeout(to);
-      clearInterval(flow);
       try {
         m.remove();
       } catch (e) {
@@ -3465,7 +3469,7 @@ function StreetMap({ venues, isVisible, selectedId, onSelect, onHeatTap, heatOn,
     const hot = lv.k === "hot", buzz = lv.k === "buzz";
     return /* @__PURE__ */ React.createElement("g", { key: v.id, style: { opacity: op, transition: "opacity .5s" } }, lay("v0", "url(#hz-v)", hot ? 1.05 : buzz ? 0.9 : 0.8, 0, 0, 1), lay("v1", "url(#hz-v)", 0.6, Math.cos(ang) * d1, Math.sin(ang) * d1, 0.9), lay("v2", "url(#hz-v)", 0.5, Math.cos(ang2) * d1 * 1.1, -Math.sin(ang2) * d1 * 1.1, 0.8), lay("m0", "url(#hz-m)", hot ? 0.72 : buzz ? 0.55 : 0.42, 0, 0, 1), lay("m1", "url(#hz-m)", 0.36, Math.cos(ang) * d2, Math.sin(ang) * d2, 0.85), (buzz || hot) && lay("o0", "url(#hz-o)", hot ? 0.5 : 0.36, 0, 0, 1), hot && lay("y0", "url(#hz-y)", 0.24, 0, 0, 1), h >= 88 && lay("p0", "url(#heat-peak)", 0.22 + 0.2 * Math.max(0, Math.min(1, (h - 88) / 12)), 0, 0, 0.9));
   })))) : null, [placed, timeIdx, heatOn, heatOn_]);
-  return /* @__PURE__ */ React.createElement("div", { ref: wrapRef, className: "absolute inset-0 overflow-hidden", style: { background: LAND_COL } }, VEC_WANT && !vecOn && /* @__PURE__ */ React.createElement("div", { style: { position: "absolute", left: 8, right: 8, bottom: 96, zIndex: 20, fontSize: 11, color: "#ffd7d7", background: "rgba(120,20,20,.8)", padding: "6px 8px", borderRadius: 8, pointerEvents: "none" } }, "Vector map off: ", window.maplibregl ? vecWhy || "starting\u2026" : "map library did not load"), vecOn && /* @__PURE__ */ React.createElement("div", { ref: mlDiv, style: { position: "absolute", inset: 0, filter: dimmed ? "blur(3px) brightness(.55)" : "none", transition: "filter .3s" } }), /* @__PURE__ */ React.createElement(
+  return /* @__PURE__ */ React.createElement("div", { ref: wrapRef, className: "absolute inset-0 overflow-hidden", style: { background: LAND_COL } }, VEC_WANT && vecOn && /* @__PURE__ */ React.createElement("div", { style: { position: "absolute", left: 6, bottom: 94, zIndex: 20, fontSize: 9, color: "rgba(255,255,255,.45)", pointerEvents: "none" } }, "vector map v5"), VEC_WANT && !vecOn && /* @__PURE__ */ React.createElement("div", { style: { position: "absolute", left: 8, right: 8, bottom: 96, zIndex: 20, fontSize: 11, color: "#ffd7d7", background: "rgba(120,20,20,.8)", padding: "6px 8px", borderRadius: 8, pointerEvents: "none" } }, "Vector map off: ", window.maplibregl ? vecWhy || "starting\u2026" : "map library did not load"), vecOn && /* @__PURE__ */ React.createElement("div", { ref: mlDiv, style: { position: "absolute", inset: 0, filter: dimmed ? "blur(3px) brightness(.55)" : "none", transition: "filter .3s" } }), /* @__PURE__ */ React.createElement(
     "svg",
     {
       width: size.w,
