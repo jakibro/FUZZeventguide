@@ -1,0 +1,11 @@
+import { eventsFromHtml, robotsAllows, sitemapsOf, locsOf } from './jsonld.mjs';
+import assert from 'node:assert';
+const html = `<html><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Event","name":"The Pharcyde &amp; Yonder","startDate":"2026-12-09T20:00:00+13:00","url":"https://www.moshtix.co.nz/v2/event/x/1","location":{"@type":"Place","name":"Meow Nui","address":{"streetAddress":"92 Vivian St","addressLocality":"Wellington"},"geo":{"latitude":-41.2957,"longitude":174.7779}},"image":["https://img/x.jpg"],"performer":[{"name":"The Pharcyde"}],"offers":{"price":"45","url":"https://t/x"}}]}</script></html>`;
+const e = eventsFromHtml(html, 'https://p')[0];
+assert.equal(e.name, 'The Pharcyde & Yonder'); assert.equal(e.venue, 'Meow Nui'); assert.equal(e.lat, -41.2957); assert.equal(e.performers[0], 'The Pharcyde'); assert.equal(e.image, 'https://img/x.jpg');
+const robots = 'User-agent: *\nDisallow: /account\nDisallow: /search\nAllow: /event\nSitemap: https://s/sitemap.xml\n';
+assert.equal(robotsAllows(robots, '/event/1'), true); assert.equal(robotsAllows(robots, '/account/x'), false);
+assert.equal(robotsAllows('User-agent: *\nDisallow: /', '/event/1'), false);
+assert.equal(robotsAllows('User-agent: FUZZ-prototype\nDisallow: /\nUser-agent: *\nAllow: /', '/e'), false);
+assert.deepEqual(sitemapsOf(robots), ['https://s/sitemap.xml']); assert.deepEqual(locsOf('<urlset><url><loc>https://a/1</loc></url></urlset>'), ['https://a/1']);
+console.log('JSONLD OK');

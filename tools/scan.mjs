@@ -108,6 +108,17 @@ async function ogImage(u) {
   try { const ac = new AbortController(); const t = setTimeout(() => ac.abort(), 8000); const r = await fetch(u, { headers: { 'User-Agent': UA }, signal: ac.signal, redirect: 'follow' }); clearTimeout(t); if (r.ok && /html/i.test(r.headers.get('content-type') || '')) { const h = (await r.text()).slice(0, 200000); const m = /<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i.exec(h) || /<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i.exec(h); if (m && /^https:\/\//.test(m[1])) out = m[1].replace(/&amp;/g, '&'); } } catch (e) { /* none */ }
   icache[k] = out; return out;
 }
+
+/* UTR titles sometimes end with the city ("The Pharcyde Wellington"): drop it so the act is just the act */
+const CITY_TAIL = /\s*[-–,(]?\s*\b(Wellington|Auckland|Christchurch|Dunedin|Hamilton|Tauranga|Nelson|Queenstown|Napier|Hastings|Palmerston North|Rotorua|Whangarei|Whangārei|Invercargill|New Plymouth|Lyttelton|Raglan|Wanaka|Wānaka|Gisborne|Whanganui|Taupō|Taupo)\)?\s*$/i;
+const cleanAct = (a) => { const t = String(a || '').trim(), c = t.replace(CITY_TAIL, '').trim(); return c.length >= 2 && c !== t && t.split(/\s+/).length > 1 ? c : t; };
+const pnorm = (x) => String(x || '').toLowerCase().replace(/&/g, 'and').replace(/^the\s+/, '').replace(/[^a-z0-9]+/g, '');
+async function applePrev(act) {
+  const k = 'ap|' + pnorm(act); if (k in icache) return icache[k];
+  let out = null; await sleep(3300);
+  try { const r = await fetch('https://itunes.apple.com/search?media=music&entity=song&attribute=artistTerm&limit=25&country=NZ&term=' + encodeURIComponent(act), { headers: { 'User-Agent': UA } }); const j = r.ok ? await r.json() : {}; const m = (j.results || []).find((x) => pnorm(x.artistName) === pnorm(act) && x.previewUrl); out = m ? { u: m.previewUrl, t: m.trackName, l: m.trackViewUrl, a: m.artistName } : null; } catch (e) { return null; }
+  icache[k] = out; return out;
+}
 const VENUEWORD = /\b(venue|theatre|theater|bar|pub|hall|club|hotel|arena|centre|center|stadium|nightclub|cafe|restaurant|church|cathedral|gallery|concert|auditorium|tavern)\b/i;
 async function venueImg(name) {
   const k = 'vn|' + norm(name); if (k in icache) return icache[k];
@@ -117,7 +128,7 @@ async function venueImg(name) {
 }
 
 const links = await collectLinks(); log('gig links found:', links.length);
-const gigs = [], venues = {}; let skipped = 0, bios = 0;
+const gigs = [], venues = {}; let skipped = 0, bios = 0, pvN = 0;
 for (const url of links) {
   if (gigs.length >= MAX_GIGS) break;
   let html; try { await sleep(350); const r = await fetch(url, { headers: { 'User-Agent': UA } }); if (!r.ok) { skipped++; continue; } html = await r.text(); } catch (e) { skipped++; continue; }
@@ -125,17 +136,18 @@ for (const url of links) {
   if (!g.date || g.date < today || g.date > horizon || !g.venue) { skipped++; continue; }
   const vf = await venueFor(g.venue, g.city); if (!vf) { skipped++; continue; }
   if (!vf.known) venues[vf.key] = vf.v;
-  const act = g.acts[0] || actFromTitle(g.title); if (!act) { skipped++; continue; }
+  const act = cleanAct(g.acts[0] || actFromTitle(g.title)); if (!act) { skipped++; continue; }
   const rec = { id: g.id, date: g.date, venue: vf.key, act, with: g.acts.length > 1 ? 'w/ ' + g.acts.slice(1, 5).join(', ') : '', kind: /\b(dj|club night|party)\b/i.test(g.title) ? 'dj' : 'band', genre: g.genres.slice(0, 3).join(' · '), time: g.start || '', start: [g.doors && 'Doors ' + g.doors, g.start && 'Starts ' + g.start].filter(Boolean).join(' · ') || 'Time not listed', url: g.page };
   if (g.ticket) rec.utr = g.ticket; if (g.fb) rec.fb = g.fb; if (g.ig) rec.ig = g.ig; if (g.spotify) rec.spotify = g.spotify; if (g.apple) rec.apple = g.apple; if (g.price) rec.price = g.price; if (g.entry) rec.entry = g.entry;
   if (bios < 250) { const b = await bioFor(act); if (b) { rec.bio = b.text; rec.bioSrc = b.src; if (b.img) rec.img = b.img; bios++; } }
   if (!rec.img) { for (const u of [g.bandcamp, g.web]) { if (!u || rec.img) continue; const o = await ogImage(u); if (o) rec.img = o; } }
   if (!rec.img) { const d = await deezerImg(act); if (d) rec.img = d; }
   if (g.poster) rec.poster = g.poster;
+  { const pv = await applePrev(act); if (pv) { rec.pv = pv; pvN++; } }
   { const vi = await venueImg(g.venue); if (vi) rec.vimg = vi; }
   gigs.push(rec);
 }
-log('gigs kept:', gigs.length, 'skipped:', skipped, 'new venues:', Object.keys(venues).length, 'bios:', bios);
+log('apple previews attached:', pvN, 'of', gigs.length); log('gigs kept:', gigs.length, 'skipped:', skipped, 'new venues:', Object.keys(venues).length, 'bios:', bios);
 fs.mkdirSync('data', { recursive: true }); fs.mkdirSync('guides', { recursive: true });
 fs.writeFileSync('data/venue-cache.json', JSON.stringify(vcache)); fs.writeFileSync('data/bio-cache.json', JSON.stringify(bcache)); fs.writeFileSync('data/img-cache.json', JSON.stringify(icache));
 if (gigs.length) {

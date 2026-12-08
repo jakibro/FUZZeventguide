@@ -778,6 +778,12 @@ const GUIDE6 = [
     if (!GV[k]) GV[k] = { name: v.name, street: v.street || "", ref: v.lat != null ? mer(v.lat, v.lon) : null };
   });
   (gd.gigs || []).forEach((r) => {
+    if (r.pv && r.act) {
+      window.__FUZZ_PREV = window.__FUZZ_PREV || {};
+      window.__FUZZ_PREV[String(r.act).trim().toLowerCase()] = [r.pv, Date.now()];
+    }
+  });
+  (gd.gigs || []).forEach((r) => {
     if (!GV[r.venue]) return;
     GUIDE6.push(gg("x-" + r.id, "wed", r.venue, r.act, r.with || "", r.kind || "band", r.genre || "", { src: gd.src || "Gig guide", date: r.date, ...r.time ? { time: r.time } : {}, ...r.start ? { start: r.start } : {}, ...r.utr ? { utr: r.utr } : {}, ...r.url ? { url: r.url } : {}, ...r.fb ? { fb: r.fb } : {}, ...r.ig ? { ig: r.ig } : {}, ...r.spotify ? { spotify: r.spotify } : {}, ...r.apple ? { apple: r.apple } : {}, ...r.entry ? { entry: r.entry } : {}, ...r.price ? { price: r.price } : {}, ...r.img ? { cover: r.img } : {}, ...r.poster ? { poster: r.poster } : {}, ...r.vimg ? { vphotoAuto: r.vimg } : {} }));
   });
@@ -4491,6 +4497,10 @@ const PREVC = (() => {
     m = JSON.parse(localStorage.getItem("fuzz_prev_v1") || "{}");
   } catch (e) {
   }
+  const sd = window.__FUZZ_PREV || {};
+  Object.keys(sd).forEach((k) => {
+    if (!m[k] || !m[k][0]) m[k] = sd[k];
+  });
   return m;
 })();
 const PREV_Q = [];

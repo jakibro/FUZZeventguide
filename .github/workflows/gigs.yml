@@ -14,11 +14,14 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - name: Test the parser
-        run: node tools/test-parse.mjs
+        run: node tools/test-parse.mjs && node tools/test-jsonld.mjs
       - name: Install browser
         run: npm i --no-save playwright && npx playwright install --with-deps chromium
       - name: Scan
         run: node tools/scan.mjs
+      - name: Ticketing sites (public event data, robots.txt obeyed)
+        continue-on-error: true
+        run: node tools/sources.mjs
       - name: Keep debug files
         if: always()
         uses: actions/upload-artifact@v4
