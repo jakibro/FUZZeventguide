@@ -8,6 +8,7 @@ const USER = process.env.EVENTFINDA_USER, PASS = process.env.EVENTFINDA_PASS, FI
 if (!FIX && (!USER || !PASS)) { console.log('Eventfinda: no credentials set, skipping'); process.exit(0); }
 const BASE = 'https://api.eventfinda.co.nz/v2/events.json', ROWS = 20, MAX_PAGES = +process.env.EF_MAX_PAGES || 150, DAYS = 100;
 const FEST = /\b(festival|fest|fiesta|carnival|jamboree)\b/i;
+const FEST_ACT = /\b(festival|fest|fiesta|carnival|jamboree)\b/i, NOT_FEST = /\b(film|movie|christmas|xmas|lights|floral|tree|parade|food|wine|beer|food truck|comedy|fashion|book|writers|science|garden|flower|art|craft|santa)\b/i;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const inNZ = (la, lo) => la != null && lo != null && la < -34 && la > -48.5 && lo > 165.5 && lo < 179;
 const NOT_MUSIC = /\b(comedy|stand-?up|workshop|conference|seminar|expo|exhibition|class|course|fundrais|quiz|kids|tasting|market|retreat|webinar|masterclass)\b/i;
@@ -38,7 +39,8 @@ const bestImg = (e) => {
 const slug = (s) => norm(s).slice(0, 24) || 'v';
 
 const guide = { src: 'Eventfinda', venues: {}, gigs: [] };
-const PASSES = [{ q: { category_slug: 'concerts-gig-guide' } }, { q: { q: 'festival' }, fest: true }];
+/* music category only: a festival pin means a music festival, so pie fests, film festivals and Christmas lights stay off the map */
+const PASSES = [{ q: { category_slug: 'concerts-gig-guide' } }];
 const ids = new Set();
 for (const pass of PASSES) {
 let seen = 0, total = Infinity;
@@ -52,11 +54,14 @@ for (let p = 0; p < MAX_PAGES && seen < total; p++) {
     const m = String(e.datetime_start || '').match(/^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})/); if (!m || m[1] < today || m[1] > end) continue;
     const la = e.point && +e.point.lat, lo = e.point && +e.point.lng; if (!inNZ(la, lo)) continue;
     const vname = ((e.location && e.location.name) || String(e.address || '').split(',')[0] || '').trim(); if (!vname) continue;
-    const act = (actFromTitle(e.name) || e.name || '').replace(/\s+/g, ' ').trim(); if (!act || act.length > 80) continue;
+    const isFest = FEST.test(e.name || '') && FEST_ACT.test(e.name || '') ; /* a festival is the event itself, not each act playing at it */
+    if (FEST.test(e.name || '') && NOT_FEST.test(e.name || '')) continue;
+    const act = (isFest ? String(e.name).split(/\s+[:|]\s+|\s+-\s+/)[0] : (actFromTitle(e.name) || e.name || '')).replace(/\s+/g, ' ').trim(); if (!act || act.length > 80) continue;
     const vk = 'ef-' + (e.location && e.location.id ? e.location.id : slug(vname));
     guide.venues[vk] = { name: vname, street: String(e.address || e.location_summary || '').trim(), lat: +la.toFixed(6), lon: +lo.toFixed(6) };
-    const rec = { id: 'ef' + e.id, date: m[1], venue: vk, act, with: '', kind: FEST.test(e.name) ? 'festival' : /\b(dj|club night|party)\b/i.test(e.name) ? 'dj' : 'band', genre: '', time: m[2], start: m[2], src: 'eventfinda' };
+    const rec = { id: 'ef' + e.id, date: m[1], venue: vk, act, with: '', kind: isFest ? 'festival' : /\b(dj|club night|party)\b/i.test(e.name) ? 'dj' : 'band', genre: '', time: m[2], start: m[2], src: 'eventfinda' };
     if (e.is_free) rec.entry = 'free'; const img = bestImg(e); if (img) rec.img = img;
+    if (isFest && guide.gigs.some((g) => g.kind === 'festival' && norm(g.act) === norm(act) && g.venue === vk)) continue;
     guide.gigs.push(rec);
   }
   await sleep(300);
