@@ -43,7 +43,7 @@ export const parseGig = (html, url) => {
   const links = linksOf(html).map((u) => [classify(u), u]).filter((x) => x[0]);
   const pick = (k) => { const f = links.find((x) => x[0] === k); return f ? f[1] : ''; };
   const idm = /\/gig\/(\d+)\//.exec(url || ''); 
-  return { id: idm ? idm[1] : '', title, date, venue, city, doors, start, entry, price, genres, acts, ticket: pick('ticket'), ig: pick('ig'), fb: pick('fb'), spotify: pick('spotify'), bandcamp: pick('bandcamp'), apple: pick('apple'), web: pick('web'), youtube: pick('youtube'), page: url };
+  return { id: idm ? idm[1] : '', title, date, venue, city, doors, start, entry, price, genres, acts, ticket: pick('ticket'), ig: pick('ig'), fb: pick('fb'), spotify: pick('spotify'), bandcamp: pick('bandcamp'), apple: pick('apple'), web: pick('web'), youtube: pick('youtube'), poster: ((/property="og:image"\s+content="([^"]+)"/i.exec(html) || [])[1] || '').replace(/&amp;/g, '&'), page: url };
 };
 export const actFromTitle = (title) => String(title || '').split(/\s+[-–—]\s+|\s*:\s+|\s+\(/)[0].replace(/^["'‘’“”]|["'‘’“”]$/g, '').trim();
 export const norm = (s) => String(s || '').toLowerCase().replace(/&/g, 'and').replace(/^the\s+/, '').replace(/[^a-z0-9]+/g, '');

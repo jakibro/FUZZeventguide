@@ -91,6 +91,23 @@ async function bioFor(act) {
   bcache[k] = out; return out;
 }
 
+
+/* photos from free sources: Wikipedia (exact title), Deezer public artist search (exact name), Wikipedia for venues (exact title, must read like a venue) */
+const icache = readJSON('data/img-cache.json', {});
+async function deezerImg(act) {
+  const k = 'dz|' + norm(act); if (k in icache) return icache[k];
+  let out = ''; await sleep(250);
+  try { const r = await fetch('https://api.deezer.com/search/artist?q=' + encodeURIComponent(act) + '&limit=5', { headers: { 'User-Agent': UA } }); const j = r.ok ? await r.json() : {}; const m = (j.data || []).find((x) => norm(x.name) === norm(act) && x.picture_big && !/\/images\/artist\/\//.test(x.picture_big)); out = m ? m.picture_big : ''; } catch (e) { /* none */ }
+  icache[k] = out; return out;
+}
+const VENUEWORD = /\b(venue|theatre|theater|bar|pub|hall|club|hotel|arena|centre|center|stadium|nightclub|cafe|restaurant|church|cathedral|gallery|concert|auditorium|tavern)\b/i;
+async function venueImg(name) {
+  const k = 'vn|' + norm(name); if (k in icache) return icache[k];
+  let out = ''; await sleep(300);
+  try { const r = await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(name.replace(/ /g, '_')), { headers: { 'User-Agent': UA } }); const j = r.ok ? await r.json() : {}; if (j.type === 'standard' && norm(String(j.title).replace(/\s*\(.*\)$/, '')) === norm(name) && VENUEWORD.test(j.extract || '') && j.thumbnail) out = j.thumbnail.source; } catch (e) { /* none */ }
+  icache[k] = out; return out;
+}
+
 const links = await collectLinks(); log('gig links found:', links.length);
 const gigs = [], venues = {}; let skipped = 0, bios = 0;
 for (const url of links) {
@@ -104,11 +121,14 @@ for (const url of links) {
   const rec = { id: g.id, date: g.date, venue: vf.key, act, with: g.acts.length > 1 ? 'w/ ' + g.acts.slice(1, 5).join(', ') : '', kind: /\b(dj|club night|party)\b/i.test(g.title) ? 'dj' : 'band', genre: g.genres.slice(0, 3).join(' · '), time: g.start || '', start: [g.doors && 'Doors ' + g.doors, g.start && 'Starts ' + g.start].filter(Boolean).join(' · ') || 'Time not listed', url: g.page };
   if (g.ticket) rec.utr = g.ticket; if (g.fb) rec.fb = g.fb; if (g.ig) rec.ig = g.ig; if (g.spotify) rec.spotify = g.spotify; if (g.apple) rec.apple = g.apple; if (g.price) rec.price = g.price; if (g.entry) rec.entry = g.entry;
   if (bios < 250) { const b = await bioFor(act); if (b) { rec.bio = b.text; rec.bioSrc = b.src; if (b.img) rec.img = b.img; bios++; } }
+  if (!rec.img) { const d = await deezerImg(act); if (d) rec.img = d; }
+  if (g.poster) rec.poster = g.poster;
+  { const vi = await venueImg(g.venue); if (vi) rec.vimg = vi; }
   gigs.push(rec);
 }
 log('gigs kept:', gigs.length, 'skipped:', skipped, 'new venues:', Object.keys(venues).length, 'bios:', bios);
 fs.mkdirSync('data', { recursive: true }); fs.mkdirSync('guides', { recursive: true });
-fs.writeFileSync('data/venue-cache.json', JSON.stringify(vcache)); fs.writeFileSync('data/bio-cache.json', JSON.stringify(bcache));
+fs.writeFileSync('data/venue-cache.json', JSON.stringify(vcache)); fs.writeFileSync('data/bio-cache.json', JSON.stringify(bcache)); fs.writeFileSync('data/img-cache.json', JSON.stringify(icache));
 if (gigs.length) {
   gigs.sort((a, b) => a.date.localeCompare(b.date));
   fs.writeFileSync('guides/auto.js', '/* Written by tools/scan.mjs (nightly). Gig data: Under the Radar (undertheradar.co.nz). Bios: Wikipedia. */\nwindow.FUZZ_GUIDES = (window.FUZZ_GUIDES || []).concat([' + JSON.stringify({ src: 'Under the Radar', venues, gigs }) + ']);\n');
