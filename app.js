@@ -680,6 +680,97 @@ GUIDE5.forEach((g) => {
   const p = fixPos(r);
   if (p) MAP.pos[g.id] = p;
 });
+Object.assign(GV, {
+  oldstp: { name: "Old St Paul's", street: "Mulgrave St", ref: [755.1, -1454.7] },
+  museum: { name: "Wellington Museum", street: "Queens Wharf", ref: [997.7, -669.9] },
+  enjoy: { name: "Enjoy Gallery", street: "Eva St", ref: [663.2, 220] },
+  bhakti: { name: "Bhakti Lounge", street: "Wellington" },
+  elbarrio: { name: "El Barrio", street: "Wellington" },
+  hive: { name: "Hive Cafe", street: "Lower Hutt" },
+  mvhub: { name: "Mt Victoria Hub", street: "Mt Victoria" },
+  nwtnsh: { name: "Newtown School Hall", street: "Newtown" }
+});
+const GD6 = { wed: "2026-12-09", thu: "2026-12-10", fri: "2026-12-11", sat: "2026-12-12", sun: "2026-12-13", mon: "2026-12-14", tue: "2026-12-15" };
+const w6 = (id, day, v, act, w, kind, genre, o = {}) => gg("img321-" + id, "wed", v, act, w, kind, genre, { src: "The Image gig guide #321", date: GD6[day], ...o });
+const rad6 = (id, day, v, act, w, time, start, o = {}) => w6(id, day, v, act, w, "other", "Radio show", { time, start, ...o });
+const GUIDE6 = [
+  w6("sf-fri", "fri", "sf", "Uncle Acid and the Deadbeats", "w/ The Death Spell", "band", "Psych rock \xB7 Doom"),
+  w6("sf-sat", "sat", "sf", "Yurt Party", "w/ Everybody (DJ)", "dj", "Club night"),
+  w6("val-wed", "wed", "val", "Fight For The Fire Fighters", "S H E, Adoneye + Marichiweu", "band", "Live music \xB7 Fundraiser"),
+  w6("val-thu", "thu", "val", "Bootleg Rascal", "", "band", "Reggae \xB7 Live music"),
+  w6("val-fri", "fri", "val", "TGF - Dark Club 005", "LFT, Body Beat Ritual, Minilektro + Fluffcore", "dj", "Dark club \xB7 Electronic"),
+  w6("val-sat", "sat", "val", "Welcomeback.nz Launch Party", "", "dj", "Launch party"),
+  w6("meow-thu", "thu", "meow", "ArrDee", "w/ Young Gho$t", "dj", "UK rap \xB7 Hip hop"),
+  w6("meow-fri", "fri", "meow", "Winter McQuinn & Acacia Pip", "w/ Miles Calder + The Sigarettes", "band", "Live music"),
+  w6("meow-sat", "sat", "meow", "Steely DNA: The Music of Steely Dan", "", "band", "Tribute show \xB7 Soft rock"),
+  w6("meow-sun", "sun", "meow", "Nadia Reid", "w/ Sam Taylor + Mimi Gilbert", "band", "Folk \xB7 Singer-songwriter"),
+  w6("moon-wed", "wed", "moon", "Try Hard: Poetry Open Mic", "", "other", "Poetry \xB7 Open mic"),
+  w6("moon-thu", "thu", "moon", "Siege Machine", "Holding Daisies + Mother", "band", "Live music"),
+  w6("moon-fri", "fri", "moon", "Niced Up", "Douglas b2b Petal, Goosie, Woodhouse + Urqu", "dj", "DJs"),
+  w6("moon-sat", "sat", "moon", "Last Light", "WILLIS, UNITY & MAIA + SETTLE", "dj", "DJs"),
+  w6("moon-mon", "mon", "moon", "Moon Quiz", "Hosted By Young Gho$t", "other", "Quiz"),
+  w6("moon-tue", "tue", "moon", "Moon JAM Nite", "", "band", "Jam night"),
+  w6("rogue-thu", "thu", "rogue", "The Alex Trask Septet Goes On Holiday", "", "band", "Jazz"),
+  w6("rogue-fri", "fri", "rogue", "Mat Enright And The Cuzzies", "", "band", "Live music"),
+  w6("rogue-sat", "sat", "rogue", "Yawner", "", "band", "Neo-soul \xB7 Jazz fusion"),
+  w6("rogue-sun", "sun", "rogue", "Sunday Jazz: Josh Hindmarsh and Hot Tonic", "", "band", "Jazz"),
+  w6("pyr-sat", "sat", "pyr", "Jack Nicotine", "Hominid, Synthetic Children", "band", "Live music"),
+  w6("mn-wed", "wed", "mn", "The Pharcyde", "w/ Bad Taste", "band", "Hip hop"),
+  w6("mn-thu", "thu", "mn", "Roger Sanchez", "w/ \xDCgly Disco", "dj", "House"),
+  w6("afters-fri", "fri", "afters", "Shockone + Brigsy", "", "dj", "Drum & bass \xB7 DJ night"),
+  w6("afters-sat", "sat", "afters", "Dean Rack, Horsemen, J.AP.R, Mason + Seini", "", "dj", "Electronic \xB7 DJ night"),
+  w6("psc-thu", "thu", "psc", "SwampSoul", "Elliot & Vincent, Current Bias, Elizabeth Sanctuary, Lazarus, Mudgoose, Track & Field", "dj", "Electronic \xB7 DJ night"),
+  w6("psc-fri", "fri", "psc", "Dance Therapy", "Caru all night", "dj", "DJ night"),
+  w6("psc-sat", "sat", "psc", "Warpath Jungle", "", "dj", "Jungle \xB7 DJ night"),
+  w6("vog-thu", "thu", "vog", "Alien Comedy: Stand-Up Comedy Show", "", "other", "Comedy"),
+  w6("vog-fri", "fri", "vog", "Purple Pilgrims + Mercury F\xE8ng", "Hall. Upstairs: HOMING w/ Elly Mae + Sebastian Bell", "band", "Live music"),
+  w6("vog-sun", "sun", "vog", "A Very Sea Shanty Xmas Party", "", "band", "Sea shanties \xB7 Xmas"),
+  w6("uc-thu", "thu", "uc", "Mayberry Wine", "", "band", "Live music"),
+  w6("uc-fri", "fri", "uc", "The Bon Temps Bros", "", "band", "Live music"),
+  w6("uc-sat", "sat", "uc", "Song For Wilbur", "", "band", "Live music"),
+  w6("uc-sun", "sun", "uc", "Sunday Jazz ft. Brass Manouche", "The Music Of Django Reinhardt", "band", "Gypsy jazz"),
+  w6("ivy-wed", "wed", "ivy", "Karaoke", "", "other", "Karaoke"),
+  w6("ivy-sat", "sat", "ivy", "Stigmata: 7 Deadly Sins", "", "other", "Drag \xB7 Performance"),
+  w6("fringe-wed", "wed", "fringe", "Comedy Club", "", "other", "Comedy"),
+  w6("fringe-thu", "thu", "fringe", "Have you seen my G-string?", "", "other", "Comedy"),
+  w6("fringe-fri", "fri", "fringe", "NZ Comedy School Graduation Showcase", "", "other", "Comedy"),
+  w6("fringe-sat", "sat", "fringe", "Fruitcake: A Jolly Good Christmas Cabaret", "", "other", "Cabaret"),
+  w6("fringe-mon", "mon", "fringe", "Raw Meat Monday", "", "other", "Comedy"),
+  rad6("mouth-wed", "wed", "mouth", "Calibrating Services w/ Muchengeti", "", "2:00 PM", "2 PM", { blurb: "Listen at mouthfull.live" }),
+  rad6("mouth-thu", "thu", "mouth", "Ten Bodies Radio w/ Angelica", "", "8:00 AM", "8 AM", { blurb: "Listen at mouthfull.live" }),
+  rad6("mouth-fri", "fri", "mouth", "Blue Room w/ Cob", "", "12:00 PM", "12 PM", { blurb: "Listen at mouthfull.live" }),
+  rad6("mouth-sat", "sat", "mouth", "Sound of qualia w/ Eurymedon", "", "12:00 PM", "12 PM", { blurb: "Listen at mouthfull.live" }),
+  rad6("mouth-sun", "sun", "mouth", "Live from Raffy's", "", "4:00 PM", "4 PM", { blurb: "Listen at mouthfull.live" }),
+  rad6("radio-wed", "wed", "wam", "The Image Radio Show", "Wellington Access Radio", "5:00 PM", "5 PM"),
+  w6("cable-wed", "wed", "cable", "The Hupstein Eng Trio", "", "band", "Live music"),
+  w6("aro-thu", "thu", "aro", "Octo Herb Weekend: TV DiSKO", "", "dj", "DJs"),
+  w6("aro-fri", "fri", "aro", "Octo Herb Weekend: Simon Sweetman", "", "dj", "DJs"),
+  w6("aro-sat", "sat", "aro", "Octo Herb Weekend: Samuel Flynn-Scott", "ft. Caroline Bay", "dj", "DJs"),
+  w6("lyn-thu", "thu", "lyn", "The Bon Temps Bros", "", "band", "Live music"),
+  w6("nwtncc-thu", "thu", "nwtncc", "LOOP de LOOP", "Free animation screening", "other", "Film \xB7 Animation", { entry: "free", time: "7:00 PM", start: "7 PM \xB7 free" }),
+  w6("bhakti-thu", "thu", "bhakti", "Silent Disco: House & Techno", "", "dj", "Silent disco"),
+  w6("rbar-thu", "thu", "rbar", "Karaoke", "From 8pm", "other", "Karaoke", { time: "8:00 PM", start: "8 PM" }),
+  w6("enjoy-thu", "thu", "enjoy", "Buy Enjoy is Back", "A fundraising evening of art, books and good company, with works for sale by artists and publishers from Enjoy's extended community", "other", "Art fundraiser", { time: "5:30 PM", start: "5:30 PM" }),
+  w6("nwtncc-fri", "fri", "nwtncc", "Stressed", "w/ Shuriken, Cryfor, Yield (first show). All ages", "band", "Live music \xB7 All ages"),
+  w6("tav-fri", "fri", "tav", "Nice Girl all nite long", "", "dj", "DJ night"),
+  w6("mvhub-fri", "fri", "mvhub", "Farewell St Party", "", "dj", "Party"),
+  w6("cityg-fri", "fri", "cityg", "Out Of Office DJ Sessions", "DJ Shush. Free entry. 5 to 7pm (gallery open 4 to 5pm)", "dj", "DJs", { entry: "free", time: "5:00 PM", start: "5 to 7 PM \xB7 free" }),
+  w6("spacep-fri", "fri", "spacep", "Phoebe Bridgers Planetarium Show", "", "other", "Planetarium show"),
+  w6("oldstp-fri", "fri", "oldstp", "VFXMAS: An A Cappella Christmas", "", "band", "A cappella \xB7 Xmas"),
+  w6("hive-sat", "sat", "hive", "Shore Thing", "Christopher Tubbs, Nathan Haines and Jaimie Webster Haines. Sold out?", "band", "Jazz"),
+  w6("elbarrio-sat", "sat", "elbarrio", "Xmas Latin Fiesta", "", "dj", "Latin \xB7 Xmas"),
+  w6("waitangi-sat", "sat", "waitangi", "A Christmas Cracker", "", "other", "Xmas event"),
+  w6("aro-sat2", "sat", "aro", "Herb's Xmas Sale", "Sat 10am to 5pm. 15 to 45% off all music stock at Octo Herbs, 102A Aro St", "other", "Record sale", { time: "10:00 AM", start: "10 AM to 5 PM" }),
+  w6("nwtnsh-sat", "sat", "nwtnsh", "Underground Arts Market: AntiXmas Edition", "Goth, Punk, Metal, Alt, Queer & more", "other", "Market", { time: "9:00 AM", start: "9 AM to 2 PM" }),
+  w6("mfc-sun", "sun", "mfc", "Welly Wonderland", "Michael Fowler", "other", "Xmas event"),
+  w6("erskine-sun", "sun", "erskine", "Christmas Carols", "", "band", "Carols"),
+  w6("museum-tue", "tue", "museum", "Carmen Forever", "Celebrating the life and legacy of Carmen Tione Rupe on the anniversary of her passing. Special events all day", "other", "Tribute", { time: "10:00 AM", start: "10 AM to 4 PM" })
+];
+GUIDE6.forEach((g) => {
+  const r = GV[Object.keys(GV).find((k) => GV[k].name === g.name)].ref;
+  const p = fixPos(r);
+  if (p) MAP.pos[g.id] = p;
+});
 ["utr-ska", "utr-carli", "utr-nicholas"].forEach((id) => {
   MAP.pos[id] = GV.moon.ref;
 });
@@ -828,7 +919,7 @@ DUN_GIGS.push(
     "Taylor Swift tribute": "Pop \xB7 Tribute show",
     "Neil Diamond tribute": "Pop \xB7 Tribute show"
   };
-  [...GUIDE5, ...DUN_GIGS.filter((g) => String(g.id).includes("pl-"))].forEach((g) => {
+  [...GUIDE5, ...GUIDE6, ...DUN_GIGS.filter((g) => String(g.id).includes("pl-"))].forEach((g) => {
     const gen = GEN_BY_ACT[g.act];
     if (gen && gen !== "Live music") g.genre = gen;
     else if (!gen && g.kind === "dj" && /^(DJ night|DJs|Club night|Xmas party)$/.test(g.genre || "")) g.genre = "Electronic \xB7 " + g.genre;
@@ -1323,13 +1414,13 @@ try {
 }
 const REAL_ACTS = (() => {
   const m = {};
-  [...REAL, ...GUIDE, ...GUIDE2, ...GUIDE3, ...GUIDE4, ...GUIDE5, ...EVENTS, EA_GIG, ...DUN_GIGS].forEach((x) => {
+  [...REAL, ...GUIDE, ...GUIDE2, ...GUIDE3, ...GUIDE4, ...GUIDE5, ...GUIDE6, ...EVENTS, EA_GIG, ...DUN_GIGS].forEach((x) => {
     const kk = actKey(x && x.act);
     if (x && x.act && x.kind !== "bar" && !m[kk]) m[kk] = BIOS[x.id] && !x.blurb ? { ...x, blurb: BIOS[x.id] } : x;
   });
   return m;
 })();
-const SEED = (FEST ? [...CUBA] : [SAMPLE_RAW[0], ...REAL, ...GUIDE, ...GUIDE2, ...GUIDE3, ...GUIDE4, ...GUIDE5, ...EVENTS, EA_GIG, ...OSM_VENUES, ...KEBAB_SHOPS, ...DUN_GIGS, ...DUN_BARS, ...AK_BARS, ...AK_GIGS]).map((v) => BIOS[v.id] && !v.blurb ? { ...v, blurb: BIOS[v.id] } : v).map((v) => MAP.pos[v.id] ? { ...v, x: MAP.pos[v.id][0], y: MAP.pos[v.id][1] } : v).map((v) => REEL_FOR[v.id] != null ? { ...v, reel: REELS[REEL_FOR[v.id]] } : v).map((v) => REELS_BY[v.id] ? { ...v, reels: REELS_BY[v.id].map((n) => REELS[n]) } : v).map((v) => FEST && v.id.startsWith("g-cd-") && REAL_ACTS[actKey(v.act)] && REAL_ACTS[actKey(v.act)].genre ? { ...v, genre: REAL_ACTS[actKey(v.act)].genre } : v);
+const SEED = (FEST ? [...CUBA] : [SAMPLE_RAW[0], ...REAL, ...GUIDE, ...GUIDE2, ...GUIDE3, ...GUIDE4, ...GUIDE5, ...GUIDE6, ...EVENTS, EA_GIG, ...OSM_VENUES, ...KEBAB_SHOPS, ...DUN_GIGS, ...DUN_BARS, ...AK_BARS, ...AK_GIGS]).map((v) => BIOS[v.id] && !v.blurb ? { ...v, blurb: BIOS[v.id] } : v).map((v) => MAP.pos[v.id] ? { ...v, x: MAP.pos[v.id][0], y: MAP.pos[v.id][1] } : v).map((v) => REEL_FOR[v.id] != null ? { ...v, reel: REELS[REEL_FOR[v.id]] } : v).map((v) => REELS_BY[v.id] ? { ...v, reels: REELS_BY[v.id].map((n) => REELS[n]) } : v).map((v) => FEST && v.id.startsWith("g-cd-") && REAL_ACTS[actKey(v.act)] && REAL_ACTS[actKey(v.act)].genre ? { ...v, genre: REAL_ACTS[actKey(v.act)].genre } : v);
 const TASTES = [
   { id: "indie", label: "Indie & Alt-Rock" },
   { id: "punk", label: "Punk & Hardcore" },
