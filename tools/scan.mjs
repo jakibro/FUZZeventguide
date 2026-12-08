@@ -100,6 +100,14 @@ async function deezerImg(act) {
   try { const r = await fetch('https://api.deezer.com/search/artist?q=' + encodeURIComponent(act) + '&limit=5', { headers: { 'User-Agent': UA } }); const j = r.ok ? await r.json() : {}; const m = (j.data || []).find((x) => norm(x.name) === norm(act) && x.picture_big && !/\/images\/artist\/\//.test(x.picture_big)); out = m ? m.picture_big : ''; } catch (e) { /* none */ }
   icache[k] = out; return out;
 }
+
+/* the act's own Bandcamp or website: its social-preview image is the right person by definition */
+async function ogImage(u) {
+  const k = 'og|' + u; if (k in icache) return icache[k];
+  let out = ''; await sleep(400);
+  try { const ac = new AbortController(); const t = setTimeout(() => ac.abort(), 8000); const r = await fetch(u, { headers: { 'User-Agent': UA }, signal: ac.signal, redirect: 'follow' }); clearTimeout(t); if (r.ok && /html/i.test(r.headers.get('content-type') || '')) { const h = (await r.text()).slice(0, 200000); const m = /<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i.exec(h) || /<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i.exec(h); if (m && /^https:\/\//.test(m[1])) out = m[1].replace(/&amp;/g, '&'); } } catch (e) { /* none */ }
+  icache[k] = out; return out;
+}
 const VENUEWORD = /\b(venue|theatre|theater|bar|pub|hall|club|hotel|arena|centre|center|stadium|nightclub|cafe|restaurant|church|cathedral|gallery|concert|auditorium|tavern)\b/i;
 async function venueImg(name) {
   const k = 'vn|' + norm(name); if (k in icache) return icache[k];
@@ -121,6 +129,7 @@ for (const url of links) {
   const rec = { id: g.id, date: g.date, venue: vf.key, act, with: g.acts.length > 1 ? 'w/ ' + g.acts.slice(1, 5).join(', ') : '', kind: /\b(dj|club night|party)\b/i.test(g.title) ? 'dj' : 'band', genre: g.genres.slice(0, 3).join(' · '), time: g.start || '', start: [g.doors && 'Doors ' + g.doors, g.start && 'Starts ' + g.start].filter(Boolean).join(' · ') || 'Time not listed', url: g.page };
   if (g.ticket) rec.utr = g.ticket; if (g.fb) rec.fb = g.fb; if (g.ig) rec.ig = g.ig; if (g.spotify) rec.spotify = g.spotify; if (g.apple) rec.apple = g.apple; if (g.price) rec.price = g.price; if (g.entry) rec.entry = g.entry;
   if (bios < 250) { const b = await bioFor(act); if (b) { rec.bio = b.text; rec.bioSrc = b.src; if (b.img) rec.img = b.img; bios++; } }
+  if (!rec.img) { for (const u of [g.bandcamp, g.web]) { if (!u || rec.img) continue; const o = await ogImage(u); if (o) rec.img = o; } }
   if (!rec.img) { const d = await deezerImg(act); if (d) rec.img = d; }
   if (g.poster) rec.poster = g.poster;
   { const vi = await venueImg(g.venue); if (vi) rec.vimg = vi; }
