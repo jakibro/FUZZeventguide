@@ -4840,7 +4840,7 @@ function MapTab(p) {
     if (k === "buzz") counts.buzz++;
     if (k === "hot") counts.hot++;
   });
-  const sel = venues.find((v) => v.id === selId);
+  const sel = (p.allVenues || venues).find((v) => v.id === selId);
   const stg = FEST && !!sel && sel.id.startsWith("g-cd-") && !sel.sponsored;
   const prof = !!sel && sel.kind !== "bar" && !stg;
   const [listOpen, setListOpen] = useState(false);
