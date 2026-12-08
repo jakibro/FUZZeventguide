@@ -2898,6 +2898,49 @@ const FLOW_FRAMES = (() => {
   }
   return out;
 })();
+const pathLines = (d) => {
+  const t = String(d).match(/[MLmlHhVvZz]|-?\d*\.?\d+(?:e[-+]?\d+)?/g) || [], out = [];
+  let cur = null, x = 0, y = 0, c = "", i = 0;
+  const num = () => parseFloat(t[i++]);
+  while (i < t.length) {
+    if (/[A-Za-z]/.test(t[i])) {
+      c = t[i++];
+      if (c === "M" || c === "m") {
+        if (cur && cur.length > 1) out.push(cur);
+        cur = [];
+      }
+      if (c === "Z" || c === "z") continue;
+    }
+    if (c === "M" || c === "L") {
+      x = num();
+      y = num();
+    } else if (c === "m" || c === "l") {
+      x += num();
+      y += num();
+    } else if (c === "H") x = num();
+    else if (c === "h") x += num();
+    else if (c === "V") y = num();
+    else if (c === "v") y += num();
+    else {
+      i++;
+      continue;
+    }
+    if (!cur) cur = [];
+    cur.push([x, y]);
+    if (c === "M") c = "L";
+    else if (c === "m") c = "l";
+  }
+  if (cur && cur.length > 1) out.push(cur);
+  return out;
+};
+const mainStreets = () => {
+  const lines = [];
+  [GLOW_ST, ...MAP.labels.filter((l) => /^Cuba (St|Mall)/.test(l.t)).map((l) => l.d)].forEach((d) => pathLines(d).forEach((ln) => lines.push(ln)));
+  return { type: "FeatureCollection", features: lines.map((ln) => ({ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: ln.map(([x, y]) => {
+    const q = toLL(x, y);
+    return [q.lon, q.lat];
+  }) } })) };
+};
 const vecStyle = () => {
   const SRC = "ofm", cls = (l) => ["in", ["get", "class"], ["literal", l]];
   const nm = ["coalesce", ["get", "name:en"], ["get", "name"]];
@@ -2907,13 +2950,13 @@ const vecStyle = () => {
   return {
     version: 8,
     glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
-    sources: { ofm: { type: "vector", url: "https://tiles.openfreemap.org/planet" } },
+    sources: { ofm: { type: "vector", url: "https://tiles.openfreemap.org/planet" }, mainst: { type: "geojson", data: mainStreets() } },
     layers: [
       { id: "bg", type: "background", paint: { "background-color": LAND_COL } },
       { id: "green", type: "fill", source: SRC, "source-layer": "landcover", paint: { "fill-color": GREEN_COL } },
       { id: "urban", type: "fill", source: SRC, "source-layer": "landuse", filter: cls(["residential", "suburb", "quarter", "neighbourhood", "commercial", "retail", "industrial"]), paint: { "fill-color": LAND_COL, "fill-opacity": ["interpolate", ["linear"], ["zoom"], 6, 0, 9, 1] } },
       { id: "park", type: "fill", source: SRC, "source-layer": "park", paint: { "fill-color": GREEN_COL } },
-      { id: "water", type: "fill", source: SRC, "source-layer": "water", paint: { "fill-color": "#060D1B" } },
+      { id: "water", type: "fill", source: SRC, "source-layer": "water", paint: { "fill-color": "#000000" } },
       /* one crisp white coast line, no glow */
       { id: "coast", type: "line", source: SRC, "source-layer": "water", layout: { "line-join": "round" }, paint: { "line-color": "#FFFFFF", "line-width": ["interpolate", ["linear"], ["zoom"], 4, 2, 12, 3, 17, 3.4] } },
       { id: "river", type: "line", source: SRC, "source-layer": "waterway", minzoom: 6.5, paint: { "line-color": "#0B1830", "line-opacity": fade(8), "line-width": ["interpolate", ["linear"], ["zoom"], 8, 0.5, 16, 3.5] } },
@@ -2921,17 +2964,17 @@ const vecStyle = () => {
       { id: "runway", type: "line", source: SRC, "source-layer": "aeroway", minzoom: 9, filter: ["==", ["geometry-type"], "LineString"], paint: { "line-color": "#B8BCC8", "line-width": ["interpolate", ["linear"], ["zoom"], 9, 1, 16, 14] } },
       { id: "bldg", type: "fill", source: SRC, "source-layer": "building", minzoom: 14, paint: { "fill-color": "#2A2A33", "fill-opacity": ["interpolate", ["linear"], ["zoom"], 14, 0, 15.5, 1] } },
       { id: "rail", type: "line", source: SRC, "source-layer": "transportation", minzoom: 8.5, filter: cls(["rail", "transit"]), paint: { "line-color": "#5A5E6C", "line-opacity": fade(10), "line-dasharray": [3, 3], "line-width": ["interpolate", ["linear"], ["zoom"], 10, 0.6, 17, 2] } },
-      { id: "ferry", type: "line", source: SRC, "source-layer": "transportation", minzoom: 6, filter: cls(["ferry"]), paint: { "line-color": "#3C6FB0", "line-dasharray": [2, 3], "line-width": 1.2 } },
       /* every little road, in one simple design: light grey streets, white main roads, no outlines */
       road("r-svc", ["service", "busway", "raceway"], 15.3, "#555966", 0.9, 6.5),
       road("r-minor", ["minor"], 13.3, "#6B707E", 1.2, 12),
       road("r-tert", ["tertiary"], 10, "#9096A6", 1.3, 15.5),
       road("r-sec", ["secondary"], 8, "#D5D8E2", 1.6, 19),
       road("r-main", ["motorway", "trunk", "primary"], 5, "#FFFFFF", 2.1, 24),
+      { id: "r-cuba-name", type: "line", source: SRC, "source-layer": "transportation_name", minzoom: 10, filter: ["in", ["get", "name"], ["literal", ["Cuba Street", "Cuba Mall", "Garrett Street"]]], layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#FFFFFF", "line-opacity": fade(11), "line-width": ["interpolate", ["exponential", 1.6], ["zoom"], 6, 2.1, 18, 24] } },
+      { id: "r-cuba", type: "line", source: "mainst", minzoom: 10, layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#FFFFFF", "line-opacity": fade(11), "line-width": ["interpolate", ["exponential", 1.6], ["zoom"], 6, 2.1, 18, 24] } },
       /* names, glued to the map */
       txt("lbl-road", "transportation_name", 15, ["!=", ["get", "class"], "rail"], ["interpolate", ["linear"], ["zoom"], 14, 10, 18, 13], "#C9CEDC", null, { "symbol-placement": "line", "text-letter-spacing": 0.02 }),
       txt("lbl-water", "water_name", 8, ["has", "name"], 11, "#4F7FC0", null, { "text-letter-spacing": 0.15 }),
-      txt("lbl-sub", "place", 11, cls(["suburb", "neighbourhood", "quarter", "hamlet", "locality", "island", "islet"]), ["interpolate", ["linear"], ["zoom"], 11, 10, 16, 14], "#9DA4BC", null, { "text-transform": "uppercase", "text-letter-spacing": 0.12 }),
       txt("lbl-village", "place", 8, cls(["village"]), ["interpolate", ["linear"], ["zoom"], 8, 10, 14, 14], "#D7DBE8", null, null),
       txt("lbl-town", "place", 6, cls(["town"]), ["interpolate", ["linear"], ["zoom"], 6, 11, 12, 18], "#F2F4FA", null, null),
       txt("lbl-city", "place", 3, cls(["city"]), ["interpolate", ["linear"], ["zoom"], 3, 12, 11, 22], "#FFFFFF", { "text-halo-width": 2 }, null)
@@ -3501,7 +3544,7 @@ function StreetMap({ venues, isVisible, selectedId, onSelect, onHeatTap, heatOn,
     const hot = lv.k === "hot", buzz = lv.k === "buzz";
     return /* @__PURE__ */ React.createElement("g", { key: v.id, style: { opacity: op, transition: "opacity .5s" } }, lay("v0", "url(#hz-v)", hot ? 1.05 : buzz ? 0.9 : 0.8, 0, 0, 1), lay("v1", "url(#hz-v)", 0.6, Math.cos(ang) * d1, Math.sin(ang) * d1, 0.9), lay("v2", "url(#hz-v)", 0.5, Math.cos(ang2) * d1 * 1.1, -Math.sin(ang2) * d1 * 1.1, 0.8), lay("m0", "url(#hz-m)", hot ? 0.72 : buzz ? 0.55 : 0.42, 0, 0, 1), lay("m1", "url(#hz-m)", 0.36, Math.cos(ang) * d2, Math.sin(ang) * d2, 0.85), (buzz || hot) && lay("o0", "url(#hz-o)", hot ? 0.5 : 0.36, 0, 0, 1), hot && lay("y0", "url(#hz-y)", 0.24, 0, 0, 1), h >= 88 && lay("p0", "url(#heat-peak)", 0.22 + 0.2 * Math.max(0, Math.min(1, (h - 88) / 12)), 0, 0, 0.9));
   })))) : null, [placed, timeIdx, heatOn, heatOn_]);
-  return /* @__PURE__ */ React.createElement("div", { ref: wrapRef, className: "absolute inset-0 overflow-hidden", style: { background: LAND_COL } }, VEC_WANT && vecOn && /* @__PURE__ */ React.createElement("div", { style: { position: "absolute", left: 6, bottom: 94, zIndex: 20, fontSize: 9, color: "rgba(255,255,255,.45)", pointerEvents: "none" } }, "vector map v10"), VEC_WANT && !vecOn && /* @__PURE__ */ React.createElement("div", { style: { position: "absolute", left: 8, right: 8, bottom: 96, zIndex: 20, fontSize: 11, color: "#ffd7d7", background: "rgba(120,20,20,.8)", padding: "6px 8px", borderRadius: 8, pointerEvents: "none" } }, "Vector map off: ", window.maplibregl ? vecWhy || "starting\u2026" : "map library did not load"), vecOn && /* @__PURE__ */ React.createElement("div", { ref: mlDiv, style: { position: "absolute", inset: 0, filter: dimmed ? "blur(3px) brightness(.55)" : "none", transition: "filter .3s" } }), /* @__PURE__ */ React.createElement(
+  return /* @__PURE__ */ React.createElement("div", { ref: wrapRef, className: "absolute inset-0 overflow-hidden", style: { background: LAND_COL } }, VEC_WANT && vecOn && /* @__PURE__ */ React.createElement("div", { style: { position: "absolute", left: 6, bottom: 94, zIndex: 20, fontSize: 9, color: "rgba(255,255,255,.45)", pointerEvents: "none" } }, "vector map v11"), VEC_WANT && !vecOn && /* @__PURE__ */ React.createElement("div", { style: { position: "absolute", left: 8, right: 8, bottom: 96, zIndex: 20, fontSize: 11, color: "#ffd7d7", background: "rgba(120,20,20,.8)", padding: "6px 8px", borderRadius: 8, pointerEvents: "none" } }, "Vector map off: ", window.maplibregl ? vecWhy || "starting\u2026" : "map library did not load"), vecOn && /* @__PURE__ */ React.createElement("div", { ref: mlDiv, style: { position: "absolute", inset: 0, filter: dimmed ? "blur(3px) brightness(.55)" : "none", transition: "filter .3s" } }), /* @__PURE__ */ React.createElement(
     "svg",
     {
       ref: svgRef,
