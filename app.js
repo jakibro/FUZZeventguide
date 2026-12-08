@@ -2212,7 +2212,10 @@ function drawNeonColour(cv, k, dpr, r, vis) {
   if (vis.dn) one(DN, "dn", DN.box || DN_BOX);
 }
 const COAST_VEC = false;
-const COAST_GLOW = [[80, 0.05], [62, 0.06], [47, 0.07], [35, 0.08], [26, 0.1], [19, 0.12], [13, 0.15], [8, 0.2], [4.5, 0.4], [1.6, 1]].map(([w, o]) => ["#ffffff", o, w]);
+const COAST_GLOW = Array.from({ length: 18 }, (_, i) => {
+  const t = i / 17;
+  return ["#ffffff", i === 17 ? 1 : 0.03 + 0.34 * Math.pow(t, 2.6), 80 * Math.pow(1.6 / 80, t)];
+});
 const CoastVec = React.memo(function CoastVec2({ kq, f, nz, hi, rg, dn, ak, wl, wla }) {
   const hol = (boxes, sc) => "M-1e8 -1e8H1e8V1e8H-1e8Z" + boxes.map((B) => `M${B[0] / sc} ${B[1] / sc}H${B[2] / sc}V${B[3] / sc}H${B[0] / sc}Z`).join("");
   const wbox = `M${WL_BOX[0]} ${WL_BOX[1]}H${WL_BOX[2]}V${WL_BOX[3]}H${WL_BOX[0]}Z`;
@@ -2236,7 +2239,7 @@ function drawCoastGlow(cv, k, dpr, r, vis, kFit) {
     } });
   }
   const S = k * dpr;
-  const gs = Math.max(0.7, Math.min(8, k / 0.1));
+  const gs = 1;
   const go = COAST_VEC ? () => {
   } : (path, m, a) => {
     ctx.__raw = true;
