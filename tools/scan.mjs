@@ -42,12 +42,18 @@ async function collectLinks() {
   }).catch(() => []);
   const all = [...new Set([...fromPage, ...REGIONS])]; log('regions to try:', all.join(' | '));
   let done = 0;
+  const sel0 = page.locator('select').first();
   for (const r of all) {
+    if (/^choose/i.test(r)) continue;
+    const before = found.size;
     try {
-      let el = page.getByText(r, { exact: true }).first();
-      if (!(await el.count())) { const sel = page.locator('select').first(); if (await sel.count() && fromPage.includes(r)) { await sel.selectOption({ label: r }).catch(() => {}); await sleep(1800); await grab(r); done++; } else log('  region not on page:', r); continue; }
-      await el.click({ timeout: 3000 }); await sleep(1800); await grab(r); done++;
+      /* 1) the page's own region dropdown, 2) the region's own page, 3) a visible link with that name */
+      if (await sel0.count() && fromPage.includes(r) && await sel0.selectOption({ label: r }, { timeout: 4000 }).then(() => true).catch(() => false)) { await sleep(2200); await grab(r); }
+      if (found.size === before) { await page.goto(BASE + '/utr/gigRegion/' + encodeURIComponent(r), { waitUntil: 'networkidle', timeout: 30000 }).catch(() => {}); await sleep(1500); await grab(r + ' (page)'); }
+      if (found.size === before) { const el = page.getByText(r, { exact: true }).locator('visible=true').first(); if (await el.count()) { await el.click({ timeout: 3000 }); await sleep(1800); await grab(r + ' (link)'); } }
+      if (found.size > before) done++; else log('  region gave nothing new:', r);
     } catch (e) { log('  region skipped', r, '-', String(e.message).slice(0, 80)); }
+    if (!(await sel0.count())) await page.goto(BASE + '/utr/gig_guide', { waitUntil: 'networkidle', timeout: 60000 }).catch(() => {});
   }
   log('regions scanned:', done);
   fs.mkdirSync('tools/debug', { recursive: true }); await page.screenshot({ path: 'tools/debug/guide.png', fullPage: false }).catch(() => {}); fs.writeFileSync('tools/debug/guide.html', await page.content().catch(() => ''));
