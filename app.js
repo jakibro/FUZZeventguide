@@ -779,7 +779,7 @@ const GUIDE6 = [
   });
   (gd.gigs || []).forEach((r) => {
     if (!GV[r.venue]) return;
-    GUIDE6.push(gg("x-" + r.id, "wed", r.venue, r.act, r.with || "", r.kind || "band", r.genre || "", { src: gd.src || "Gig guide", date: r.date, ...r.time ? { time: r.time } : {}, ...r.start ? { start: r.start } : {}, ...r.utr ? { utr: r.utr } : {}, ...r.url ? { url: r.url } : {}, ...r.fb ? { fb: r.fb } : {}, ...r.ig ? { ig: r.ig } : {}, ...r.spotify ? { spotify: r.spotify } : {}, ...r.apple ? { apple: r.apple } : {}, ...r.entry ? { entry: r.entry } : {}, ...r.price ? { price: r.price } : {} }));
+    GUIDE6.push(gg("x-" + r.id, "wed", r.venue, r.act, r.with || "", r.kind || "band", r.genre || "", { src: gd.src || "Gig guide", date: r.date, ...r.time ? { time: r.time } : {}, ...r.start ? { start: r.start } : {}, ...r.utr ? { utr: r.utr } : {}, ...r.url ? { url: r.url } : {}, ...r.fb ? { fb: r.fb } : {}, ...r.ig ? { ig: r.ig } : {}, ...r.spotify ? { spotify: r.spotify } : {}, ...r.apple ? { apple: r.apple } : {}, ...r.entry ? { entry: r.entry } : {}, ...r.price ? { price: r.price } : {}, ...r.img ? { cover: r.img } : {} }));
   });
 });
 GUIDE6.forEach((g) => {

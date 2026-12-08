@@ -83,10 +83,10 @@ async function venueFor(name, city) {
 /* 3. bios from Wikipedia, only when the page title is the act's exact name and it reads like a music act */
 const MUSIC = /\b(band|musician|singer|songwriter|rapper|producer|duo|trio|group|DJ|guitarist|composer|album|record label|rock|punk|metal|pop|hip hop)\b/i;
 async function bioFor(act) {
-  const k = norm(act); if (k in bcache) return bcache[k];
+  const k = norm(act); if (k in bcache && (bcache[k] === null || bcache[k].v === 2)) return bcache[k];
   let out = null;
   for (const t of [act, act + ' (band)', act + ' (musician)', act + ' (singer)']) {
-    try { await sleep(300); const r = await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(t.replace(/ /g, '_')), { headers: { 'User-Agent': UA } }); if (!r.ok) continue; const j = await r.json(); if (j.type === 'standard' && norm(String(j.title).replace(/\s*\(.*\)$/, '')) === k && MUSIC.test(j.extract || '')) { out = { text: String(j.extract).slice(0, 600), src: 'Wikipedia', url: j.content_urls && j.content_urls.desktop && j.content_urls.desktop.page }; break; } } catch (e) { /* next */ }
+    try { await sleep(300); const r = await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(t.replace(/ /g, '_')), { headers: { 'User-Agent': UA } }); if (!r.ok) continue; const j = await r.json(); if (j.type === 'standard' && norm(String(j.title).replace(/\s*\(.*\)$/, '')) === k && MUSIC.test(j.extract || '')) { out = { v: 2, img: j.thumbnail && j.thumbnail.source ? j.thumbnail.source : '', text: String(j.extract).slice(0, 600), src: 'Wikipedia', url: j.content_urls && j.content_urls.desktop && j.content_urls.desktop.page }; break; } } catch (e) { /* next */ }
   }
   bcache[k] = out; return out;
 }
@@ -103,7 +103,7 @@ for (const url of links) {
   const act = g.acts[0] || actFromTitle(g.title); if (!act) { skipped++; continue; }
   const rec = { id: g.id, date: g.date, venue: vf.key, act, with: g.acts.length > 1 ? 'w/ ' + g.acts.slice(1, 5).join(', ') : '', kind: /\b(dj|club night|party)\b/i.test(g.title) ? 'dj' : 'band', genre: g.genres.slice(0, 3).join(' · '), time: g.start || '', start: [g.doors && 'Doors ' + g.doors, g.start && 'Starts ' + g.start].filter(Boolean).join(' · ') || 'Time not listed', url: g.page };
   if (g.ticket) rec.utr = g.ticket; if (g.fb) rec.fb = g.fb; if (g.ig) rec.ig = g.ig; if (g.spotify) rec.spotify = g.spotify; if (g.apple) rec.apple = g.apple; if (g.price) rec.price = g.price; if (g.entry) rec.entry = g.entry;
-  if (bios < 250) { const b = await bioFor(act); if (b) { rec.bio = b.text; rec.bioSrc = b.src; bios++; } }
+  if (bios < 250) { const b = await bioFor(act); if (b) { rec.bio = b.text; rec.bioSrc = b.src; if (b.img) rec.img = b.img; bios++; } }
   gigs.push(rec);
 }
 log('gigs kept:', gigs.length, 'skipped:', skipped, 'new venues:', Object.keys(venues).length, 'bios:', bios);
