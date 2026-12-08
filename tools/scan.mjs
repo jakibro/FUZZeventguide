@@ -13,6 +13,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const known = readJSON('tools/known-venues.json', {});
 const vcache = readJSON('data/venue-cache.json', {}), bcache = readJSON('data/bio-cache.json', {});
 const today = new Date().toISOString().slice(0, 10), horizon = new Date(Date.now() + MAX_DAYS * 864e5).toISOString().slice(0, 10);
+const FEST = /\b(festival|fest|fiesta|carnival|jamboree)\b/i;
 const log = (...a) => console.log(...a);
 
 /* 1. collect gig links from the (JavaScript-built) gig guide, region by region */
@@ -143,7 +144,7 @@ for (const url of links) {
   const vf = await venueFor(g.venue, g.city); if (!vf) { skipped++; continue; }
   if (!vf.known) venues[vf.key] = vf.v;
   const act = cleanAct(g.acts[0] || actFromTitle(g.title)); if (!act) { skipped++; continue; }
-  const rec = { id: g.id, date: g.date, venue: vf.key, act, with: g.acts.length > 1 ? 'w/ ' + g.acts.slice(1, 5).join(', ') : '', kind: /\b(dj|club night|party)\b/i.test(g.title) ? 'dj' : 'band', genre: g.genres.slice(0, 3).join(' · '), time: g.start || '', start: [g.doors && 'Doors ' + g.doors, g.start && 'Starts ' + g.start].filter(Boolean).join(' · ') || 'Time not listed', url: g.page };
+  const rec = { id: g.id, date: g.date, venue: vf.key, act, with: g.acts.length > 1 ? 'w/ ' + g.acts.slice(1, 5).join(', ') : '', kind: FEST.test(g.title) ? 'festival' : /\b(dj|club night|party)\b/i.test(g.title) ? 'dj' : 'band', genre: g.genres.slice(0, 3).join(' · '), time: g.start || '', start: [g.doors && 'Doors ' + g.doors, g.start && 'Starts ' + g.start].filter(Boolean).join(' · ') || 'Time not listed', url: g.page };
   if (g.ticket) rec.utr = g.ticket; if (g.fb) rec.fb = g.fb; if (g.ig) rec.ig = g.ig; if (g.spotify) rec.spotify = g.spotify; if (g.apple) rec.apple = g.apple; if (g.price) rec.price = g.price; if (g.entry) rec.entry = g.entry;
   if (bios < 250) { const b = await bioFor(act); if (b) { rec.bio = b.text; rec.bioSrc = b.src; if (b.img) rec.img = b.img; bios++; } }
   if (!rec.img) { for (const u of [g.bandcamp, g.web]) { if (!u || rec.img) continue; const o = await ogImage(u); if (o) rec.img = o; } }

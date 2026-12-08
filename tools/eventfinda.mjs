@@ -7,6 +7,7 @@ import { actFromTitle, norm } from './parse.mjs';
 const USER = process.env.EVENTFINDA_USER, PASS = process.env.EVENTFINDA_PASS, FIX = process.env.EF_FIXTURE;
 if (!FIX && (!USER || !PASS)) { console.log('Eventfinda: no credentials set, skipping'); process.exit(0); }
 const BASE = 'https://api.eventfinda.co.nz/v2/events.json', ROWS = 20, MAX_PAGES = +process.env.EF_MAX_PAGES || 150, DAYS = 100;
+const FEST = /\b(festival|fest|fiesta|carnival|jamboree)\b/i;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const inNZ = (la, lo) => la != null && lo != null && la < -34 && la > -48.5 && lo > 165.5 && lo < 179;
 const NOT_MUSIC = /\b(comedy|stand-?up|workshop|conference|seminar|expo|exhibition|class|course|fundrais|quiz|kids|tasting|market|retreat|webinar|masterclass)\b/i;
@@ -14,9 +15,9 @@ const today = new Date().toISOString().slice(0, 10);
 const end = new Date(Date.now() + DAYS * 864e5).toISOString().slice(0, 10);
 const auth = USER ? 'Basic ' + Buffer.from(USER + ':' + PASS).toString('base64') : '';
 
-async function page(offset) {
+async function page(offset, pass) {
   if (FIX) { const j = JSON.parse(fs.readFileSync(FIX, 'utf8')); return offset ? { events: [], '@attributes': j['@attributes'] } : j; }
-  const q = new URLSearchParams({ rows: ROWS, offset, category_slug: 'concerts-gig-guide', start_date: today, end_date: end, order: 'date' });
+  const q = new URLSearchParams({ rows: ROWS, offset, start_date: today, end_date: end, order: 'date', ...pass.q });
   for (let t = 0; t < 3; t++) {
     try {
       const r = await fetch(BASE + '?' + q, { headers: { Authorization: auth, 'User-Agent': 'FUZZ-prototype/1.0 (https://jakibro.github.io/FUZZeventguide/)' } });
@@ -37,11 +38,15 @@ const bestImg = (e) => {
 const slug = (s) => norm(s).slice(0, 24) || 'v';
 
 const guide = { src: 'Eventfinda', venues: {}, gigs: [] };
+const PASSES = [{ q: { category_slug: 'concerts-gig-guide' } }, { q: { q: 'festival' }, fest: true }];
+const ids = new Set();
+for (const pass of PASSES) {
 let seen = 0, total = Infinity;
 for (let p = 0; p < MAX_PAGES && seen < total; p++) {
-  const j = await page(p * ROWS); if (!j) { console.log('Eventfinda: page', p, 'failed, stopping'); break; }
+  const j = await page(p * ROWS, pass); if (!j) { console.log('Eventfinda: page', p, 'failed, stopping'); break; }
   total = +(j['@attributes'] && j['@attributes'].count) || total; const evs = j.events || []; if (!evs.length) break; seen += evs.length;
   for (const e of evs) {
+    if (ids.has(e.id)) continue; ids.add(e.id);
     if (e.is_cancelled || /cancel|postpone/i.test(e.name || '')) continue; if (NOT_MUSIC.test(e.name || '')) continue;
     const m = String(e.datetime_start || '').match(/^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})/); if (!m || m[1] < today || m[1] > end) continue;
     const la = e.point && +e.point.lat, lo = e.point && +e.point.lng; if (!inNZ(la, lo)) continue;
@@ -49,11 +54,12 @@ for (let p = 0; p < MAX_PAGES && seen < total; p++) {
     const act = (actFromTitle(e.name) || e.name || '').replace(/\s+/g, ' ').trim(); if (!act || act.length > 80) continue;
     const vk = 'ef-' + (e.location && e.location.id ? e.location.id : slug(vname));
     guide.venues[vk] = { name: vname, street: String(e.address || e.location_summary || '').trim(), lat: +la.toFixed(6), lon: +lo.toFixed(6) };
-    const rec = { id: 'ef' + e.id, date: m[1], venue: vk, act, with: '', kind: /\b(dj|club night|party)\b/i.test(e.name) ? 'dj' : 'band', genre: '', time: m[2], start: m[2], src: 'eventfinda' };
+    const rec = { id: 'ef' + e.id, date: m[1], venue: vk, act, with: '', kind: FEST.test(e.name) || pass.fest ? 'festival' : /\b(dj|club night|party)\b/i.test(e.name) ? 'dj' : 'band', genre: '', time: m[2], start: m[2], src: 'eventfinda' };
     if (e.is_free) rec.entry = 'free'; const img = bestImg(e); if (img) rec.img = img;
     guide.gigs.push(rec);
   }
   await sleep(300);
+}
 }
 /* drop ones the main scan already has (same day, same venue name, similar act) */
 try {
@@ -66,4 +72,4 @@ try {
 const used = new Set(guide.gigs.map((g) => g.venue)); for (const k of Object.keys(guide.venues)) if (!used.has(k)) delete guide.venues[k];
 guide.gigs.sort((a, b) => a.date.localeCompare(b.date));
 if (guide.gigs.length) fs.writeFileSync('guides/eventfinda.js', '/* Written by tools/eventfinda.mjs (Eventfinda API v2). */\nwindow.FUZZ_GUIDES = (window.FUZZ_GUIDES || []).concat([' + JSON.stringify(guide) + ']);\n');
-console.log('Eventfinda: gigs', guide.gigs.length, 'venues', Object.keys(guide.venues).length, 'of', seen, 'events read');
+console.log('Eventfinda: gigs', guide.gigs.length, '(festivals', guide.gigs.filter((g) => g.kind === 'festival').length + '), venues', Object.keys(guide.venues).length, 'events seen', ids.size);

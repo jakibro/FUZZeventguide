@@ -18,6 +18,7 @@ const SITES = [
 const MAX_PAGES = +process.env.MAX_PAGES || 150, MAX_DAYS = 100, GAP = 1500;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const readJSON = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { return d; } };
+const FEST = /\b(festival|fest|fiesta|carnival|jamboree)\b/i;
 const log = (...a) => console.log(...a);
 const known = readJSON('tools/known-venues.json', {}), vcache = readJSON('data/venue-cache.json', {});
 const today = new Date().toISOString().slice(0, 10), horizon = new Date(Date.now() + MAX_DAYS * 864e5).toISOString().slice(0, 10);
@@ -79,7 +80,7 @@ for (const site of SITES) {
         const dup = guide.gigs.find((g) => g.date === np.date && g.venue === vf.key && (norm(g.act).includes(norm(act)) || norm(act).includes(norm(g.act))));
         if (dup) { if (!dup.utr && e.url) { dup.utr = e.url; rep.linked++; linked++; } if (!dup.img && e.image && /^https:/.test(e.image)) dup.img = e.image; continue; }
         if (!vf.known) guide.venues[vf.key] = vf.v;
-        const rec = { id: 'tx' + site.id.slice(0, 3) + norm(act).slice(0, 12) + np.date.replace(/-/g, '') + vf.key.slice(0, 6), date: np.date, venue: vf.key, act, with: e.performers.length > 1 ? 'w/ ' + e.performers.slice(1, 5).join(', ') : '', kind: /\b(dj|club night|party)\b/i.test(e.name) ? 'dj' : 'band', genre: '', time: np.time, start: np.time, utr: e.url, src: site.id };
+        const rec = { id: 'tx' + site.id.slice(0, 3) + norm(act).slice(0, 12) + np.date.replace(/-/g, '') + vf.key.slice(0, 6), date: np.date, venue: vf.key, act, with: e.performers.length > 1 ? 'w/ ' + e.performers.slice(1, 5).join(', ') : '', kind: FEST.test(e.name) ? 'festival' : /\b(dj|club night|party)\b/i.test(e.name) ? 'dj' : 'band', genre: '', time: np.time, start: np.time, utr: e.url, src: site.id };
         if (e.free) rec.entry = 'free'; else if (e.price) rec.price = '$' + e.price; if (e.image && /^https:/.test(e.image)) rec.img = e.image;
         guide.gigs.push(rec); rep.kept++; added++;
       }
