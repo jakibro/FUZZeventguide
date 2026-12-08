@@ -1,5 +1,5 @@
 {
- "at": "2026-12-08T15:38:30.147Z",
+ "at": "2026-12-08T16:11:44.578Z",
  "sites": [
   {
    "site": "moshtix",
@@ -42,8 +42,8 @@
    "robots": "ok",
    "sitemapUrls": 9967,
    "pages": 150,
-   "events": 940,
-   "kept": 5,
+   "events": 540,
+   "kept": 8,
    "linked": 0
   },
   {
