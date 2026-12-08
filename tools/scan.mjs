@@ -158,6 +158,13 @@ log('apple previews attached:', pvN, 'of', gigs.length); log('gigs kept:', gigs.
 fs.mkdirSync('data', { recursive: true }); fs.mkdirSync('guides', { recursive: true });
 fs.writeFileSync('data/venue-cache.json', JSON.stringify(vcache)); fs.writeFileSync('data/bio-cache.json', JSON.stringify(bcache)); fs.writeFileSync('data/img-cache.json', JSON.stringify(icache));
 if (gigs.length) {
+  /* keep gigs an earlier scan found that this one missed (the guide's pages load unevenly), until their date passes */
+  try {
+    const old = fs.readFileSync('guides/auto.js', 'utf8'); const og = JSON.parse(old.slice(old.indexOf('.concat(') + 8, old.lastIndexOf(')')))[0] || {};
+    const have = new Set(gigs.map((g) => g.id)); let kept = 0;
+    for (const g of og.gigs || []) { if (g.src || have.has(g.id) || !g.date || g.date < today) continue; const v = (og.venues || {})[g.venue]; if (!venues[g.venue] && v) venues[g.venue] = v; if (!venues[g.venue] && !v && !(g.venue in known)) continue; gigs.push(g); kept++; }
+    log('kept from earlier scans (not re-found tonight):', kept);
+  } catch (e) { /* first run */ }
   gigs.sort((a, b) => a.date.localeCompare(b.date));
   fs.writeFileSync('guides/auto.js', '/* Written by tools/scan.mjs (nightly). Gig data: Under the Radar (undertheradar.co.nz). Bios: Wikipedia. */\nwindow.FUZZ_GUIDES = (window.FUZZ_GUIDES || []).concat([' + JSON.stringify({ src: 'Under the Radar', venues, gigs }) + ']);\n');
 } else log('No gigs parsed, leaving guides/auto.js as it was.');
