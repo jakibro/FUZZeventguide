@@ -1,0 +1,614 @@
+{
+ "sf": {
+  "name": "San Fran",
+  "street": "Cuba St",
+  "lat": -41.294063,
+  "lon": 174.775283
+ },
+ "val": {
+  "name": "Valhalla",
+  "street": "Vivian St",
+  "lat": -41.2949,
+  "lon": 174.77528
+ },
+ "meow": {
+  "name": "Meow",
+  "street": "Edward St",
+  "lat": -41.290647,
+  "lon": 174.774841
+ },
+ "moon": {
+  "name": "MOON",
+  "street": "Newtown",
+  "lat": -41.313247,
+  "lon": 174.77985
+ },
+ "rogue": {
+  "name": "The Rogue & Vagabond",
+  "street": "Garrett St",
+  "lat": -41.293481,
+  "lon": 174.774434
+ },
+ "pyr": {
+  "name": "Pyramid Club",
+  "street": "272 Taranaki St",
+  "lat": -41.29968,
+  "lon": 174.77486
+ },
+ "mn": {
+  "name": "Meow Nui",
+  "street": "92 Vivian St",
+  "lat": -41.295729,
+  "lon": 174.777864
+ },
+ "afters": {
+  "name": "Afters",
+  "street": "Courtenay Pl",
+  "lat": -41.293455,
+  "lon": 174.781317
+ },
+ "psc": {
+  "name": "Public Service Center",
+  "street": "25 Taranaki St",
+  "lat": -41.290886,
+  "lon": 174.779834
+ },
+ "vog": {
+  "name": "Vogelmorn",
+  "street": "Brooklyn",
+  "lat": -41.313723,
+  "lon": 174.764358
+ },
+ "uc": {
+  "name": "The Undercurrent",
+  "street": "Te Aro",
+  "lat": -41.296111,
+  "lon": 174.779489
+ },
+ "aro": {
+  "name": "Aro's Listening Bar",
+  "street": "102a Aro St",
+  "lat": -41.295318,
+  "lon": 174.76643
+ },
+ "lyn": {
+  "name": "Lynott's Irish Bar",
+  "street": "Wellington",
+  "lat": -41.293425,
+  "lon": 174.783323
+ },
+ "tav": {
+  "name": "Cuba St Tavern",
+  "street": "Cuba St",
+  "lat": -41.294429,
+  "lon": 174.774941
+ },
+ "pd": {
+  "name": "Parrotdog",
+  "street": "Rongotai",
+  "lat": -41.327303,
+  "lon": 174.800129
+ },
+ "lulu": {
+  "name": "LuLu",
+  "street": "Courtenay Pl",
+  "lat": -41.293723,
+  "lon": 174.782041
+ },
+ "blue": {
+  "name": "Blue Door Studios",
+  "street": "Courtenay Pl",
+  "lat": -41.292894,
+  "lon": 174.779918
+ },
+ "mfc": {
+  "name": "Michael Fowler Centre",
+  "street": "Wakefield St",
+  "lat": -41.289909,
+  "lon": 174.777885
+ },
+ "gods": {
+  "name": "The Gods",
+  "street": "29 Courtenay Pl",
+  "lat": -41.293563,
+  "lon": 174.781413
+ },
+ "ib": {
+  "name": "Island Bay Marine Centre",
+  "street": "The Esplanade",
+  "lat": -41.343181,
+  "lon": 174.773551
+ },
+ "gib": {
+  "name": "Gibbons Hotel",
+  "street": "Taranaki St",
+  "lat": -41.292624,
+  "lon": 174.778777
+ },
+ "park": {
+  "name": "Park Kitchen",
+  "street": "Miramar",
+  "lat": -41.316064,
+  "lon": 174.816689
+ },
+ "chap": {
+  "name": "Wellington Chapel",
+  "street": "Te Aro",
+  "lat": -41.295047,
+  "lon": 174.777228
+ },
+ "thistle": {
+  "name": "Thistle Hall",
+  "street": "Cuba St",
+  "lat": -41.297305,
+  "lon": 174.773474
+ },
+ "ivy": {
+  "name": "Ivy Bar",
+  "street": "Cuba St",
+  "lat": -41.291004,
+  "lon": 174.777008
+ },
+ "fringe": {
+  "name": "Fringe Bar",
+  "street": "Allen St",
+  "lat": -41.293345,
+  "lon": 174.782232
+ },
+ "ttc": {
+  "name": "Tararua Tramping Club",
+  "street": "Wellington",
+  "lat": -41.29663,
+  "lon": 174.784273
+ },
+ "cg": {
+  "name": "City Gallery",
+  "street": "Civic Square",
+  "lat": -41.288395,
+  "lon": 174.77733
+ },
+ "nairn": {
+  "name": "Nairn St Cottage",
+  "street": "Nairn St",
+  "lat": -41.299296,
+  "lon": 174.769957
+ },
+ "massey": {
+  "name": "Massey University",
+  "street": "Wallace St",
+  "lat": -41.3009,
+  "lon": 174.7647
+ },
+ "barrel": {
+  "name": "Barrel Bros",
+  "street": "34 Constable St, Newtown",
+  "lat": -41.313722,
+  "lon": 174.780875
+ },
+ "rbar": {
+  "name": "R Bar",
+  "street": "Cuba St",
+  "lat": -41.290636,
+  "lon": 174.777211
+ },
+ "havana": {
+  "name": "Havana Bar",
+  "street": "Wellington",
+  "lat": -41.295836,
+  "lon": 174.775115
+ },
+ "lib": {
+  "name": "Library Bar",
+  "street": "Courtenay Pl",
+  "lat": -41.293346,
+  "lon": 174.781054
+ },
+ "cable": {
+  "name": "Cable Top",
+  "street": "Kelburn",
+  "lat": -41.2848,
+  "lon": 174.7685
+ },
+ "tsb": {
+  "name": "TSB Arena",
+  "street": "Queens Wharf",
+  "lat": -41.289574,
+  "lon": 174.779858
+ },
+ "futuna": {
+  "name": "Futuna Chapel",
+  "street": "Karori",
+  "lat": -41.285911,
+  "lon": 174.738125
+ },
+ "creeps": {
+  "name": "Creeps",
+  "street": "Newtown",
+  "lat": -41.313405,
+  "lon": 174.780396
+ },
+ "dub": {
+  "name": "DUB HUB",
+  "street": "Island Bay",
+  "lat": -41.342425,
+  "lon": 174.774716
+ },
+ "opera": {
+  "name": "The Opera House",
+  "street": "111 Manners St",
+  "lat": -41.291248,
+  "lon": 174.777586
+ },
+ "stj": {
+  "name": "St James Theatre",
+  "street": "77 Courtenay Pl",
+  "lat": -41.29369,
+  "lon": 174.782549
+ },
+ "octo": {
+  "name": "Octo Bar",
+  "street": "Aro St",
+  "lat": -41.295228,
+  "lon": 174.766382
+ },
+ "ibpres": {
+  "name": "Island Bay Presbyterian Church",
+  "street": "Island Bay",
+  "lat": -41.343181,
+  "lon": 174.773551
+ },
+ "realm": {
+  "name": "The Realm Bar & Bistro",
+  "street": "Moxham Ave",
+  "lat": -41.304678,
+  "lon": 174.79408
+ },
+ "w257": {
+  "name": "Two/Fifty Seven",
+  "street": "257 Willis St",
+  "lat": -41.2935,
+  "lon": 174.7715
+ },
+ "tewhaea": {
+  "name": "Te Whaea: Dance & Drama Centre",
+  "street": "11 Hutchison Rd, Newtown",
+  "lat": -41.3128,
+  "lon": 174.779999
+ },
+ "rail": {
+  "name": "Wellington Railway Station",
+  "street": "Bunny St",
+  "lat": -41.2787,
+  "lon": 174.7806
+ },
+ "cityg": {
+  "name": "City Gallery",
+  "street": "Civic Square",
+  "lat": -41.290072,
+  "lon": 174.779978
+ },
+ "toiaro": {
+  "name": "Toi Āro",
+  "street": "Massey University, Wallace St",
+  "lat": -41.3009,
+  "lon": 174.7647
+ },
+ "nsb": {
+  "name": "Newtown Sports Bar",
+  "street": "Newtown",
+  "lat": -41.3138,
+  "lon": 174.779999
+ },
+ "nwtncc": {
+  "name": "Newtown Community Centre",
+  "street": "Rintoul St",
+  "lat": -41.3133,
+  "lon": 174.7825
+ },
+ "spacep": {
+  "name": "SpacePlace",
+  "street": "Botanic Garden, Kelburn",
+  "lat": -41.2849,
+  "lon": 174.7673
+ },
+ "dvb": {
+  "name": "DVB (Double Vision Brewing)",
+  "street": "128A Park Rd, Miramar",
+  "lat": -41.309514,
+  "lon": 174.821419
+ },
+ "bikesh": {
+  "name": "The Bike Shop (24C Elizabeth St)",
+  "street": "24C Elizabeth St, Mt Victoria",
+  "lat": -41.2957,
+  "lon": 174.789601
+ },
+ "stpw": {
+  "name": "St Peter's on Willis",
+  "street": "Willis St",
+  "lat": -41.2878,
+  "lon": 174.7745
+ },
+ "supf": {
+  "name": "Superfina",
+  "street": "232 Cuba St",
+  "lat": -41.29593,
+  "lon": 174.77406
+ },
+ "prefab": {
+  "name": "Prefab",
+  "street": "14 Jessie St",
+  "lat": -41.295474,
+  "lon": 174.778639
+ },
+ "waitangi": {
+  "name": "Waitangi Park",
+  "street": "Waitangi Park",
+  "lat": -41.2975,
+  "lon": 174.7842
+ },
+ "dowse": {
+  "name": "The Dowse",
+  "street": "45 Laings Rd, Lower Hutt",
+  "lat": -41.211801,
+  "lon": 174.904417
+ },
+ "mblock": {
+  "name": "Massey Block One",
+  "street": "Wallace St",
+  "lat": -41.3,
+  "lon": 174.7652
+ },
+ "vhall": {
+  "name": "Vogelmorn Hall",
+  "street": "Brooklyn",
+  "lat": -41.313723,
+  "lon": 174.764358
+ },
+ "oldstp": {
+  "name": "Old St Paul's",
+  "street": "Mulgrave St",
+  "lat": -41.27655,
+  "lon": 174.777049
+ },
+ "museum": {
+  "name": "Wellington Museum",
+  "street": "Queens Wharf",
+  "lat": -41.28365,
+  "lon": 174.77995
+ },
+ "enjoy": {
+  "name": "Enjoy Gallery",
+  "street": "Eva St",
+  "lat": -41.2917,
+  "lon": 174.775951
+ },
+ "bhakti": {
+  "name": "Bhakti Lounge",
+  "street": "175 Vivian St, Te Aro",
+  "lat": -41.296271,
+  "lon": 174.773918
+ },
+ "elbarrio": {
+  "name": "El Barrio",
+  "street": "35 Dixon St, Te Aro",
+  "lat": -41.2922,
+  "lon": 174.7755
+ },
+ "hive": {
+  "name": "Hive Café",
+  "street": "16 Rimu St, Eastbourne",
+  "lat": -41.2932,
+  "lon": 174.9014
+ },
+ "mvhub": {
+  "name": "Mt Victoria Hub",
+  "street": "24 Elizabeth St, Mt Victoria",
+  "lat": -41.2957,
+  "lon": 174.789601
+ },
+ "nwtnsh": {
+  "name": "Newtown School Hall",
+  "street": "Mein St, Newtown",
+  "lat": -41.3105,
+  "lon": 174.7795
+ },
+ "cd1": {
+  "name": "Ngā Toi o Te Aro Stage",
+  "street": "Manners St / Cuba St",
+  "lat": -41.291827,
+  "lon": 174.778017
+ },
+ "cd2": {
+  "name": "Te Aro Park",
+  "street": "Cuba St",
+  "lat": -41.291564,
+  "lon": 174.77669
+ },
+ "cd3": {
+  "name": "Meow",
+  "street": "Cuba St",
+  "lat": -41.290868,
+  "lon": 174.774836
+ },
+ "cd4": {
+  "name": "Gibbons Hotel",
+  "street": "Dixon St",
+  "lat": -41.292225,
+  "lon": 174.77767
+ },
+ "cd7": {
+  "name": "Te Aro Eats",
+  "street": "Dixon St",
+  "lat": -41.291582,
+  "lon": 174.775972
+ },
+ "cd8": {
+  "name": "Hannahs Courtyard",
+  "street": "Cuba St",
+  "lat": -41.292397,
+  "lon": 174.776929
+ },
+ "cd10": {
+  "name": "Hotel Bristol Eyegum Stage",
+  "street": "Cuba St",
+  "lat": -41.29284,
+  "lon": 174.775649
+ },
+ "cd11": {
+  "name": "Garage Project Leeds Street Stage",
+  "street": "Leeds St",
+  "lat": -41.29303,
+  "lon": 174.776678
+ },
+ "cd12": {
+  "name": "Ghuznee Street East",
+  "street": "Ghuznee St",
+  "lat": -41.293464,
+  "lon": 174.776618
+ },
+ "cd16": {
+  "name": "Ghuznee Street West",
+  "street": "Ghuznee St",
+  "lat": -41.293012,
+  "lon": 174.775219
+ },
+ "cd17": {
+  "name": "Vic Uni Glover Park Stage",
+  "street": "Garrett St",
+  "lat": -41.293328,
+  "lon": 174.77486
+ },
+ "cd18": {
+  "name": "The Rogue & Vagabond",
+  "street": "Garrett St",
+  "lat": -41.293391,
+  "lon": 174.773939
+ },
+ "cd21": {
+  "name": "Wellington Airport Ngā Taniwha Stage",
+  "street": "Cuba St",
+  "lat": -41.293925,
+  "lon": 174.776235
+ },
+ "cd22": {
+  "name": "Garage Project Wild Workshop Stage",
+  "street": "Cuba St",
+  "lat": -41.293789,
+  "lon": 174.777
+ },
+ "cd23": {
+  "name": "Goodthings x Aotearoa DJ Academy (Sun)",
+  "street": "Abel Smith St",
+  "lat": -41.296024,
+  "lon": 174.774274
+ },
+ "cd24": {
+  "name": "San Fran Disco Bath House",
+  "street": "Cuba St",
+  "lat": -41.29416,
+  "lon": 174.775231
+ },
+ "cd26": {
+  "name": "RadioActive x Cuba St Tavern: Courtyard Club",
+  "street": "Cuba St",
+  "lat": -41.29445,
+  "lon": 174.774453
+ },
+ "cd27": {
+  "name": "RadioActive x Cuba St Tavern: Sonic Saloon",
+  "street": "Cuba St",
+  "lat": -41.294513,
+  "lon": 174.77474
+ },
+ "cd28": {
+  "name": "Pōneke Dub Stage (Valhalla Carpark)",
+  "street": "Vivian St",
+  "lat": -41.294522,
+  "lon": 174.775601
+ },
+ "cd29": {
+  "name": "Valhalla",
+  "street": "Vivian St",
+  "lat": -41.294812,
+  "lon": 174.775422
+ },
+ "cd31": {
+  "name": "Nolita",
+  "street": "Cuba St",
+  "lat": -41.29511,
+  "lon": 174.775398
+ },
+ "cd33": {
+  "name": "Hamodava Coffee Co.",
+  "street": "Cuba St",
+  "lat": -41.295173,
+  "lon": 174.774501
+ },
+ "cd36": {
+  "name": "Laundry x Wellington Seamarket Yard Party",
+  "street": "Cuba St",
+  "lat": -41.295472,
+  "lon": 174.774095
+ },
+ "cd37": {
+  "name": "Superfina Sound System",
+  "street": "Cuba St",
+  "lat": -41.295843,
+  "lon": 174.774669
+ },
+ "cd38": {
+  "name": "PEG Gallery",
+  "street": "Cuba St",
+  "lat": -41.295698,
+  "lon": 174.773987
+ },
+ "cd40": {
+  "name": "Goodthings x Aotearoa DJ Academy (Sat)",
+  "street": "Abel Smith St",
+  "lat": -41.296024,
+  "lon": 174.774274
+ },
+ "cd42": {
+  "name": "Southern Cross Garden Bar",
+  "street": "Abel Smith St",
+  "lat": -41.296639,
+  "lon": 174.775003
+ },
+ "cd43": {
+  "name": "Dance Therapy",
+  "street": "Abel Smith St",
+  "lat": -41.296964,
+  "lon": 174.7759
+ },
+ "cd44": {
+  "name": "COLOSSAL Container Stage",
+  "street": "Abel Smith St",
+  "lat": -41.296566,
+  "lon": 174.774011
+ },
+ "cd45": {
+  "name": "Heyday",
+  "street": "Cuba St",
+  "lat": -41.296783,
+  "lon": 174.7737
+ },
+ "cddrop1": {
+  "name": "Giveaway spot, Cuba St",
+  "street": "Cuba St near Ghuznee St",
+  "lat": -41.293048,
+  "lon": 174.775948
+ },
+ "cddrop2": {
+  "name": "Giveaway spot, Leeds St",
+  "street": "Leeds St",
+  "lat": -41.29284,
+  "lon": 174.777096
+ },
+ "cdwk": {
+  "name": "BODYFX Makeover Mayhem + ZM 360 Kaleidocam",
+  "street": "Ghuznee St West",
+  "lat": -41.293012,
+  "lon": 174.775219
+ }
+}
