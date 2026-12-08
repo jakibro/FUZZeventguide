@@ -690,8 +690,8 @@ Object.assign(GV, {
   })() },
   elbarrio: { name: "El Barrio", street: "35 Dixon St, Te Aro", ref: [625.5, 275.3] },
   hive: { name: "Hive Caf\xE9", street: "16 Rimu St, Eastbourne", ref: [11154.1, 385.8] },
-  mvhub: { name: "Mt Victoria Hub", street: "Mt Victoria" },
-  nwtnsh: { name: "Newtown School Hall", street: "Newtown" }
+  mvhub: { name: "Mt Victoria Hub", street: "24 Elizabeth St, Mt Victoria", ref: GV.bikesh.ref },
+  nwtnsh: { name: "Newtown School Hall", street: "Newtown School, Newtown", ref: [GV.nwtncc.ref[0] + 60, GV.nwtncc.ref[1] - 80] }
 });
 const GD6 = { wed: "2026-12-09", thu: "2026-12-10", fri: "2026-12-11", sat: "2026-12-12", sun: "2026-12-13", mon: "2026-12-14", tue: "2026-12-15" };
 const w6 = (id, day, v, act, w, kind, genre, o = {}) => gg("img321-" + id, "wed", v, act, w, kind, genre, { src: "The Image gig guide #321", date: GD6[day], ...o });
