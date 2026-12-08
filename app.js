@@ -2212,7 +2212,7 @@ function drawNeonColour(cv, k, dpr, r, vis) {
   if (vis.dn) one(DN, "dn", DN.box || DN_BOX);
 }
 const COAST_VEC = false;
-const COAST_GLOW = [["#ffffff", 1, 6.5]];
+const COAST_GLOW = [["#ffffff", 1, 3.2]];
 const CoastVec = React.memo(function CoastVec2({ kq, f, nz, hi, rg, dn, ak, wl, wla }) {
   const hol = (boxes, sc) => "M-1e8 -1e8H1e8V1e8H-1e8Z" + boxes.map((B) => `M${B[0] / sc} ${B[1] / sc}H${B[2] / sc}V${B[3] / sc}H${B[0] / sc}Z`).join("");
   const wbox = `M${WL_BOX[0]} ${WL_BOX[1]}H${WL_BOX[2]}V${WL_BOX[3]}H${WL_BOX[0]}Z`;
