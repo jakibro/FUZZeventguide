@@ -47,6 +47,7 @@ for (let p = 0; p < MAX_PAGES && seen < total; p++) {
   total = +(j['@attributes'] && j['@attributes'].count) || total; const evs = j.events || []; if (!evs.length) break; seen += evs.length;
   for (const e of evs) {
     if (ids.has(e.id)) continue; ids.add(e.id);
+    if (pass.fest && !FEST.test(e.name || '')) continue; /* the festival search also matches descriptions: only names that say festival count */
     if (e.is_cancelled || /cancel|postpone/i.test(e.name || '')) continue; if (NOT_MUSIC.test(e.name || '')) continue;
     const m = String(e.datetime_start || '').match(/^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})/); if (!m || m[1] < today || m[1] > end) continue;
     const la = e.point && +e.point.lat, lo = e.point && +e.point.lng; if (!inNZ(la, lo)) continue;
@@ -54,7 +55,7 @@ for (let p = 0; p < MAX_PAGES && seen < total; p++) {
     const act = (actFromTitle(e.name) || e.name || '').replace(/\s+/g, ' ').trim(); if (!act || act.length > 80) continue;
     const vk = 'ef-' + (e.location && e.location.id ? e.location.id : slug(vname));
     guide.venues[vk] = { name: vname, street: String(e.address || e.location_summary || '').trim(), lat: +la.toFixed(6), lon: +lo.toFixed(6) };
-    const rec = { id: 'ef' + e.id, date: m[1], venue: vk, act, with: '', kind: FEST.test(e.name) || pass.fest ? 'festival' : /\b(dj|club night|party)\b/i.test(e.name) ? 'dj' : 'band', genre: '', time: m[2], start: m[2], src: 'eventfinda' };
+    const rec = { id: 'ef' + e.id, date: m[1], venue: vk, act, with: '', kind: FEST.test(e.name) ? 'festival' : /\b(dj|club night|party)\b/i.test(e.name) ? 'dj' : 'band', genre: '', time: m[2], start: m[2], src: 'eventfinda' };
     if (e.is_free) rec.entry = 'free'; const img = bestImg(e); if (img) rec.img = img;
     guide.gigs.push(rec);
   }
