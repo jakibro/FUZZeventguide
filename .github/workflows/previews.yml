@@ -1,0 +1,28 @@
+name: Apple Music previews
+on:
+  schedule:
+    - cron: '0 17 * * *'   # daily, after the other scans
+  workflow_dispatch: {}     # the "Run workflow" button
+permissions:
+  contents: write
+concurrency: { group: previews, cancel-in-progress: false }
+jobs:
+  previews:
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Look up Apple Music previews (exact artist name only)
+        run: node tools/previews.mjs
+      - name: Save results
+        if: always()
+        run: |
+          git config user.name "FUZZ scanner"
+          git config user.email "actions@users.noreply.github.com"
+          git add guides/previews.js data/preview-cache.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Apple Music previews"
+          for i in 1 2 3 4; do git pull --rebase -X theirs origin main && git push && exit 0; sleep 5; done
+          exit 1
