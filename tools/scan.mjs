@@ -118,6 +118,8 @@ async function ogImage(u) {
 
 /* UTR titles sometimes end with the city ("The Pharcyde Wellington"): drop it so the act is just the act */
 const CITY_TAIL = /\s*[-–,(]?\s*\b(Wellington|Auckland|Christchurch|Dunedin|Hamilton|Tauranga|Nelson|Queenstown|Napier|Hastings|Palmerston North|Rotorua|Whangarei|Whangārei|Invercargill|New Plymouth|Lyttelton|Raglan|Wanaka|Wānaka|Gisborne|Whanganui|Taupō|Taupo)\)?\s*$/i;
+/* UTR titles often end with " - Venue, City": an event name keeps everything before that */
+const eventName = (title, venue, city) => { const t = String(title || '').trim(), m = /^(.*?)\s+[-\u2013\u2014]\s+([^-\u2013\u2014]+)$/.exec(t); if (!m) return cleanAct(t); const tail = pnorm(m[2]); const hit = (venue && pnorm(venue).length >= 3 && tail.includes(pnorm(venue))) || (city && pnorm(city).length >= 3 && tail.includes(pnorm(city))); return hit && m[1].trim().length >= 3 ? cleanAct(m[1].trim()) : cleanAct(t); };
 const cleanAct = (a) => { const t = String(a || '').trim(), c = t.replace(CITY_TAIL, '').trim(); return c.length >= 2 && c !== t && t.split(/\s+/).length > 1 ? c : t; };
 const pnorm = (x) => String(x || '').toLowerCase().replace(/&/g, 'and').replace(/^the\s+/, '').replace(/[^a-z0-9]+/g, '');
 async function applePrev(act) {
@@ -158,8 +160,8 @@ for (const url of links) {
   else if (!tagActs.length && EVENTISH.test(g.title)) why = 'Looks like an event name but no line-up was found';
   const sb = splitBill(act0), act = sb.act; /* "A with B" is two bands: A is the act, B goes in with */
   const rec = { id: g.id, date: g.date, venue: vf.key, act, with: g.acts.length > 1 ? 'w/ ' + g.acts.slice(1, 5).join(', ') : sb.with, kind: FEST.test(g.title) ? 'festival' : /\b(dj|club night|party)\b/i.test(g.title) ? 'dj' : 'band', genre: g.genres.slice(0, 3).join(' · '), time: g.start || '', start: [g.doors && 'Doors ' + g.doors, g.start && 'Starts ' + g.start].filter(Boolean).join(' · ') || 'Time not listed', url: g.page };
-  if (shape === 'festival') { rec.act = cleanAct(g.title); rec.with = ''; rec.kind = 'festival'; if (tagActs.length) rec.lineup = tagActs.slice(0, 12); }
-  else if (shape === 'event') { rec.act = cleanAct(g.title); rec.with = 'w/ ' + tagActs.slice(0, 6).join(', '); rec.kind = 'other'; rec.event = 1; rec.lineup = tagActs.slice(0, 12); }
+  if (shape === 'festival') { rec.act = eventName(g.title, g.venue, g.city); rec.with = ''; rec.kind = 'festival'; if (tagActs.length) rec.lineup = tagActs.slice(0, 12); }
+  else if (shape === 'event') { rec.act = eventName(g.title, g.venue, g.city); rec.with = 'w/ ' + tagActs.slice(0, 6).join(', '); rec.kind = 'other'; rec.event = 1; rec.lineup = tagActs.slice(0, 12); }
   { const d = decisions[g.id]; if (d) { if (d.act) rec.act = d.act; if (d.with != null) rec.with = d.with; if (d.kind) rec.kind = d.kind; rec.reviewed = 1; why = ''; } }
   if (why) review.push({ id: g.id, url, date: g.date, venue: g.venue, title: g.title, reason: why, shows: rec.act, with: rec.with, tags: tagActs.slice(0, 8), kind: rec.kind });
   if (g.ticket) rec.utr = g.ticket; if (g.fb) rec.fb = g.fb; if (g.ig) rec.ig = g.ig; if (g.spotify) rec.spotify = g.spotify; if (g.apple) rec.apple = g.apple; if (g.price) rec.price = g.price; if (g.entry) rec.entry = g.entry;
