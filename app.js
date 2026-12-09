@@ -1520,32 +1520,45 @@ const SEED0 = (FEST ? [...CUBA] : [SAMPLE_RAW[0], ...REAL, ...GUIDE, ...GUIDE2, 
   return r;
 });
 const dedupeGigs = (list) => {
-  const vn = (n) => String(n || "").toLowerCase().replace(/&/g, "and").replace(/\b(the|eatery|bar|cafe|caf\u00e9|hotel|tavern|pub|club|restaurant|and)\b/g, "").replace(/[^a-z0-9]/g, "");
-  const score = (g) => (g.utr || g.url ? 4 : 0) + (g.time && g.time !== "Evening" ? 2 : 0) + (g.start && g.start !== "Time not listed" ? 2 : 0) + (g.img || g.cover ? 1 : 0) + (g.blurb ? 1 : 0) + (g.genre ? 1 : 0);
-  const byKey = /* @__PURE__ */ new Map(), drop = /* @__PURE__ */ new Set();
-  list.forEach((g, i) => {
-    if (!g || !g.guide || !g.act || !g.date) return;
-    const k = g.date + "|" + actKey(g.act);
-    if (!actKey(g.act)) return;
-    const arr = byKey.get(k) || [];
-    for (const j of arr) {
-      const o = list[j], a = vn(g.name), b = vn(o.name);
-      const near = g.x != null && o.x != null && Math.hypot(g.x - o.x, g.y - o.y) < 250;
-      const sameName = a.length >= 4 && b.length >= 4 && (a.includes(b) || b.includes(a));
-      if (near || sameName) {
-        if (score(g) > score(o)) {
-          drop.add(j);
-        } else {
-          drop.add(i);
-        }
-        break;
-      }
+  const vn = (n) => String(n || "").toLowerCase().replace(/&/g, "and").replace(/\b(the|eatery|bar|cafe|café|hotel|tavern|pub|club|restaurant|and)\b/g, "").replace(/[^a-z0-9]/g, "");
+  const score = (g) => (g.utr || g.url ? 4 : 0) + (g.time && g.time !== "Evening" ? 2 : 0) + (g.start && g.start !== "Time not listed" && !/ticket page/i.test(g.start) ? 2 : 0) + (g.img || g.cover ? 1 : 0) + (g.blurb ? 1 : 0) + (g.genre ? 1 : 0) + (g.guide ? 1 : 0);
+  const lev = (a, b) => {
+    const m = a.length, n = b.length;
+    let p = Array.from({ length: n + 1 }, (_, j) => j);
+    for (let i = 1; i <= m; i++) {
+      const c = [i];
+      for (let j = 1; j <= n; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      p = c;
     }
-    arr.push(i);
-    byKey.set(k, arr);
+    return p[n];
+  };
+  const sameAct2 = (a, b) => a === b || a.length >= 5 && b.length >= 5 && (a.includes(b) || b.includes(a)) || a.length >= 7 && b.length >= 7 && Math.abs(a.length - b.length) <= 2 && lev(a, b) <= 1;
+  const ok = (g) => g && g.act && g.date && !g.fest && g.kind !== "other" && !g.osm && actKey(g.act);
+  const byDay = /* @__PURE__ */ new Map(), drop = /* @__PURE__ */ new Set(), review = [];
+  list.forEach((g, i) => {
+    if (!ok(g)) return;
+    const k = g.date + "|" + (g.city || "wel");
+    (byDay.get(k) || byDay.set(k, []).get(k)).push(i);
+  });
+  byDay.forEach((idx) => {
+    for (let x = 0; x < idx.length; x++) for (let y = x + 1; y < idx.length; y++) {
+      const i = idx[x], j = idx[y];
+      if (drop.has(i) || drop.has(j)) continue;
+      const g = list[j], o = list[i];
+      if (!sameAct2(actKey(g.act), actKey(o.act))) continue;
+      const a = vn(g.name), b = vn(o.name);
+      const real = (q) => q.x != null && q.y != null && (q.x !== 0 || q.y !== 0);
+      const near = real(g) && real(o) && Math.hypot(g.x - o.x, g.y - o.y) < 250;
+      const sameVenue = a === b || a.length >= 4 && b.length >= 4 && (a.includes(b) || b.includes(a));
+      if (near || sameVenue) {
+        drop.add(score(g) > score(o) ? i : j);
+      } else review.push(g.date + " " + (g.city || "wel") + ': "' + o.act + '" @ ' + o.name + '  vs  "' + g.act + '" @ ' + g.name);
+    }
   });
   try {
     window.__FUZZ_DUPES = [...drop].map((i) => list[i].date + " " + list[i].act + " @ " + list[i].name);
+    window.__FUZZ_DUPE_REVIEW = review;
+    if (review.length) console.warn("FUZZ: same act, same night, same city, different venue - needs review:", review);
   } catch (e) {
   }
   return drop.size ? list.filter((_, i) => !drop.has(i)) : list;
