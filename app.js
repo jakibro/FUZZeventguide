@@ -2991,7 +2991,7 @@ const vecStyle = () => {
   const SRC = "ofm", cls = (l) => ["in", ["get", "class"], ["literal", l]];
   const nm = ["coalesce", ["get", "name:en"], ["get", "name"]];
   const fade = (min) => ["interpolate", ["linear"], ["zoom"], Math.max(0, min - 1.5), 0, min, 1];
-  const road = (id, l, min, col, wA, wB, extra) => ({ id, type: "line", source: SRC, "source-layer": "transportation", minzoom: Math.max(0, min - 1.5), filter: cls(l), layout: { "line-cap": "round", "line-join": "round" }, paint: Object.assign({ "line-color": col, "line-opacity": fade(min), "line-width": ["interpolate", ["exponential", 1.6], ["zoom"], 6, wA, 18, wB] }, extra || {}) });
+  const road = (id, l, min, col, wA, wB, extra, o = (z) => wA + (wB - wA) * ((Math.pow(1.6, z - 6) - 1) / (Math.pow(1.6, 12) - 1))) => ({ id, type: "line", source: SRC, "source-layer": "transportation", minzoom: Math.max(0, min - 1.5), filter: cls(l), layout: { "line-cap": "round", "line-join": "round" }, paint: Object.assign({ "line-color": col, "line-opacity": fade(min), "line-width": ["interpolate", ["linear"], ["zoom"], 6, wA * 0.5, 11, o(11) * 0.5, 14, o(14) * 0.62, 16, o(16) * 0.92, 17, o(17), 18, wB] }, extra || {}) });
   const txt = (id, src, min, filter, size, col, extra, lay) => ({ id, type: "symbol", source: SRC, "source-layer": src, minzoom: Math.max(0, min - 1.5), filter, layout: Object.assign({ "text-field": nm, "text-font": ["Noto Sans Regular"], "text-size": size, "text-max-width": 8 }, lay || {}), paint: Object.assign({ "text-color": col, "text-opacity": fade(min), "text-halo-color": "#0A0A0E", "text-halo-width": 1.5 }, extra || {}) });
   return {
     version: 8,
@@ -3011,10 +3011,10 @@ const vecStyle = () => {
       { id: "bldg", type: "fill", source: SRC, "source-layer": "building", minzoom: 14, paint: { "fill-color": "#2A2A33", "fill-opacity": ["interpolate", ["linear"], ["zoom"], 14, 0, 15.5, 1] } },
       { id: "rail", type: "line", source: SRC, "source-layer": "transportation", minzoom: 8.5, filter: cls(["rail", "transit"]), paint: { "line-color": "#5A5E6C", "line-opacity": fade(10), "line-dasharray": [3, 3], "line-width": ["interpolate", ["linear"], ["zoom"], 10, 0.6, 17, 2] } },
       /* every little road, in one simple design: light grey streets, white main roads, no outlines */
-      road("r-svc", ["service", "busway", "raceway"], 16.2, "#555966", 0.9, 6.5),
-      road("r-minor", ["minor"], 14.3, "#6B707E", 1.2, 12),
-      road("r-tert", ["tertiary"], 12.2, "#9096A6", 1.3, 15.5),
-      road("r-sec", ["secondary"], 9.6, "#D5D8E2", 1.6, 19),
+      road("r-svc", ["service", "busway", "raceway"], 15.3, "#555966", 0.9, 6.5),
+      road("r-minor", ["minor"], 13.3, "#6B707E", 1.2, 12),
+      road("r-tert", ["tertiary"], 10, "#9096A6", 1.3, 15.5),
+      road("r-sec", ["secondary"], 8, "#D5D8E2", 1.6, 19),
       road("r-main", ["motorway", "trunk", "primary"], 5, "#FFFFFF", 2.1, 24),
       { id: "r-cuba-name", type: "line", source: SRC, "source-layer": "transportation_name", minzoom: 10, filter: ["in", ["get", "name"], ["literal", ["Cuba Street", "Cuba Mall", "Garrett Street"]]], layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#FFFFFF", "line-opacity": fade(11), "line-width": ["interpolate", ["exponential", 1.6], ["zoom"], 6, 2.1, 18, 24] } },
       { id: "r-cuba", type: "line", source: "mainst", minzoom: 10, layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#FFFFFF", "line-opacity": fade(11), "line-width": ["interpolate", ["exponential", 1.6], ["zoom"], 6, 2.1, 18, 24] } },
