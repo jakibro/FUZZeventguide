@@ -34,6 +34,11 @@ a{color:#9ec5ff}
 .modal img.h{width:100%;max-height:260px;object-fit:cover;border-radius:10px;display:block}
 .ok{color:var(--ok)}.bad{color:#ff8a8a}
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mut);font-weight:600}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:10px}
+.pt{position:relative;aspect-ratio:3/4;border-radius:8px;overflow:hidden;background:#241f33;border:1px solid var(--line);padding:0;cursor:pointer;color:var(--fg);text-align:left}
+.pt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pt span{position:absolute;left:0;right:0;bottom:0;padding:14px 6px 5px;font-size:10.5px;line-height:1.2;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.seg{display:flex;gap:6px;margin:12px 0 4px}.seg button{flex:1}.seg .on{background:var(--acc);border-color:var(--acc);color:#000;font-weight:700}
 .pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mut);margin-right:4px}
 </style></head>
 <body>
@@ -143,18 +148,51 @@ async function renderActivity(m) {
   h += R ? '<div class="card"><table>' + R.map((r) => { const dur = r.status === 'completed' ? Math.round((new Date(r.updated_at) - new Date(r.run_started_at)) / 60000) + ' min' : r.status.replace('_', ' '); const cls = r.conclusion === 'success' ? 'ok' : r.conclusion === 'failure' ? 'bad' : ''; return '<tr><td>' + ago(r.run_started_at) + '</td><td><a href="' + esc(r.html_url) + '" target="_blank" rel="noopener">' + esc(r.name) + '</a></td><td class="' + cls + '">' + esc(r.conclusion || r.status) + '</td><td>' + dur + '</td><td>' + (r.event === 'schedule' ? 'scheduled' : r.event === 'workflow_run' ? 'after another run' : 'by hand') + '</td></tr>'; }).join('') + '</table></div>' : '<div class="empty">Could not reach GitHub (too many requests, try again in a few minutes).</div>';
   m.innerHTML = h;
 }
+const GR = () => Object.entries(S.grg || {}).map(([id, r]) => ({ id, ...r }));
+const thumb = (p) => String(p || '').replace(/width=\d+/, 'width=320');
+const tile = (g) => '<button class="pt" data-g="' + esc(g.id) + '"><img loading="lazy" src="' + esc(thumb(g.p)) + '" alt="" onerror="this.remove()"><span><b>' + esc(g.a) + '</b><br>' + esc(g.d) + ' · ' + esc(g.v) + '</span></button>';
+function showWall(title, sub, gs) {
+  gs = gs.slice().sort((a, b) => b.d.localeCompare(a.d));
+  $('#mbox').innerHTML = '<h2 style="margin:0">' + esc(title) + '</h2><div class="meta">' + esc(sub) + ' · ' + gs.length + ' gigs</div><div class="wall">' + gs.slice(0, 240).map(tile).join('') + '</div>' + (gs.length > 240 ? '<p class="meta">Showing the latest 240.</p>' : '') + '<div class="row"><button class="b" id="mx">Close</button></div>';
+  $('#modal').style.display = 'block'; $('#mx').onclick = closeAct; $('#mbox').scrollIntoView();
+}
+function showGig(id) {
+  const g = (S.grg || {})[id]; if (!g) return; const same = GR().filter((x) => x.id !== id && x.a === g.a).length;
+  $('#mbox').innerHTML = (g.p ? '<img class="h" style="max-height:70vh;object-fit:contain;background:#000" src="' + esc(g.p.replace(/width=\d+/, 'width=900')) + '" alt="" onerror="this.remove()">' : '') + '<h2 style="margin:8px 0 2px">' + esc(g.a) + (g.w ? ' <span class="meta">with ' + esc(g.w) + '</span>' : '') + '</h2><div class="meta">' + esc(g.d) + ' · <button class="al" data-venue="' + esc(g.v) + '">' + esc(g.v) + '</button>' + (g.c ? ', ' + esc(g.c) : '') + '</div><div class="meta">' + esc(g.g || '') + ' <span class="pill">' + esc(g.s) + '</span>' + (g.u ? ' <a href="' + esc(g.u) + '" target="_blank" rel="noopener">source page</a>' : '') + '</div><div class="row"><button class="b" data-actgigs="' + esc(g.a) + '">All ' + (same + 1) + ' gigs by ' + esc(g.a) + '</button><button class="b" id="mx">Close</button></div>';
+  $('#modal').style.display = 'block'; $('#mx').onclick = closeAct;
+}
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-g],[data-venue],[data-actk],[data-actgigs]'); if (!t) return;
+  if (t.dataset.g) showGig(t.dataset.g);
+  else if (t.dataset.venue) showWall(t.dataset.venue, 'Venue', GR().filter((g) => g.v === t.dataset.venue));
+  else if (t.dataset.actk) { const a = S.gra[t.dataset.actk]; showWall(a.n, [a.c.join(', '), a.g.slice(0, 3).join(' · ')].filter(Boolean).join(' · '), GR().filter((g) => g.k !== 'festival' && g.k !== 'other' && String(g.a).toLowerCase().replace(/&/g, 'and').replace(/^the\s+/, '').replace(/[^a-z0-9]/g, '') === t.dataset.actk)); }
+  else if (t.dataset.actgigs) showWall(t.dataset.actgigs, 'Artist', GR().filter((g) => g.a === t.dataset.actgigs));
+});
 function renderGreenroom(m) {
-  const A = Object.entries(S.gra || {}), G = Object.values(S.grg || {}); const f = S.gf || { q: '', city: '', sort: 'gigs' };
+  const A = Object.entries(S.gra || {}), G = GR(); const f = S.gf || { q: '', city: '', sort: 'gigs', view: 'acts' }; f.view = f.view || 'acts';
   if (!A.length) { m.innerHTML = '<div class="empty">The Greenroom fills as scans run.</div>'; return; }
   const V = new Set(G.map((r) => r.v).filter(Boolean)), C = [...new Set(G.map((r) => r.c).filter(Boolean))].sort(), dates = G.map((r) => r.d).sort();
   const st = (l, n) => '<div class="stat"><div class="v">' + n + '</div><div class="l">' + l + '</div></div>';
-  const rows = A.filter(([k, a]) => (!f.q || (a.n + ' ' + a.al.join(' ') + ' ' + a.g.join(' ') + ' ' + a.v.join(' ')).toLowerCase().includes(f.q.toLowerCase())) && (!f.city || a.c.includes(f.city))).sort((x, y) => f.sort === 'recent' ? y[1].l.localeCompare(x[1].l) : f.sort === 'name' ? x[1].n.localeCompare(y[1].n) : y[1].gigs - x[1].gigs);
+  const q = f.q.toLowerCase();
+  let body = '';
+  if (f.view === 'acts') {
+    const rows = A.filter(([k, a]) => (!q || (a.n + ' ' + a.al.join(' ') + ' ' + a.g.join(' ') + ' ' + a.v.join(' ')).toLowerCase().includes(q)) && (!f.city || a.c.includes(f.city))).sort((x, y) => f.sort === 'recent' ? y[1].l.localeCompare(x[1].l) : f.sort === 'name' ? x[1].n.localeCompare(y[1].n) : y[1].gigs - x[1].gigs);
+    body = '<p class="meta" style="margin-top:10px">' + rows.length + ' acts. Tap one to see every poster.</p><div class="card" style="overflow-x:auto"><table><tr><th>Act</th><th>Gigs</th><th>First / last</th><th>Where</th></tr>' + rows.slice(0, 120).map(([k, a]) => '<tr><td><button class="al" data-actk="' + esc(k) + '"><b>' + esc(a.n) + '</b></button><div class="meta">' + esc(a.g.slice(0, 3).join(' · ')) + '</div></td><td>' + a.gigs + '</td><td>' + esc(a.f) + '<div class="meta">' + esc(a.l) + '</div></td><td>' + esc(a.c.join(', ')) + '<div class="meta">' + esc(a.v.slice(0, 3).join(', ')) + (a.v.length > 3 ? ' +' + (a.v.length - 3) : '') + '</div></td></tr>').join('') + '</table></div>' + (rows.length > 120 ? '<p class="meta">Showing the first 120. Narrow the search to see others.</p>' : '');
+  } else if (f.view === 'venues') {
+    const vm = new Map(); G.forEach((g) => { if (!g.v) return; const e = vm.get(g.v) || { n: g.v, c: g.c, gigs: 0, acts: new Set(), f: g.d, l: g.d }; e.gigs++; e.acts.add(g.a); if (g.d < e.f) e.f = g.d; if (g.d > e.l) e.l = g.d; if (!e.c) e.c = g.c; vm.set(g.v, e); });
+    const rows = [...vm.values()].filter((e) => (!q || e.n.toLowerCase().includes(q)) && (!f.city || e.c === f.city)).sort((x, y) => f.sort === 'recent' ? y.l.localeCompare(x.l) : f.sort === 'name' ? x.n.localeCompare(y.n) : y.gigs - x.gigs);
+    body = '<p class="meta" style="margin-top:10px">' + rows.length + ' venues. Tap one to see every poster.</p><div class="card" style="overflow-x:auto"><table><tr><th>Venue</th><th>Gigs</th><th>Acts</th><th>First / last</th></tr>' + rows.slice(0, 150).map((e) => '<tr><td><button class="al" data-venue="' + esc(e.n) + '"><b>' + esc(e.n) + '</b></button><div class="meta">' + esc(e.c || '') + '</div></td><td>' + e.gigs + '</td><td>' + e.acts.size + '</td><td>' + esc(e.f) + '<div class="meta">' + esc(e.l) + '</div></td></tr>').join('') + '</table></div>';
+  } else {
+    const gs = G.filter((g) => (!q || (g.a + ' ' + g.v + ' ' + (g.g || '')).toLowerCase().includes(q)) && (!f.city || g.c === f.city)).sort((x, y) => y.d.localeCompare(x.d));
+    body = '<p class="meta" style="margin-top:10px">' + gs.length + ' gig posters, newest first. Tap a poster for the details.</p><div class="wall">' + gs.slice(0, 300).map(tile).join('') + '</div>' + (gs.length > 300 ? '<p class="meta">Showing the newest 300. Search or pick a city to narrow it.</p>' : '');
+  }
   m.innerHTML = '<h3>FUZZ Greenroom <span class="meta">the NZ live music archive</span></h3><div class="stats">' + st('Acts on record', A.length) + st('Gigs on record', G.length) + st('Venues', V.size) + st('Cities', C.length) + st('Earliest gig', dates[0] || '') + st('Latest gig', dates[dates.length - 1] || '') + '</div>' +
-    '<p class="meta" style="margin-top:12px">Every gig the scans have seen is kept here after it has been played. Facts only: act, venue, city, date, genre and source.</p>' +
-    '<div class="row"><input type="text" id="gq" placeholder="Search acts, genres or venues" value="' + esc(f.q) + '"><select id="gc" class="b"><option value="">All cities</option>' + C.map((c) => '<option' + (f.city === c ? ' selected' : '') + '>' + esc(c) + '</option>').join('') + '</select><select id="gs" class="b"><option value="gigs">Most gigs</option><option value="recent"' + (f.sort === 'recent' ? ' selected' : '') + '>Most recent</option><option value="name"' + (f.sort === 'name' ? ' selected' : '') + '>A to Z</option></select></div>' +
-    '<p class="meta" style="margin-top:10px">' + rows.length + ' acts</p><div class="card" style="overflow-x:auto"><table><tr><th>Act</th><th>Gigs</th><th>First / last</th><th>Where</th></tr>' + rows.slice(0, 120).map(([k, a]) => '<tr><td><b>' + esc(a.n) + '</b><div class="meta">' + esc(a.g.slice(0, 3).join(' · ')) + '</div></td><td>' + a.gigs + '</td><td>' + esc(a.f) + '<div class="meta">' + esc(a.l) + '</div></td><td>' + esc(a.c.join(', ')) + '<div class="meta">' + esc(a.v.slice(0, 3).join(', ')) + (a.v.length > 3 ? ' +' + (a.v.length - 3) : '') + '</div></td></tr>').join('') + '</table></div>' + (rows.length > 120 ? '<p class="meta">Showing the first 120. Narrow the search to see others.</p>' : '');
-  const up = () => { S.gf = { q: $('#gq').value, city: $('#gc').value, sort: $('#gs').value }; renderGreenroom(m); const q = $('#gq'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); };
-  $('#gq').oninput = up; $('#gc').onchange = up; $('#gs').onchange = up;
+    '<p class="meta" style="margin-top:12px">Every gig the scans have seen is kept here after it has been played: act, venue, city, date, genre, source, and a link to the poster and the source page. Posters are shown from where the promoter published them. They are linked, not copied.</p>' +
+    '<div class="seg">' + [['acts', 'Acts'], ['venues', 'Venues'], ['posters', 'All posters']].map(([k, l]) => '<button class="b' + (f.view === k ? ' on' : '') + '" data-view="' + k + '">' + l + '</button>').join('') + '</div>' +
+    '<div class="row"><input type="text" id="gq" placeholder="Search acts, venues or genres" value="' + esc(f.q) + '"><select id="gc" class="b"><option value="">All cities</option>' + C.map((c) => '<option' + (f.city === c ? ' selected' : '') + '>' + esc(c) + '</option>').join('') + '</select><select id="gs" class="b"><option value="gigs">Most gigs</option><option value="recent"' + (f.sort === 'recent' ? ' selected' : '') + '>Most recent</option><option value="name"' + (f.sort === 'name' ? ' selected' : '') + '>A to Z</option></select></div>' + body;
+  const up = (view) => { S.gf = { q: $('#gq').value, city: $('#gc').value, sort: $('#gs').value, view: view || f.view }; renderGreenroom(m); const qq = $('#gq'); qq.focus(); qq.setSelectionRange(qq.value.length, qq.value.length); };
+  $('#gq').oninput = () => up(); $('#gc').onchange = () => up(); $('#gs').onchange = () => up();
+  m.querySelectorAll('[data-view]').forEach((b) => (b.onclick = () => up(b.dataset.view)));
 }
 function outreachRows() {
   const P = window.__FUZZ_PREV || {}, G = window.__FUZZ_GENRE || {}, B = window.__FUZZ_BC || {}, SP = window.FUZZ_SPIMG || {}, SO = window.__FUZZ_SOC || {}, AL = window.__FUZZ_ALINK || {}, W = window.__FUZZ_WIKI || {};

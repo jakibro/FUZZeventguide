@@ -1,6 +1,6 @@
 /* FUZZ Greenroom: the permanent archive of NZ live music. Keeps every gig the scans have ever seen, even after it has been played.
-   Facts only (who, where, when, genre, source). No posters, bios or copied text.
-   data/greenroom/gigs.json  = { "<src><id>": { d: date, v: venue, c: city, a: act, w: with, k: kind, g: genre, s: source, f: first seen, l: last seen } }
+   Facts only (who, where, when, genre, source) plus the address of the poster image and the source page (links, not copies). No bios or copied text.
+   data/greenroom/gigs.json  = { "<src><id>": { d: date, v: venue, c: city, a: act, w: with, k: kind, g: genre, s: source, p: poster link, u: source page link, f: first seen, l: last seen } }
    data/greenroom/acts.json  = { "<act key>": { n: name, al: [other spellings], f: first gig, l: last gig, gigs: n, v: [venues], c: [cities], g: [genres] } }
    Usage: node tools/greenroom.mjs            (adds what is in guides/ now)
           node tools/greenroom.mjs --backfill (also replays the git history of guides/) */
@@ -18,6 +18,7 @@ function ingest(text, seenOn) {
     if (!x.id || !x.date || !x.act) continue; const k = src + x.id, v = (g.venues || {})[x.venue] || {};
     const r = gigs[k] || (gigs[k] = { f: seenOn });
     r.d = x.date; r.v = v.name || r.v || ''; r.c = cityOf(v.lat, v.lon) || r.c || ''; r.a = x.act; r.w = x.with || ''; r.k = x.kind || 'band'; if (x.genre || !r.g) r.g = x.genre || r.g || ''; r.s = src === 'e' ? 'Eventfinda' : 'UnderTheRadar';
+    { const p = x.poster || x.img || ''; if (/^https:/.test(p)) r.p = p; const u = x.url || x.utr || ''; if (/^https:/.test(u)) r.u = u; }
     if (!r.l || r.l < seenOn) r.l = seenOn; if (r.f > seenOn) r.f = seenOn; n++;
   } return n;
 }
