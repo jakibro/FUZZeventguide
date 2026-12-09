@@ -1563,7 +1563,29 @@ const dedupeGigs = (list) => {
   }
   return drop.size ? list.filter((_, i) => !drop.has(i)) : list;
 };
-const SEED = dedupeGigs(SEED0);
+const unifyCovers = (list) => {
+  const grp = /* @__PURE__ */ new Map();
+  list.forEach((g) => {
+    if (!g || !g.act || g.osm || g.sample || g.fest || g.kind === "other" || g.sponsored) return;
+    const k = actKey(g.act);
+    if (!k) return;
+    (grp.get(k) || grp.set(k, []).get(k)).push(g);
+  });
+  const pick = /* @__PURE__ */ new Map();
+  grp.forEach((arr, k) => {
+    const hand = arr.find((g) => !g.guide && g.cover);
+    const sp = (window.FUZZ_SPIMG || {})[String(arr[0].act).trim().toLowerCase()];
+    const scanned = arr.slice().sort((a, b) => String(a.date).localeCompare(String(b.date))).find((g) => g.cover);
+    const c = hand && hand.cover || sp && sp.i || scanned && scanned.cover || null;
+    if (c) pick.set(k, c);
+  });
+  return list.map((g) => {
+    if (!g || !g.act) return g;
+    const c = pick.get(actKey(g.act));
+    return c && g.cover !== c && !g.sponsored && !g.osm && !g.sample && !g.fest && g.kind !== "other" ? { ...g, cover: c } : g;
+  });
+};
+const SEED = unifyCovers(dedupeGigs(SEED0));
 const TASTES = [
   { id: "indie", label: "Indie & Alt-Rock" },
   { id: "punk", label: "Punk & Hardcore" },
