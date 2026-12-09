@@ -74,11 +74,12 @@ for (const site of SITES) {
       for (const e of eventsFromHtml(html, u)) {
         rep.events++;
         const np = nzParts(e.start); if (!np || np.date < today || np.date > horizon) { rep.dropped.date++; continue; }
-        if (/cancel|postpone/i.test(e.status)) { rep.dropped.cancelled++; continue; } if (NOT_MUSIC.test(e.name)) { rep.dropped.notMusic++; continue; }
+        if (/cancel|postpone/i.test(e.status)) { rep.dropped.cancelled++; continue; }
         if (e.lat != null && !inNZ(e.lat, e.lon)) { rep.dropped.notNZ++; continue; }
         /* what kind of listing is it? festival and music acts get their own pins; anything else that is not on the exclude list goes to the Events tab (kind 'other') under its full event name */
         const isFest = FEST.test(e.name), musicish = !!e.performers.length || MUSICISH.test(e.name), isDj = /\b(dj|club night|party)\b/i.test(e.name);
-        const kind = isFest ? 'festival' : musicish ? (isDj ? 'dj' : 'band') : 'other';
+        const notMus = NOT_MUSIC.test(e.name) && !e.performers.length; if (notMus) rep.dropped.notMusic++; /* not dropped: goes to the Events tab */
+        const kind = isFest ? 'festival' : musicish && !notMus ? (isDj ? 'dj' : 'band') : 'other';
         const act0 = kind === 'other' || kind === 'festival' ? String(e.name || '').replace(/\s+/g, ' ').trim() : cleanAct((e.performers[0] || actFromTitle(e.name) || e.name || '').replace(/\s+/g, ' ').trim()); if (!act0 || act0.length > 80) { rep.dropped.noName++; continue; }
         const sb = kind === 'other' || kind === 'festival' ? { act: act0, with: '' } : splitBill(act0), act = sb.act;
         const vf = await venueFor(e); if (!vf) { rep.dropped.noVenue++; continue; }
@@ -87,7 +88,7 @@ for (const site of SITES) {
         if (!vf.known) guide.venues[vf.key] = vf.v;
         const rec = { id: 'tx' + site.id.slice(0, 3) + norm(act).slice(0, 12) + np.date.replace(/-/g, '') + vf.key.slice(0, 6), date: np.date, venue: vf.key, act, with: e.performers.length > 1 ? 'w/ ' + e.performers.slice(1, 5).join(', ') : sb.with, kind, genre: '', time: np.time, start: np.time, utr: e.url, src: site.id };
         if (e.free) rec.entry = 'free'; else if (e.price) rec.price = '$' + e.price; if (e.image && /^https:/.test(e.image)) rec.img = e.image;
-        guide.gigs.push(rec); rep.kept++; rep.kinds[kind]++; added++;
+        guide.gigs.push(rec); rep.free = (rep.free || 0) + (e.free ? 1 : 0); rep.kept++; rep.kinds[kind]++; added++;
       }
     }
   } catch (err) { rep.error = String(err.message || err).slice(0, 120); }
