@@ -246,11 +246,13 @@ function render() {
   if (S.tab === 'review') {
     m.innerHTML = open.length ? open.map((i) => '<div class="card" data-id="' + esc(i.id) + '"><h3>' + esc(i.title) + '</h3><div class="why">' + esc(i.reason) + '</div><div class="meta">' + esc(i.date) + ' · ' + esc(i.venue) + ' · <a href="' + esc(i.url) + '" target="_blank" rel="noopener">UTR page</a></div>' +
       '<div class="meta">Showing as: <b>' + esc(i.shows) + '</b>' + (i.with ? ' with ' + esc(i.with) : '') + ' <span class="pill">' + esc(i.kind) + '</span></div>' + (i.tags && i.tags.length ? '<div class="meta">Tags on the page: ' + i.tags.map(esc).join(', ') + '</div>' : '') +
-      '<div class="row"><input type="text" class="act" value="' + esc(i.shows) + '" aria-label="Headline act"><input type="text" class="with" value="' + esc(i.with || '') + '" placeholder="with (other acts)" aria-label="Other acts"></div>' +
+      '<div class="row"><input type="text" class="ev" value="' + esc(i.ev || '') + '" placeholder="Event name, e.g. Welcomeback.NZ launch party" aria-label="Event name"></div>' +
+      '<div class="row"><input type="text" class="act" value="' + esc(i.shows) + '" placeholder="Headliner" aria-label="Headliner"><input type="text" class="with" value="' + esc(i.with || '') + '" placeholder="with (other artists)" aria-label="Other artists"></div>' +
+      '<div class="row"><textarea class="desc" rows="3" style="width:100%;box-sizing:border-box" placeholder="Blurb about the event" aria-label="Event blurb">' + esc(i.desc || '') + '</textarea></div>' +
       '<div class="row"><button class="b go" data-a="ok">Save as shown</button><button class="b" data-a="festival">It\'s a festival</button><button class="b no" data-a="other">Not a band (event)</button></div></div>').join('') : '<div class="empty">Nothing waiting for review.</div>';
     m.onclick = async (e) => {
       const b = e.target.closest('button[data-a]'); if (!b) return; const c = b.closest('.card'), id = c.dataset.id, it = S.queue.find((x) => x.id === id), a = b.dataset.a;
-      const val = { act: c.querySelector('.act').value.trim(), with: c.querySelector('.with').value.trim(), kind: a === 'ok' ? (it.kind === 'other' || it.kind === 'festival' ? 'band' : it.kind) : a === 'festival' ? 'festival' : 'other' };
+      const val = { ev: c.querySelector('.ev').value.trim(), desc: c.querySelector('.desc').value.trim(), act: c.querySelector('.act').value.trim(), with: c.querySelector('.with').value.trim(), kind: a === 'ok' ? (it.kind === 'other' || it.kind === 'festival' ? 'band' : it.kind) : a === 'festival' ? 'festival' : 'other' };
       if (a !== 'ok') val.act = a === 'other' ? it.title : (val.act || it.title);
       b.disabled = true; if (await saveDecision(id, val)) { S.done.add(id); toast('Saved. The next scan applies it.'); render(); } else b.disabled = false;
     };
