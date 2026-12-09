@@ -26,6 +26,7 @@ const fetchText = async (u, ms = 12000) => { const ac = new AbortController(); c
 const slug = (s) => norm(s).slice(0, 24) || 'v';
 const CITY_TAIL = /\s*[-–,(]?\s*\b(Wellington|Auckland|Christchurch|Dunedin|Hamilton|Tauranga|Nelson|Queenstown|Napier|Hastings|Palmerston North|Rotorua|Whangarei|Whangārei|Invercargill|New Plymouth|Lyttelton|Raglan|Wanaka|Wānaka|Gisborne|Whanganui|Taupō|Taupo)\)?\s*$/i;
 const cleanAct = (a) => { const t = String(a || '').trim(), c = t.replace(CITY_TAIL, '').trim(); return c.length >= 2 && c !== t && t.split(/\s+/).length > 1 ? c : t; };
+const MUSICISH = /\b(live|gig|band|concert|album|ep launch|single launch|tour|sessions?|jam|open mic|orchestra|choir|quartet|trio|duo|dj|rave|club night|music|sound|acoustic|symphony|opera|recital|karaoke|songwriter|vinyl|record launch)\b/i;
 const NOT_MUSIC = /\b(comedy|stand-?up|workshop|conference|seminar|expo|exhibition|class|course|fundrais|quiz|kids|tour of|tasting|market|retreat|webinar|masterclass|yoga|speed dating)\b/i;
 const inNZ = (la, lo) => la != null && lo != null && la < -34 && la > -48.5 && lo > 165.5 && lo < 179;
 const nzParts = (iso) => { const d = new Date(iso); if (isNaN(d)) return null; const f = new Intl.DateTimeFormat('en-CA', { timeZone: 'Pacific/Auckland', year: 'numeric', month: '2-digit', day: '2-digit', hour: 'numeric', minute: '2-digit', hour12: true }).formatToParts(d).reduce((o, p) => (o[p.type] = p.value, o), {}); return { date: `${f.year}-${f.month}-${f.day}`, time: `${f.hour}:${f.minute}${String(f.dayPeriod).toLowerCase()}` }; };
@@ -65,25 +66,28 @@ const gf = 'guides/auto.js'; let guide = { src: 'Under the Radar', venues: {}, g
 try { const s = fs.readFileSync(gf, 'utf8'); const i = s.indexOf('.concat(') + 8, j = s.lastIndexOf(')'); const g = JSON.parse(s.slice(i, j))[0]; if (g && Array.isArray(g.gigs)) guide = g; } catch (e) { log('no existing guide to merge into'); }
 const reports = []; let added = 0, linked = 0;
 for (const site of SITES) {
-  const rep = { site: site.id, robots: '', sitemapUrls: 0, pages: 0, events: 0, kept: 0, linked: 0 }; reports.push(rep);
+  const rep = { site: site.id, robots: '', sitemapUrls: 0, pages: 0, events: 0, kept: 0, linked: 0, kinds: { band: 0, dj: 0, festival: 0, other: 0 }, dropped: { date: 0, cancelled: 0, notMusic: 0, notNZ: 0, noName: 0, noVenue: 0, duplicate: 0 } }; reports.push(rep);
   try {
     const urls = await urlsFor(site, rep); log(site.id, rep.robots, 'urls', urls.length);
     for (const u of urls) {
       await sleep(GAP); const html = await fetchText(u); if (!html) continue; rep.pages++;
       for (const e of eventsFromHtml(html, u)) {
         rep.events++;
-        const np = nzParts(e.start); if (!np || np.date < today || np.date > horizon) continue;
-        if (/cancel|postpone/i.test(e.status)) continue; if (NOT_MUSIC.test(e.name)) continue;
-        if (e.lat != null && !inNZ(e.lat, e.lon)) continue;
-        const act0 = cleanAct((e.performers[0] || actFromTitle(e.name) || e.name || '').replace(/\s+/g, ' ').trim()); if (!act0 || act0.length > 80) continue;
-        const sb = splitBill(act0), act = sb.act;
-        const vf = await venueFor(e); if (!vf) continue;
+        const np = nzParts(e.start); if (!np || np.date < today || np.date > horizon) { rep.dropped.date++; continue; }
+        if (/cancel|postpone/i.test(e.status)) { rep.dropped.cancelled++; continue; } if (NOT_MUSIC.test(e.name)) { rep.dropped.notMusic++; continue; }
+        if (e.lat != null && !inNZ(e.lat, e.lon)) { rep.dropped.notNZ++; continue; }
+        /* what kind of listing is it? festival and music acts get their own pins; anything else that is not on the exclude list goes to the Events tab (kind 'other') under its full event name */
+        const isFest = FEST.test(e.name), musicish = !!e.performers.length || MUSICISH.test(e.name), isDj = /\b(dj|club night|party)\b/i.test(e.name);
+        const kind = isFest ? 'festival' : musicish ? (isDj ? 'dj' : 'band') : 'other';
+        const act0 = kind === 'other' || kind === 'festival' ? String(e.name || '').replace(/\s+/g, ' ').trim() : cleanAct((e.performers[0] || actFromTitle(e.name) || e.name || '').replace(/\s+/g, ' ').trim()); if (!act0 || act0.length > 80) { rep.dropped.noName++; continue; }
+        const sb = kind === 'other' || kind === 'festival' ? { act: act0, with: '' } : splitBill(act0), act = sb.act;
+        const vf = await venueFor(e); if (!vf) { rep.dropped.noVenue++; continue; }
         const dup = guide.gigs.find((g) => g.date === np.date && g.venue === vf.key && (norm(g.act).includes(norm(act)) || norm(act).includes(norm(g.act))));
-        if (dup) { if (!dup.utr && e.url) { dup.utr = e.url; rep.linked++; linked++; } if (!dup.img && e.image && /^https:/.test(e.image)) dup.img = e.image; continue; }
+        if (dup) { rep.dropped.duplicate++; if (!dup.utr && e.url) { dup.utr = e.url; rep.linked++; linked++; } if (!dup.img && e.image && /^https:/.test(e.image)) dup.img = e.image; continue; }
         if (!vf.known) guide.venues[vf.key] = vf.v;
-        const rec = { id: 'tx' + site.id.slice(0, 3) + norm(act).slice(0, 12) + np.date.replace(/-/g, '') + vf.key.slice(0, 6), date: np.date, venue: vf.key, act, with: e.performers.length > 1 ? 'w/ ' + e.performers.slice(1, 5).join(', ') : sb.with, kind: FEST.test(e.name) ? 'festival' : /\b(dj|club night|party)\b/i.test(e.name) ? 'dj' : 'band', genre: '', time: np.time, start: np.time, utr: e.url, src: site.id };
+        const rec = { id: 'tx' + site.id.slice(0, 3) + norm(act).slice(0, 12) + np.date.replace(/-/g, '') + vf.key.slice(0, 6), date: np.date, venue: vf.key, act, with: e.performers.length > 1 ? 'w/ ' + e.performers.slice(1, 5).join(', ') : sb.with, kind, genre: '', time: np.time, start: np.time, utr: e.url, src: site.id };
         if (e.free) rec.entry = 'free'; else if (e.price) rec.price = '$' + e.price; if (e.image && /^https:/.test(e.image)) rec.img = e.image;
-        guide.gigs.push(rec); rep.kept++; added++;
+        guide.gigs.push(rec); rep.kept++; rep.kinds[kind]++; added++;
       }
     }
   } catch (err) { rep.error = String(err.message || err).slice(0, 120); }
