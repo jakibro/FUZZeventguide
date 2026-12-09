@@ -15,7 +15,7 @@ const SITES = [
   { id: 'eventfinda', host: 'https://www.eventfinda.co.nz', path: /\/\d{4}\/|\/concerts-gigs\// },
   { id: 'ticketfairy', host: 'https://www.ticketfairy.com', path: /\/event\// },
 ];
-const MAX_PAGES = +process.env.MAX_PAGES || 150, MAX_DAYS = 100, GAP = 1500;
+const MAX_PAGES = +process.env.MAX_PAGES || 150, MAX_DAYS = 540, GAP = 1500;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const readJSON = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { return d; } };
 const FEST = /\b(festival|fest|fiesta|carnival|jamboree)\b/i;

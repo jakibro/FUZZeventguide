@@ -6,7 +6,7 @@ import { parseGig, actFromTitle, norm, splitBill } from './parse.mjs';
 
 const UA = 'FUZZ-prototype/1.0 (NZ live music map; https://jakibro.github.io/FUZZeventguide/)';
 const BASE = 'https://www.undertheradar.co.nz';
-const MAX_GIGS = +process.env.MAX_GIGS || 1200, MAX_DAYS = 100;
+const MAX_GIGS = +process.env.MAX_GIGS || 1200, MAX_DAYS = 540;
 const REGIONS = ['Northland', 'Auckland', 'Waikato', 'Coromandel', 'Bay of Plenty', 'Gisborne', "Hawke's Bay", 'Hawkes Bay', 'Taranaki', 'Manawatu', 'Manawatu-Whanganui', 'Whanganui', 'Wairarapa', 'Wellington', 'Nelson', 'Tasman', 'Marlborough', 'West Coast', 'Canterbury', 'Christchurch', 'Otago', 'Central Otago', 'Queenstown', 'Dunedin', 'Southland', 'Stewart Island', 'Chatham Islands', 'Online'];
 const readJSON = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { return d; } };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
