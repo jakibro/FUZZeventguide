@@ -43,19 +43,26 @@ async function find(act) {
   await sleep(2000);
   const d = await mb('artist/' + hits[0].id + '?fmt=json&inc=url-rels');
   if (d === undefined) return undefined;
-  for (const rel of d.relations || []) { const u = rel.url && rel.url.resource && bcUrl(rel.url.resource); if (u) return u; }
-  return null;
+  let bc = null; const so = {};
+  for (const rel of d.relations || []) {
+    const r = rel.url && rel.url.resource; if (!r) continue;
+    const b = bcUrl(r); if (b && !bc) bc = b;
+    try { const h = new URL(r).hostname.replace(/^www\./, '');
+      if (/(^|\.)instagram\.com$/.test(h) && !so.ig) so.ig = r; else if (/(^|\.)facebook\.com$/.test(h) && !so.fb) so.fb = r;
+      else if (h === 'open.spotify.com' && /\/artist\//.test(r) && !so.spotify) so.spotify = r; else if (/music\.apple\.com$/.test(h) && /\/artist\//.test(r) && !so.apple) so.apple = r; } catch (e) {}
+  }
+  return { u: bc, so };
 }
 
 const due = [...acts.entries()].sort((a, b) => a[1].localeCompare(b[1])).map(([k]) => k).filter((k) => {
-  const c = cache[pnorm(k)]; if (!c) return true; const age = (Date.now() - c.at) / 864e5; return age > (c.u ? HIT_DAYS : MISS_DAYS);
+  const c = cache[pnorm(k)]; if (!c) return true; if (c.v !== 2) return true; const age = (Date.now() - c.at) / 864e5; return age > (c.u ? HIT_DAYS : MISS_DAYS);
 });
 console.log('to look up this run:', Math.min(due.length, MAX), 'of', due.length, 'due');
 const T0 = Date.now(), BUDGET = (+process.env.BC_MINUTES || 50) * 60e3; /* end politely so the results get saved */
 let n = 0, hit = 0;
 for (const k of due) {
   if (n >= MAX || Date.now() - T0 > BUDGET) break; n++; await sleep(2000);
-  try { const u = await find(k); if (u === undefined) continue; cache[pnorm(k)] = { u, at: Date.now() }; if (u) hit++; }
+  try { const f = await find(k); if (f === undefined) continue; cache[pnorm(k)] = f ? { u: f.u, so: f.so, v: 2, at: Date.now() } : { u: null, v: 2, at: Date.now() }; if (f && f.u) hit++; }
   catch (e) { console.log('stopping:', e.message); break; }
   if (n % 25 === 0) writeAll();
 }
@@ -64,6 +71,8 @@ fs.mkdirSync('data', { recursive: true }); fs.mkdirSync('guides', { recursive: t
 fs.writeFileSync('data/bandcamp-cache.json', JSON.stringify(cache));
 const out = {}; for (const k of acts.keys()) { const c = cache[pnorm(k)]; if (c && c.u) out[k] = c.u; }
 fs.writeFileSync('guides/bandcamp.js', '/* Written by tools/bandcamp.mjs. Bandcamp pages listed on MusicBrainz, exact name match only. */\nwindow.__FUZZ_BC = Object.assign(window.__FUZZ_BC || {}, ' + JSON.stringify(out) + ');\n');
+  const so = {}; for (const k of acts.keys()) { const c = cache[pnorm(k)]; if (c && c.so && Object.keys(c.so).length) so[k.toLowerCase()] = c.so; }
+  fs.writeFileSync('guides/sociallinks.js', '/* Written by tools/bandcamp.mjs. Links listed on MusicBrainz (open data), exact name match only. */\nwindow.__FUZZ_SOC = Object.assign(window.__FUZZ_SOC || {}, ' + JSON.stringify(so) + ');\n');
   return Object.keys(out).length;
 }
 console.log('bandcamp: looked up', n, 'new links', hit, 'acts with a link', writeAll(), 'of', acts.size);

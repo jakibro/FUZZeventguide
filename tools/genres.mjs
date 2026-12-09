@@ -23,11 +23,13 @@ console.log('acts:', acts.size);
 const MAP = { 'singer/songwriter': 'Singer-songwriter', 'hip-hop/rap': 'Hip hop', 'r&b/soul': 'Soul/Funk', 'alternative': 'Alternative', 'electronic': 'Electronic', 'dance': 'Electronic · Dance', 'country': 'Country/Folk', 'folk': 'Country/Folk', 'metal': 'Metal', 'reggae': 'Reggae/Dub', 'punk': 'Punk/Hardcore', 'indie rock': 'Alternative · Indie', 'indie pop': 'Pop · Indie', 'k-pop': 'Pop', 'christian & gospel': 'Gospel', 'children\'s music': '', 'soundtrack': '', 'holiday': '' };
 const tidy = (g) => { const k = String(g || '').trim().toLowerCase(); if (!k) return ''; if (k in MAP) return MAP[k]; return k.replace(/\b\w/g, (c) => c.toUpperCase()); };
 
+let LINK = {};
 async function itunes(act) {
   const r = await fetch('https://itunes.apple.com/search?media=music&entity=musicArtist&attribute=artistTerm&limit=10&country=NZ&term=' + encodeURIComponent(act), { headers: { 'User-Agent': UA } });
   if (r.status === 403 || r.status === 429) throw new Error('Apple said slow down (HTTP ' + r.status + ')');
   if (!r.ok) return undefined;
   const m = ((await r.json()).results || []).find((x) => pnorm(x.artistName) === pnorm(act) && x.primaryGenreName);
+  if (m && m.artistLinkUrl) LINK.apple = String(m.artistLinkUrl).replace(/\?uo=\d+$/, '');
   return m ? tidy(m.primaryGenreName) : null;
 }
 let tok = null, tokAt = 0, spotifyOff = false;
@@ -45,18 +47,20 @@ async function spotify(act) {
   if (!r.ok) return null;
   const hits = ((await r.json()).artists || {}).items || []; const ex = hits.filter((x) => pnorm(x.name) === pnorm(act));
   if (ex.length !== 1) return null; /* two artists with that exact name: do not guess */
+  if (ex[0].external_urls && ex[0].external_urls.spotify) LINK.spotify = ex[0].external_urls.spotify;
   return (ex[0].genres || []).slice(0, 2).map(tidy).filter(Boolean);
 }
 async function find(act) { /* { a: Apple genre, s: [Spotify genres] } or null */
+  LINK = {};
   const a = await itunes(act); if (a === undefined) return undefined;
   await sleep(3300);
   const spr = await spotify(act).catch(() => undefined), sp = spr || [];
-  return a || sp.length || spr === undefined ? { a: a || '', s: sp, sp: spr === undefined ? 0 : 1 } : null;
+  return a || sp.length || spr === undefined ? { a: a || '', s: sp, sp: spr === undefined ? 0 : 1, al: LINK.apple || '', sl: LINK.spotify || '' } : null;
 }
 const combine = (c) => [...new Set([c.a, ...(c.s || [])].filter(Boolean).flatMap((g) => g.split(' \u00b7 ')))].slice(0, 4).join(' \u00b7 ');
 
 const due = [...acts.entries()].sort((a, b) => a[1].localeCompare(b[1])).map(([k]) => k).filter((k) => {
-  const c = cache[pnorm(k)]; if (!c) return true; const age = (Date.now() - c.at) / 864e5; if (process.env.SPOTIFY_CLIENT_ID && c.sp !== 1 && age > 0.5) return true; return age > (c.a || (c.s && c.s.length) ? HIT_DAYS : MISS_DAYS);
+  const c = cache[pnorm(k)]; if (!c) return true; if (c.a && c.al === undefined) return true; const age = (Date.now() - c.at) / 864e5; if (process.env.SPOTIFY_CLIENT_ID && c.sp !== 1 && age > 0.5) return true; return age > (c.a || (c.s && c.s.length) ? HIT_DAYS : MISS_DAYS);
 });
 console.log('to look up this run:', Math.min(due.length, MAX), 'of', due.length, 'due');
 function writeAll() {
@@ -64,6 +68,8 @@ function writeAll() {
   fs.writeFileSync('data/genre-cache.json', JSON.stringify(cache));
   const out = {}; for (const k of acts.keys()) { const c = cache[pnorm(k)]; const g = c && combine(c); if (g) out[k] = g; }
   fs.writeFileSync('guides/genres.js', '/* Written by tools/genres.mjs. Genres from Apple Music (and Spotify in the prototype), exact artist name only. */\nwindow.__FUZZ_GENRE = Object.assign(window.__FUZZ_GENRE || {}, ' + JSON.stringify(out) + ');\n');
+  const lk = {}; for (const k of acts.keys()) { const c = cache[pnorm(k)]; if (c && (c.al || c.sl)) lk[k.toLowerCase()] = { apple: c.al || undefined, spotify: c.sl || undefined }; }
+  fs.writeFileSync('guides/artistlinks.js', '/* Written by tools/genres.mjs. Apple Music / Spotify artist pages, exact name match only. */\nwindow.__FUZZ_ALINK = Object.assign(window.__FUZZ_ALINK || {}, ' + JSON.stringify(lk) + ');\n');
   return Object.keys(out).length;
 }
 const T0 = Date.now(), BUDGET = (+process.env.GENRE_MINUTES || 60) * 60e3;
