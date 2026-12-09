@@ -1,5 +1,5 @@
 {
- "at": "2026-12-09T13:13:46.936Z",
+ "at": "2026-12-09T14:27:41.632Z",
  "sites": [
   {
    "site": "moshtix",
@@ -101,25 +101,55 @@
    "site": "humanitix",
    "robots": "ok",
    "sitemapUrls": 9969,
-   "pages": 144,
-   "events": 201,
-   "kept": 0,
+   "pages": 145,
+   "events": 288,
+   "kept": 1,
    "linked": 0,
    "kinds": {
     "band": 0,
-    "dj": 0,
+    "dj": 1,
     "festival": 0,
     "other": 0
    },
    "dropped": {
-    "date": 59,
+    "date": 31,
     "cancelled": 0,
-    "notMusic": 25,
+    "notMusic": 55,
     "notNZ": 0,
     "noName": 4,
-    "noVenue": 113,
-    "duplicate": 0
-   }
+    "noVenue": 252,
+    "duplicate": 0,
+    "geocodeFail": 244,
+    "noVenueName": 8
+   },
+   "failedVenues": [
+    "The District Docklands | Docklands",
+    "The District Docklands | Docklands",
+    "The District Docklands | Docklands",
+    "The District Docklands | Docklands",
+    "The District Docklands | Docklands",
+    "The District Docklands | Docklands",
+    "The District Docklands | Docklands",
+    "The District Docklands | Docklands",
+    "The District Docklands | Docklands",
+    "The District Docklands | Docklands",
+    "The District Docklands | Docklands",
+    "The District Docklands | Docklands",
+    "The District Docklands | Docklands",
+    "The District Docklands | Docklands",
+    "The District Docklands | Docklands",
+    "The District Docklands | Docklands",
+    "The District Docklands | Docklands",
+    "The District Docklands | Docklands",
+    "The District Docklands | Docklands",
+    "The District Docklands | Docklands",
+    "The District Docklands | Docklands",
+    "The District Docklands | Docklands",
+    "The District Docklands | Docklands",
+    "The District Docklands | Docklands",
+    "The District Docklands | Docklands"
+   ],
+   "free": 0
   },
   {
    "site": "ticketmaster",

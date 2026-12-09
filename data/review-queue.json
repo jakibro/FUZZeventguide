@@ -1,5 +1,5 @@
 {
- "made": "2026-12-09T12:56:41.750Z",
+ "made": "2026-12-09T13:58:15.294Z",
  "items": [
   {
    "id": "106142",
@@ -8,7 +8,7 @@
    "venue": "606 Great North Road",
    "title": "The Grey Lynn Block Party - 606 Great North Road, Auckland",
    "reason": "Event name used as the headline with only two acts listed",
-   "shows": "The Grey Lynn Block Party - 606 Great North Road",
+   "shows": "The Grey Lynn Block Party",
    "with": "w/ DJ LOGG CABIN, DJ ZOOT HAINES",
    "tags": [
     "DJ LOGG CABIN",
@@ -123,7 +123,7 @@
    "venue": "darkroom",
    "title": "Darkroom Holiday Special 2026 - darkroom, Christchurch",
    "reason": "Event name used as the headline with only two acts listed",
-   "shows": "Darkroom Holiday Special 2026 - darkroom",
+   "shows": "Darkroom Holiday Special 2026",
    "with": "w/ Bin Day, Karleshia",
    "tags": [
     "Bin Day",
@@ -165,6 +165,68 @@
    "title": "Gatherings Christmas Mākete 2026 - Gatherings, Christchurch",
    "reason": "Looks like an event name but no line-up was found",
    "shows": "Gatherings Christmas Mākete 2026",
+   "with": "",
+   "tags": [],
+   "kind": "band"
+  },
+  {
+   "id": "106079",
+   "url": "https://www.undertheradar.co.nz/gig/106079/Moon-Jam-Nite.utr",
+   "date": "2026-12-22",
+   "venue": "MOON",
+   "title": "Moon Jam Nite - MOON, Wellington",
+   "reason": "Looks like an event name but no line-up was found",
+   "shows": "Moon Jam Nite",
+   "with": "",
+   "tags": [],
+   "kind": "band"
+  },
+  {
+   "id": "105914",
+   "url": "https://www.undertheradar.co.nz/gig/105914/The-Toffeepops!.utr",
+   "date": "2026-12-23",
+   "venue": "Cable Top Eatery",
+   "title": "The Toffeepops! - Cable Top Eatery, Wellington",
+   "reason": "The title does not name the one act that is tagged",
+   "shows": "April Phillips",
+   "with": "",
+   "tags": [
+    "April Phillips"
+   ],
+   "kind": "band"
+  },
+  {
+   "id": "105472",
+   "url": "https://www.undertheradar.co.nz/gig/105472/Gusto-Gusto-AUS-Folk-Funk-Party-With-Big-Tasty.utr",
+   "date": "2027-01-10",
+   "venue": "Whammy Bar",
+   "title": "Gusto Gusto (AUS) Folk Funk Party With Big Tasty - Whammy Bar, Auckland",
+   "reason": "Looks like an event name but no line-up was found",
+   "shows": "Gusto Gusto",
+   "with": "",
+   "tags": [],
+   "kind": "dj"
+  },
+  {
+   "id": "105947",
+   "url": "https://www.undertheradar.co.nz/gig/105947/SLACK-Presents-Dust-AUS-Sex-Mask-Aus--Mim-Jensen-CHC.utr",
+   "date": "2027-01-15",
+   "venue": "Whammy Bar",
+   "title": "SLACK Presents Dust (AUS), Sex Mask (Aus) & Mim Jensen (CHC) - Whammy Bar, Auckland",
+   "reason": "Looks like an event name but no line-up was found",
+   "shows": "SLACK Presents Dust",
+   "with": "",
+   "tags": [],
+   "kind": "band"
+  },
+  {
+   "id": "104956",
+   "url": "https://www.undertheradar.co.nz/gig/104956/Broad-Spectrum-Music-Presents-Wraz-And-Hypho.utr",
+   "date": "2027-01-16",
+   "venue": "Neck of the Woods",
+   "title": "Broad Spectrum Music Presents: Wraz And Hypho - Neck of the Woods, Auckland",
+   "reason": "Looks like an event name but no line-up was found",
+   "shows": "Broad Spectrum Music Presents",
    "with": "",
    "tags": [],
    "kind": "band"
