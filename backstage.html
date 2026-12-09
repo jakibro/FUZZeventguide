@@ -233,13 +233,14 @@ const webHref = (w) => /^https?:\/\//i.test(w) ? w : 'https://' + w;
 const openLink = (w) => w ? ' <a href="' + esc(webHref(w)) + '" target="_blank" rel="noopener noreferrer">Open site ↗</a>' : '';
 function renderOutreach(m) {
   const sub = S.osub || 'acts';
-  const tabs = [['acts', 'Artists'], ['venues', 'Venues'], ['promoters', 'Promoters'], ['mail', 'Email list']];
+  const tabs = [['acts', 'Artists'], ['venues', 'Venues'], ['promoters', 'Promoters'], ['drafts', 'Email drafts'], ['mail', 'Email list']];
   m.innerHTML = '<div class="row" id="osubs">' + tabs.map(([k, l]) => '<button class="b' + (sub === k ? ' go' : '') + '" data-os="' + k + '">' + l + '</button>').join('') + '</div><div id="osub"></div>';
   $('#osubs').onclick = (e) => { const b = e.target.closest('button[data-os]'); if (b) { S.osub = b.dataset.os; renderOutreach(m); } };
   const box = $('#osub'); m.onchange = null;
   if (sub === 'acts') renderOutreachActs(box);
   else if (sub === 'venues') renderOutreachVenues(box);
   else if (sub === 'promoters') renderOutreachPromoters(box);
+  else if (sub === 'drafts') renderOutreachDrafts(box);
   else renderOutreachMail(box);
 }
 function renderOutreachVenues(m) {
@@ -258,6 +259,40 @@ function renderOutreachPromoters(m) {
   $('#opf').onsubmit = (e) => { e.preventDefault(); const n = $('#opn').value.trim(); if (!n) return; const o = vpGet(); o.promoters.push({ id: 'p' + Date.now().toString(36), name: n, web: '', email: '', notes: '', done: false }); vpSave(o); renderOutreachPromoters(m); };
   m.onchange = (e) => { const f = e.target.dataset && e.target.dataset.f, tr = e.target.closest('tr[data-id]'); if (!f || !tr) return; const o = vpGet(), p = o.promoters.find((x) => x.id === tr.dataset.id); if (!p) return; p[f] = f === 'done' ? e.target.checked : e.target.value.trim(); vpSave(o); if (f === 'web') renderOutreachPromoters(m); };
   m.onclick = (e) => { const b = e.target.closest('button[data-rm]'); if (!b) return; const o = vpGet(); o.promoters = o.promoters.filter((x) => x.id !== b.closest('tr').dataset.id); vpSave(o); renderOutreachPromoters(m); };
+}
+const DR_KEY = 'fuzz_bs_drafts';
+const drGet = () => { try { return JSON.parse(localStorage.getItem(DR_KEY) || '{}'); } catch (e) { return {}; } };
+const drSave = (o) => { try { localStorage.setItem(DR_KEY, JSON.stringify(o)); } catch (e) { toast('Could not save in this browser'); } };
+const fmtDay = (d) => { try { return new Date(d + 'T12:00:00').toLocaleDateString('en-NZ', { weekday: 'short', day: 'numeric', month: 'short' }); } catch (e) { return d; } };
+function venueDrafts() {
+  const d = vpGet(), st = drGet(), by = new Map();
+  S.gigs.forEach((g) => { if (!g.vname) return; const k = g.vname.toLowerCase(); (by.get(k) || by.set(k, []).get(k)).push(g); });
+  const out = [];
+  by.forEach((gs, k) => {
+    const sc = (S.vs || {})[k] || {}, v0 = d.venues[k] || {}, email = (v0.email || (sc.emails || []).map((x) => x.e)[0] || '').split(/[,;]/)[0].trim();
+    if (!email) return; const s = st[k] || {}; if (s.stop) return;
+    gs.sort((a, b) => a.date.localeCompare(b.date) || String(a.time).localeCompare(String(b.time)));
+    const name = gs[0].vname, list = gs.slice(0, 15).map((g) => '- ' + fmtDay(g.date) + ': ' + (g.ev || g.act) + (g.ev && g.act && g.ev !== g.act ? ' (headliner ' + g.act + ')' : '') + (g.with ? ' ' + g.with : '')).join('\n') + (gs.length > 15 ? '\n...and ' + (gs.length - 15) + ' more' : '');
+    const subject = 'Your upcoming gigs on FUZZ, please check the details';
+    const body = 'Kia ora,\n\nFUZZ is a free map of live music in Aotearoa. ' + name + ' has ' + gs.length + ' upcoming gig' + (gs.length === 1 ? '' : 's') + ' on it, found from public listings:\n\n' + list + '\n\nCould you check the details? Reply with any corrections, a poster or photo you would like us to use, or tell us if anything should come down. Photos and posters only go on with your OK.\n\nFind the map at https://jakibro.github.io/FUZZeventguide/\n\nNgā mihi,\nJaks\nFUZZ\n\nWe will email about once a week while there are gigs listed. If you would rather not hear from us, reply "stop" and we will not email again.';
+    const due = !s.sent || (Date.parse(today) - Date.parse(s.sent)) / 864e5 >= 7;
+    out.push({ k, name, email, n: gs.length, subject, body, sent: s.sent || '', due, skipped: s.skip === today });
+  });
+  return out.sort((a, b) => (b.due - a.due) || b.n - a.n);
+}
+function renderOutreachDrafts(m) {
+  const all = venueDrafts(), due = all.filter((x) => x.due && !x.skipped);
+  m.innerHTML = '<p class="meta">One email per venue per week, listing its upcoming gigs and asking it to check them. Nothing sends from here: Approve opens the email in your own mail app with everything filled in, and you press send. Only venues with an email on file appear (the website finder fills these in, or add one on the Venues tab). Artists will be added here once artists give us an address, for example when they claim their profile; we do not collect artist emails ourselves.</p>' +
+    '<p class="meta">' + due.length + ' due this week · ' + all.length + ' venues with an email</p>' +
+    (due.length ? due.slice(0, 60).map((x, i) => '<div class="card" data-k="' + esc(x.k) + '"><h3>' + esc(x.name) + ' <span class="meta">' + esc(x.email) + ' · ' + x.n + ' gigs' + (x.sent ? ' · last sent ' + esc(x.sent) : ' · never sent') + '</span></h3><pre style="white-space:pre-wrap;font:12.5px/1.45 inherit;margin:6px 0">' + esc(x.body) + '</pre><div class="row"><button class="b go" data-a="open">Approve and open email</button><button class="b" data-a="copy">Copy</button><button class="b" data-a="skip">Skip this week</button><button class="b no" data-a="stop">Never email this venue</button></div></div>').join('') : '<div class="empty">Nothing due. Venues with an email on file will appear here.</div>');
+  m.onchange = null;
+  m.onclick = async (e) => {
+    const b = e.target.closest('button[data-a]'); if (!b) return; const c = b.closest('.card'), x = all.find((y) => y.k === c.dataset.k), st = drGet(), a = b.dataset.a; st[x.k] = st[x.k] || {};
+    if (a === 'open') { const mailto = 'mailto:' + x.email + '?subject=' + encodeURIComponent(x.subject) + '&body=' + encodeURIComponent(x.body); st[x.k].sent = today; drSave(st); const l = document.createElement('a'); l.href = mailto; document.body.appendChild(l); l.click(); l.remove(); toast('Opened in your mail app and marked as sent. It comes back in 7 days.'); renderOutreachDrafts(m); }
+    else if (a === 'copy') { try { await navigator.clipboard.writeText('To: ' + x.email + '\nSubject: ' + x.subject + '\n\n' + x.body); toast('Copied'); } catch (err) { toast('Copy failed'); } }
+    else if (a === 'skip') { st[x.k].skip = today; drSave(st); renderOutreachDrafts(m); }
+    else if (a === 'stop') { st[x.k].stop = true; drSave(st); renderOutreachDrafts(m); }
+  };
 }
 function renderOutreachMail(m) {
   const d = vpGet();
