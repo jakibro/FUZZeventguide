@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="icons/backstage.svg"><link rel="apple-touch-icon" href="icons/backstage-180.png">
 <title>FUZZ Backstage</title>
 <style>
 :root{--bg:#0f0d14;--card:#191622;--line:#2c2740;--fg:#f3efe6;--mut:#9b94b3;--acc:#ff5a36;--ok:#3ddc97;--warn:#ffc233}
@@ -75,6 +76,7 @@ async function load() {
   const [q, d, led, gra, grg] = await Promise.all([getJSON('data/review-queue.json'), getJSON('data/review-decisions.json'), getJSON('data/gig-ledger.json'), getJSON('data/greenroom/acts.json'), getJSON('data/greenroom/gigs.json')]); S.gra = gra || {}; S.grg = grg || {};
   S.ledger = led || {};
   S.queue = (q && q.items) || []; S.made = q && q.made; S.dec = d || {};
+  S.vs = (await getJSON('data/venue-sites.json')) || {};
   const [a, b] = await Promise.all([guideGigs('auto.js'), guideGigs('eventfinda.js')]);
   S.gigs = [...a, ...b].filter((g) => g.date >= today);
   $('#made').textContent = (q ? 'review list made ' + new Date(q.made).toLocaleString('en-NZ') : 'no review list yet - it appears after the next gig scan') + ' · ' + S.gigs.length + ' upcoming gigs';
@@ -244,7 +246,7 @@ function renderOutreachVenues(m) {
   const rows = [...by.values()].sort((a, b) => b.gigs - a.gigs), d = vpGet(), q = (S.ovq || '').toLowerCase();
   const shown = rows.filter((r) => !q || r.name.toLowerCase().includes(q));
   m.innerHTML = '<p class="meta">Every venue that has an upcoming gig in the scanned guides, most gigs first. Add their website and an email, and tick Contacted as you go. Saved in this browser only.</p><div class="row"><input type="text" id="ovq" placeholder="Search venues" value="' + esc(S.ovq || '') + '"></div><p class="meta">' + shown.length + ' of ' + rows.length + ' venues</p><div class="card" style="overflow-x:auto"><table><tr><th></th><th>Venue</th><th>Website</th><th>Email</th><th>Notes</th></tr>' +
-    shown.slice(0, 200).map((r) => { const v = d.venues[r.name.toLowerCase()] || {}; return '<tr data-k="' + esc(r.name.toLowerCase()) + '"><td><input type="checkbox" data-f="done"' + (v.done ? ' checked' : '') + ' title="Contacted"></td><td><b>' + esc(r.name) + '</b><div class="meta">' + r.gigs + ' gigs · next ' + esc(r.next) + '</div></td><td><input type="text" data-f="web" value="' + esc(v.web || '') + '" placeholder="https://">' + openLink(v.web) + '</td><td><input type="text" data-f="email" value="' + esc(v.email || '') + '" placeholder="email"></td><td><input type="text" data-f="notes" value="' + esc(v.notes || '') + '"></td></tr>'; }).join('') + '</table></div>';
+    shown.slice(0, 200).map((r) => { const sc = (S.vs || {})[r.name.toLowerCase()] || {}, fe = (sc.emails || []).map((x) => x.e).join(', '), v0 = d.venues[r.name.toLowerCase()] || {}, v = { ...v0, web: v0.web != null && v0.web !== '' ? v0.web : (sc.web || ''), email: v0.email != null && v0.email !== '' ? v0.email : fe }; return '<tr data-k="' + esc(r.name.toLowerCase()) + '"><td><input type="checkbox" data-f="done"' + (v.done ? ' checked' : '') + ' title="Contacted"></td><td><b>' + esc(r.name) + '</b><div class="meta">' + r.gigs + ' gigs · next ' + esc(r.next) + '</div></td><td><input type="text" data-f="web" value="' + esc(v.web || '') + '" placeholder="https://">' + openLink(v.web) + '</td><td><input type="text" data-f="email" value="' + esc(v.email || '') + '" placeholder="email"></td><td><input type="text" data-f="notes" value="' + esc(v.notes || '') + '"></td></tr>'; }).join('') + '</table></div>';
   $('#ovq').oninput = () => { S.ovq = $('#ovq').value; renderOutreachVenues(m); const q2 = $('#ovq'); q2.focus(); q2.setSelectionRange(q2.value.length, q2.value.length); };
   m.onchange = (e) => { const f = e.target.dataset && e.target.dataset.f, tr = e.target.closest('tr[data-k]'); if (!f || !tr) return; const o = vpGet(), k = tr.dataset.k; o.venues[k] = o.venues[k] || {}; o.venues[k][f] = f === 'done' ? e.target.checked : e.target.value.trim(); vpSave(o); if (f === 'web') renderOutreachVenues(m); };
 }
