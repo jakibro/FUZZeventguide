@@ -12,8 +12,9 @@ const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Pacific/Auckla
 const cache = readJSON('data/preview-cache.json', {});
 
 /* every act: upcoming scanned gigs (soonest first), then the hand-entered ones */
+const BF = (() => { try { return JSON.parse(fs.readFileSync('data/bill-fixes.json', 'utf8')); } catch (e) { return {}; } })(); /* names confirmed as two bands */
 const acts = new Map(); /* lowercase act -> soonest date */
-const add = (name, date) => { const k = String(name || '').trim().toLowerCase(); if (k.length < 2 || /^(tba|tbc|to be announced)$/.test(k) || k.length > 80) return; const d = date || '9999'; if (!acts.has(k) || acts.get(k) > d) acts.set(k, d); };
+const add = (name, date) => { if (BF[name] && BF[name].a) name = BF[name].a; const k = String(name || '').trim().toLowerCase(); if (k.length < 2 || /^(tba|tbc|to be announced)$/.test(k) || k.length > 80) return; const d = date || '9999'; if (!acts.has(k) || acts.get(k) > d) acts.set(k, d); };
 for (const f of ['guides/auto.js', 'guides/eventfinda.js']) {
   try { const s = fs.readFileSync(f, 'utf8'); for (const g of JSON.parse(s.slice(s.indexOf('.concat(') + 8, s.lastIndexOf(')'))))
     for (const x of g.gigs || []) if (x.kind !== 'festival' && (!x.date || x.date >= today)) add(x.act, x.date); } catch (e) { /* missing file */ }

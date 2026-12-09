@@ -22,6 +22,10 @@ const PIN_BARS = (() => {
 const FORMAT_LABEL = { band: "Live band", dj: "DJ", both: "Band + DJ", bar: "Bar", other: "Event" };
 const PIN_COL = { music: "#FF5C8A", bar: "#B06CF0", other: "#FF8A2B", kebab: "#E5254A", festival: "#111" };
 const PIN_FILL = { music: "url(#pinfill)", bar: "url(#pinfill-bar)", other: "url(#pinfill-ev)", kebab: "url(#pinfill-kb)" };
+const BFX = (r) => {
+  const f = (window.FUZZ_BILLFIX || {})[String(r.act || "").trim().toLowerCase()];
+  return f && !r.with ? { a: f.a, w: f.w } : { a: r.act, w: r.with || "" };
+};
 const FEST_RE = /\b(festival|fest|fiesta|carnival|jamboree)\b/i;
 const pinKind = (v) => v.fest ? "festival" : v.kebab ? "kebab" : v.kind === "bar" ? "bar" : v.kind === "other" ? "other" : "music";
 const CAP_LABEL = { intimate: "Intimate", club: "Club/Room", big: "Big Room" };
@@ -786,7 +790,7 @@ const GUIDE6 = [
   });
   (gd.gigs || []).forEach((r) => {
     if (!GV[r.venue]) return;
-    GUIDE6.push(gg("x-" + r.id, "wed", r.venue, r.act, r.with || "", r.kind === "festival" || FEST_RE.test(r.act || "") ? "other" : r.kind || "band", r.genre || "", { src: gd.src || "Gig guide", date: r.date, ...r.kind === "festival" || FEST_RE.test(r.act || "") ? { fest: true } : {}, ...r.time ? { time: r.time } : {}, ...r.start ? { start: r.start } : {}, ...r.utr ? { utr: r.utr } : {}, ...r.url ? { url: r.url } : {}, ...r.fb ? { fb: r.fb } : {}, ...r.ig ? { ig: r.ig } : {}, ...r.spotify ? { spotify: r.spotify } : {}, ...r.apple ? { apple: r.apple } : {}, ...r.entry ? { entry: r.entry } : {}, ...r.price ? { price: r.price } : {}, ...r.img ? { cover: r.img } : {}, ...r.poster ? { poster: r.poster } : {}, ...r.vimg ? { vphotoAuto: r.vimg } : {} }));
+    GUIDE6.push(gg("x-" + r.id, "wed", r.venue, BFX(r).a, BFX(r).w, r.kind === "festival" || FEST_RE.test(r.act || "") ? "other" : r.kind || "band", r.genre || "", { src: gd.src || "Gig guide", date: r.date, ...r.kind === "festival" || FEST_RE.test(r.act || "") ? { fest: true } : {}, ...r.time ? { time: r.time } : {}, ...r.start ? { start: r.start } : {}, ...r.utr ? { utr: r.utr } : {}, ...r.url ? { url: r.url } : {}, ...r.fb ? { fb: r.fb } : {}, ...r.ig ? { ig: r.ig } : {}, ...r.spotify ? { spotify: r.spotify } : {}, ...r.apple ? { apple: r.apple } : {}, ...r.entry ? { entry: r.entry } : {}, ...r.price ? { price: r.price } : {}, ...r.img ? { cover: r.img } : {}, ...r.poster ? { poster: r.poster } : {}, ...r.vimg ? { vphotoAuto: r.vimg } : {} }));
   });
 });
 GUIDE6.forEach((g) => {

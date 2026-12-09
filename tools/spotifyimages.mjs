@@ -9,7 +9,8 @@ const pnorm = (x) => String(x || '').toLowerCase().replace(/&/g, 'and').replace(
 const MAX_NEW = +process.env.SP_MAX || 400, HIT_DAYS = 45, MISS_DAYS = 21;
 const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Pacific/Auckland' });
 const cache = readJSON('data/spotify-cache.json', {});
-const acts = new Map(); const add = (n, d) => { const k = String(n || '').trim().toLowerCase(); if (k.length < 2 || k.length > 80 || /^(tba|tbc|to be announced)$/.test(k)) return; if (!acts.has(k) || acts.get(k) > (d || '9999')) acts.set(k, d || '9999'); };
+const BF = (() => { try { return JSON.parse(fs.readFileSync('data/bill-fixes.json', 'utf8')); } catch (e) { return {}; } })(); /* names confirmed as two bands */
+const acts = new Map(); const add = (n, d) => { if (BF[n] && BF[n].a) n = BF[n].a; const k = String(n || '').trim().toLowerCase(); if (k.length < 2 || k.length > 80 || /^(tba|tbc|to be announced)$/.test(k)) return; if (!acts.has(k) || acts.get(k) > (d || '9999')) acts.set(k, d || '9999'); };
 for (const f of ['guides/auto.js', 'guides/eventfinda.js']) { try { const s = fs.readFileSync(f, 'utf8'); for (const g of JSON.parse(s.slice(s.indexOf('.concat(') + 8, s.lastIndexOf(')')))) for (const x of g.gigs || []) if (x.kind !== 'festival' && (!x.date || x.date >= today)) add(x.act, x.date); } catch (e) {} }
 for (const a of readJSON('tools/app-acts.json', [])) add(a, '9998');
 

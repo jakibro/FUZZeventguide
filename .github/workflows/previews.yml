@@ -9,11 +9,14 @@ concurrency: { group: previews, cancel-in-progress: false }
 jobs:
   previews:
     runs-on: ubuntu-latest
-    timeout-minutes: 110
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
+      - name: Check which names with and / & are really two bands
+        continue-on-error: true
+        run: node tools/resolvebill.mjs
       - name: Look up Apple Music previews (exact artist name only)
         run: node tools/previews.mjs
       - name: Save results
@@ -21,7 +24,7 @@ jobs:
         run: |
           git config user.name "FUZZ scanner"
           git config user.email "actions@users.noreply.github.com"
-          git add guides/previews.js data/preview-cache.json
+          git add guides/previews.js data/preview-cache.json guides/billfixes.js data/bill-cache.json data/bill-fixes.json
           git diff --cached --quiet && exit 0
           git commit -m "Apple Music previews"
           for i in 1 2 3 4; do git pull --rebase -X theirs origin main && git push && exit 0; sleep 5; done
