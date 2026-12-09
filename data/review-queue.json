@@ -1,5 +1,5 @@
 {
- "made": "2026-12-09T11:26:17.741Z",
+ "made": "2026-12-09T11:27:33.008Z",
  "items": [
   {
    "id": "106142",
@@ -39,6 +39,110 @@
    "with": "",
    "tags": [],
    "kind": "band"
+  },
+  {
+   "id": "104941",
+   "url": "https://www.undertheradar.co.nz/gig/104941/Darkroom-Holiday-Special-2026.utr",
+   "date": "2026-12-19",
+   "venue": "darkroom",
+   "title": "Darkroom Holiday Special 2026 - darkroom, Christchurch",
+   "reason": "Event name used as the headline with only two acts listed",
+   "shows": "Darkroom Holiday Special 2026 - darkroom",
+   "with": "w/ Bin Day, Karleshia",
+   "tags": [
+    "Bin Day",
+    "Karleshia"
+   ],
+   "kind": "other"
+  },
+  {
+   "id": "105938",
+   "url": "https://www.undertheradar.co.nz/gig/105938/The-Annual-Space-Academy-Christmas-Pti.utr",
+   "date": "2026-12-19",
+   "venue": "Space Academy",
+   "title": "The Annual Space Academy Christmas Pāti - Space Academy, Christchurch",
+   "reason": "The title does not name the one act that is tagged",
+   "shows": "born under punches",
+   "with": "",
+   "tags": [
+    "born under punches"
+   ],
+   "kind": "band"
+  },
+  {
+   "id": "106128",
+   "url": "https://www.undertheradar.co.nz/gig/106128/Gatherings-Christmas-Mkete-2026.utr",
+   "date": "2026-12-20",
+   "venue": "Gatherings",
+   "title": "Gatherings Christmas Mākete 2026 - Gatherings, Christchurch",
+   "reason": "Looks like an event name but no line-up was found",
+   "shows": "Gatherings Christmas Mākete 2026",
+   "with": "",
+   "tags": [],
+   "kind": "band"
+  },
+  {
+   "id": "105846",
+   "url": "https://www.undertheradar.co.nz/gig/105846/Gusto-Gusto-AUS-Folk-Funk-Party-With-Mundi.utr",
+   "date": "2027-01-06",
+   "venue": "A Rolling Stone",
+   "title": "Gusto Gusto (AUS) Folk Funk Party With Mundi - A Rolling Stone, Christchurch",
+   "reason": "Looks like an event name but no line-up was found",
+   "shows": "Gusto Gusto",
+   "with": "",
+   "tags": [],
+   "kind": "dj"
+  },
+  {
+   "id": "105924",
+   "url": "https://www.undertheradar.co.nz/gig/105924/Oh-My-Goth!-Dark-Music-Club-Night.utr",
+   "date": "2027-02-20",
+   "venue": "darkroom",
+   "title": "Oh My Goth! Dark Music Club Night - darkroom, Christchurch",
+   "reason": "Looks like an event name but no line-up was found",
+   "shows": "Oh My Goth! Dark Music Club Night",
+   "with": "",
+   "tags": [],
+   "kind": "dj"
+  },
+  {
+   "id": "106100",
+   "url": "https://www.undertheradar.co.nz/gig/106100/The-Great-British-Xmas-Party-2026.utr",
+   "date": "2026-12-19",
+   "venue": "Paisley Stage",
+   "title": "The Great British Xmas Party 2026 - Paisley Stage, Napier",
+   "reason": "Looks like an event name but no line-up was found",
+   "shows": "The Great British Xmas Party 2026",
+   "with": "",
+   "tags": [],
+   "kind": "dj"
+  },
+  {
+   "id": "105847",
+   "url": "https://www.undertheradar.co.nz/gig/105847/Gusto-Gusto-AUS-Folk-Funk-Party-With-The-Funk-Rockets.utr",
+   "date": "2027-01-08",
+   "venue": "Porridge Watson",
+   "title": "Gusto Gusto (AUS) Folk Funk Party With The Funk Rockets - Porridge Watson, Whanganui",
+   "reason": "Looks like an event name but no line-up was found",
+   "shows": "Gusto Gusto",
+   "with": "",
+   "tags": [],
+   "kind": "dj"
+  },
+  {
+   "id": "106153",
+   "url": "https://www.undertheradar.co.nz/gig/106153/Ballads-To-Blues-27.utr",
+   "date": "2027-01-03",
+   "venue": "Hanover Hall",
+   "title": "Ballads To Blues '27 - Hanover Hall, Dunedin",
+   "reason": "Event name used as the headline with only two acts listed",
+   "shows": "Ballads To Blues '27 - Hanover Hall",
+   "with": "w/ Andrew London, Ali Whitton",
+   "tags": [
+    "Andrew London",
+    "Ali Whitton"
+   ],
+   "kind": "other"
   },
   {
    "id": "105630",
@@ -81,18 +185,6 @@
    "kind": "band"
   },
   {
-   "id": "106050",
-   "url": "https://www.undertheradar.co.nz/gig/106050/Freidas-Festive-Fundraiser-2026.utr",
-   "date": "2026-12-13",
-   "venue": "Freida Margolis",
-   "title": "Freida's Festive Fundraiser 2026 - Freida Margolis, Auckland",
-   "reason": "Looks like an event name but no line-up was found",
-   "shows": "Freida's Festive Fundraiser 2026",
-   "with": "",
-   "tags": [],
-   "kind": "band"
-  },
-  {
    "id": "106078",
    "url": "https://www.undertheradar.co.nz/gig/106078/Moon-Jam-Nite.utr",
    "date": "2026-12-15",
@@ -119,71 +211,6 @@
    "kind": "band"
   },
   {
-   "id": "106144",
-   "url": "https://www.undertheradar.co.nz/gig/106144/Hostile-Witness.utr",
-   "date": "2026-12-18",
-   "venue": "Ponsonby Social Club",
-   "title": "Hostile Witness - Ponsonby Social Club, Auckland",
-   "reason": "Looks like an event name but no line-up was found",
-   "shows": "Hostile Witness",
-   "with": "",
-   "tags": [],
-   "kind": "band"
-  },
-  {
-   "id": "105684",
-   "url": "https://www.undertheradar.co.nz/gig/105684/The-Alex-Pipes-Band-plays-THE-METERS.utr",
-   "date": "2026-12-19",
-   "venue": "Ponsonby Social Club",
-   "title": "The Alex Pipes Band plays THE METERS - Ponsonby Social Club, Auckland",
-   "reason": "Looks like an event name but no line-up was found",
-   "shows": "The Alex Pipes Band plays THE METERS",
-   "with": "",
-   "tags": [],
-   "kind": "band"
-  },
-  {
-   "id": "106100",
-   "url": "https://www.undertheradar.co.nz/gig/106100/The-Great-British-Xmas-Party-2026.utr",
-   "date": "2026-12-19",
-   "venue": "Paisley Stage",
-   "title": "The Great British Xmas Party 2026 - Paisley Stage, Napier",
-   "reason": "Looks like an event name but no line-up was found",
-   "shows": "The Great British Xmas Party 2026",
-   "with": "",
-   "tags": [],
-   "kind": "dj"
-  },
-  {
-   "id": "104941",
-   "url": "https://www.undertheradar.co.nz/gig/104941/Darkroom-Holiday-Special-2026.utr",
-   "date": "2026-12-19",
-   "venue": "darkroom",
-   "title": "Darkroom Holiday Special 2026 - darkroom, Christchurch",
-   "reason": "Event name used as the headline with only two acts listed",
-   "shows": "Darkroom Holiday Special 2026 - darkroom",
-   "with": "w/ Bin Day, Karleshia",
-   "tags": [
-    "Bin Day",
-    "Karleshia"
-   ],
-   "kind": "other"
-  },
-  {
-   "id": "105938",
-   "url": "https://www.undertheradar.co.nz/gig/105938/The-Annual-Space-Academy-Christmas-Pti.utr",
-   "date": "2026-12-19",
-   "venue": "Space Academy",
-   "title": "The Annual Space Academy Christmas Pāti - Space Academy, Christchurch",
-   "reason": "The title does not name the one act that is tagged",
-   "shows": "born under punches",
-   "with": "",
-   "tags": [
-    "born under punches"
-   ],
-   "kind": "band"
-  },
-  {
    "id": "105957",
    "url": "https://www.undertheradar.co.nz/gig/105957/Afters-Smoke-Cannon-Christmas-Special.utr",
    "date": "2026-12-19",
@@ -191,18 +218,6 @@
    "title": "Afters: Smoke Cannon Christmas Special - Afters., Wellington",
    "reason": "Looks like an event name but no line-up was found",
    "shows": "Afters",
-   "with": "",
-   "tags": [],
-   "kind": "band"
-  },
-  {
-   "id": "106128",
-   "url": "https://www.undertheradar.co.nz/gig/106128/Gatherings-Christmas-Mkete-2026.utr",
-   "date": "2026-12-20",
-   "venue": "Gatherings",
-   "title": "Gatherings Christmas Mākete 2026 - Gatherings, Christchurch",
-   "reason": "Looks like an event name but no line-up was found",
-   "shows": "Gatherings Christmas Mākete 2026",
    "with": "",
    "tags": [],
    "kind": "band"
@@ -232,93 +247,6 @@
     "April Phillips"
    ],
    "kind": "band"
-  },
-  {
-   "id": "105472",
-   "url": "https://www.undertheradar.co.nz/gig/105472/Gusto-Gusto-AUS-Folk-Funk-Party-With-Big-Tasty.utr",
-   "date": "2027-01-10",
-   "venue": "Whammy Bar",
-   "title": "Gusto Gusto (AUS) Folk Funk Party With Big Tasty - Whammy Bar, Auckland",
-   "reason": "Looks like an event name but no line-up was found",
-   "shows": "Gusto Gusto",
-   "with": "",
-   "tags": [],
-   "kind": "dj"
-  },
-  {
-   "id": "105947",
-   "url": "https://www.undertheradar.co.nz/gig/105947/SLACK-Presents-Dust-AUS-Sex-Mask-Aus--Mim-Jensen-CHC.utr",
-   "date": "2027-01-15",
-   "venue": "Whammy Bar",
-   "title": "SLACK Presents Dust (AUS), Sex Mask (Aus) & Mim Jensen (CHC) - Whammy Bar, Auckland",
-   "reason": "Looks like an event name but no line-up was found",
-   "shows": "SLACK Presents Dust",
-   "with": "",
-   "tags": [],
-   "kind": "band"
-  },
-  {
-   "id": "104956",
-   "url": "https://www.undertheradar.co.nz/gig/104956/Broad-Spectrum-Music-Presents-Wraz-And-Hypho.utr",
-   "date": "2027-01-16",
-   "venue": "Neck of the Woods",
-   "title": "Broad Spectrum Music Presents: Wraz And Hypho - Neck of the Woods, Auckland",
-   "reason": "Looks like an event name but no line-up was found",
-   "shows": "Broad Spectrum Music Presents",
-   "with": "",
-   "tags": [],
-   "kind": "band"
-  },
-  {
-   "id": "105846",
-   "url": "https://www.undertheradar.co.nz/gig/105846/Gusto-Gusto-AUS-Folk-Funk-Party-With-Mundi.utr",
-   "date": "2027-01-06",
-   "venue": "A Rolling Stone",
-   "title": "Gusto Gusto (AUS) Folk Funk Party With Mundi - A Rolling Stone, Christchurch",
-   "reason": "Looks like an event name but no line-up was found",
-   "shows": "Gusto Gusto",
-   "with": "",
-   "tags": [],
-   "kind": "dj"
-  },
-  {
-   "id": "105924",
-   "url": "https://www.undertheradar.co.nz/gig/105924/Oh-My-Goth!-Dark-Music-Club-Night.utr",
-   "date": "2027-02-20",
-   "venue": "darkroom",
-   "title": "Oh My Goth! Dark Music Club Night - darkroom, Christchurch",
-   "reason": "Looks like an event name but no line-up was found",
-   "shows": "Oh My Goth! Dark Music Club Night",
-   "with": "",
-   "tags": [],
-   "kind": "dj"
-  },
-  {
-   "id": "105847",
-   "url": "https://www.undertheradar.co.nz/gig/105847/Gusto-Gusto-AUS-Folk-Funk-Party-With-The-Funk-Rockets.utr",
-   "date": "2027-01-08",
-   "venue": "Porridge Watson",
-   "title": "Gusto Gusto (AUS) Folk Funk Party With The Funk Rockets - Porridge Watson, Whanganui",
-   "reason": "Looks like an event name but no line-up was found",
-   "shows": "Gusto Gusto",
-   "with": "",
-   "tags": [],
-   "kind": "dj"
-  },
-  {
-   "id": "106153",
-   "url": "https://www.undertheradar.co.nz/gig/106153/Ballads-To-Blues-27.utr",
-   "date": "2027-01-03",
-   "venue": "Hanover Hall",
-   "title": "Ballads To Blues '27 - Hanover Hall, Dunedin",
-   "reason": "Event name used as the headline with only two acts listed",
-   "shows": "Ballads To Blues '27 - Hanover Hall",
-   "with": "w/ Andrew London, Ali Whitton",
-   "tags": [
-    "Andrew London",
-    "Ali Whitton"
-   ],
-   "kind": "other"
   },
   {
    "id": "105848",
