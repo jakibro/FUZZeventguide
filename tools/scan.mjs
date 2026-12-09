@@ -2,7 +2,7 @@
    Writes guides/auto.js (loaded by the app) and keeps caches in data/. Run by .github/workflows/gigs.yml on GitHub's servers. */
 import fs from 'node:fs';
 import { chromium } from 'playwright';
-import { parseGig, actFromTitle, norm } from './parse.mjs';
+import { parseGig, actFromTitle, norm, splitBill } from './parse.mjs';
 
 const UA = 'FUZZ-prototype/1.0 (NZ live music map; https://jakibro.github.io/FUZZeventguide/)';
 const BASE = 'https://www.undertheradar.co.nz';
@@ -143,8 +143,9 @@ for (const url of links) {
   if (!g.date || g.date < today || g.date > horizon || !g.venue) { skipped++; continue; }
   const vf = await venueFor(g.venue, g.city); if (!vf) { skipped++; continue; }
   if (!vf.known) venues[vf.key] = vf.v;
-  const act = cleanAct(g.acts[0] || actFromTitle(g.title)); if (!act) { skipped++; continue; }
-  const rec = { id: g.id, date: g.date, venue: vf.key, act, with: g.acts.length > 1 ? 'w/ ' + g.acts.slice(1, 5).join(', ') : '', kind: FEST.test(g.title) ? 'festival' : /\b(dj|club night|party)\b/i.test(g.title) ? 'dj' : 'band', genre: g.genres.slice(0, 3).join(' · '), time: g.start || '', start: [g.doors && 'Doors ' + g.doors, g.start && 'Starts ' + g.start].filter(Boolean).join(' · ') || 'Time not listed', url: g.page };
+  const act0 = cleanAct(g.acts[0] || actFromTitle(g.title)); if (!act0) { skipped++; continue; }
+  const sb = splitBill(act0), act = sb.act; /* "A with B" is two bands: A is the act, B goes in with */
+  const rec = { id: g.id, date: g.date, venue: vf.key, act, with: g.acts.length > 1 ? 'w/ ' + g.acts.slice(1, 5).join(', ') : sb.with, kind: FEST.test(g.title) ? 'festival' : /\b(dj|club night|party)\b/i.test(g.title) ? 'dj' : 'band', genre: g.genres.slice(0, 3).join(' · '), time: g.start || '', start: [g.doors && 'Doors ' + g.doors, g.start && 'Starts ' + g.start].filter(Boolean).join(' · ') || 'Time not listed', url: g.page };
   if (g.ticket) rec.utr = g.ticket; if (g.fb) rec.fb = g.fb; if (g.ig) rec.ig = g.ig; if (g.spotify) rec.spotify = g.spotify; if (g.apple) rec.apple = g.apple; if (g.price) rec.price = g.price; if (g.entry) rec.entry = g.entry;
   if (bios < 250) { const b = await bioFor(act); if (b) { rec.bio = b.text; rec.bioSrc = b.src; if (b.img) rec.img = b.img; bios++; } }
   if (!rec.img) { for (const u of [g.bandcamp, g.web]) { if (!u || rec.img) continue; const o = await ogImage(u); if (o) rec.img = o; } }

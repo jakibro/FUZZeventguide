@@ -2,7 +2,7 @@
    Needs env EVENTFINDA_USER and EVENTFINDA_PASS (GitHub secrets). Without them it exits quietly.
    Never sets a ticket link to an Eventfinda listing page (FUZZ never links to another gig guide). */
 import fs from 'node:fs';
-import { actFromTitle, norm } from './parse.mjs';
+import { actFromTitle, norm, splitBill } from './parse.mjs';
 
 const USER = process.env.EVENTFINDA_USER, PASS = process.env.EVENTFINDA_PASS, FIX = process.env.EF_FIXTURE;
 if (!FIX && (!USER || !PASS)) { console.log('Eventfinda: no credentials set, skipping'); process.exit(0); }
@@ -56,10 +56,11 @@ for (let p = 0; p < MAX_PAGES && seen < total; p++) {
     const vname = ((e.location && e.location.name) || String(e.address || '').split(',')[0] || '').trim(); if (!vname) continue;
     const isFest = FEST.test(e.name || '') && FEST_ACT.test(e.name || '') ; /* a festival is the event itself, not each act playing at it */
     if (FEST.test(e.name || '') && NOT_FEST.test(e.name || '')) continue;
-    const act = (isFest ? String(e.name).split(/\s+[:|]\s+|\s+-\s+/)[0] : (actFromTitle(e.name) || e.name || '')).replace(/\s+/g, ' ').trim(); if (!act || act.length > 80) continue;
+    const act0 = (isFest ? String(e.name).split(/\s+[:|]\s+|\s+-\s+/)[0] : (actFromTitle(e.name) || e.name || '')).replace(/\s+/g, ' ').trim(); if (!act0 || act0.length > 80) continue;
+    const sb = isFest ? { act: act0, with: '' } : splitBill(act0), act = sb.act;
     const vk = 'ef-' + (e.location && e.location.id ? e.location.id : slug(vname));
     guide.venues[vk] = { name: vname, street: String(e.address || e.location_summary || '').trim(), lat: +la.toFixed(6), lon: +lo.toFixed(6) };
-    const rec = { id: 'ef' + e.id, date: m[1], venue: vk, act, with: '', kind: isFest ? 'festival' : /\b(dj|club night|party)\b/i.test(e.name) ? 'dj' : 'band', genre: '', time: m[2], start: m[2], src: 'eventfinda' };
+    const rec = { id: 'ef' + e.id, date: m[1], venue: vk, act, with: sb.with, kind: isFest ? 'festival' : /\b(dj|club night|party)\b/i.test(e.name) ? 'dj' : 'band', genre: '', time: m[2], start: m[2], src: 'eventfinda' };
     if (e.is_free) rec.entry = 'free'; const img = bestImg(e); if (img) rec.img = img;
     if (isFest && guide.gigs.some((g) => g.kind === 'festival' && norm(g.act) === norm(act) && g.venue === vk)) continue;
     guide.gigs.push(rec);

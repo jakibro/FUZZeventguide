@@ -47,3 +47,30 @@ export const parseGig = (html, url) => {
 };
 export const actFromTitle = (title) => String(title || '').split(/\s+[-–—]\s+|\s*:\s+|\s+\(/)[0].replace(/^["'‘’“”]|["'‘’“”]$/g, '').trim();
 export const norm = (s) => String(s || '').toLowerCase().replace(/&/g, 'and').replace(/^the\s+/, '').replace(/[^a-z0-9]+/g, '');
+
+/* A listing title often names several bands ("Alien Eye with Crying Practice"). The act is the headliner and the rest go in "with".
+   Only unambiguous separators split: with, w/, wsg, feat/ft, plus, " + ", and a comma line-up. "&" and "and" are left alone because many bands have them in their name. */
+const EVENTY = /\b(xmas|christmas|party|night|session|carols?|celebrate|album|tour|presents|pre[- ]?release|swap|market|evening|festival|birthday)\b/i;
+import fs from 'node:fs';
+/* tools/act-overrides.json: { "Exact listing title": { "act": "...", "with": "w/ ..." } }. Use it for bands with + or with in their name, or to force a split. */
+let OVR = {}; try { OVR = JSON.parse(fs.readFileSync(new URL('./act-overrides.json', import.meta.url), 'utf8')); } catch (e) { /* none yet */ }
+export function splitBill(raw) {
+  let t = String(raw || '').replace(/\s*\|.*$/, '').replace(/\s+/g, ' ').trim();
+  const ov = OVR[String(raw || '').trim()] || OVR[t]; if (ov) return { act: ov.act, with: ov.with || '' };
+  const out = (a, rest) => ({ act: a.trim(), with: rest.length ? 'w/ ' + rest.slice(0, 4).join(', ') : '' });
+  const tidy = (s) => s.replace(/^(special guests?|guests?)\s+/i, '').trim();
+  const supports = (s) => tidy(s).split(/\s*,\s*|\s+\+\s+/).map((x) => tidy(x)).filter((x) => x.length > 1);
+  const m = t.match(/^(.{2,60}?)\s+(?:with|w\/|wsg|feat\.?|ft\.?|featuring|plus|\+|supported by|supporting)\s+(.+)$/i);
+  if (m) {
+    const left = m[1].trim(), words = left.split(/\s+/).length;
+    const plusName = /^\+$/.test(m[0].replace(/^.*?\s(\+|with|w\/|wsg|feat\.?|ft\.?|featuring|plus|supported by|supporting)\s.*$/i, '$1')) && words === 1 && /^the\s/i.test(m[2]); /* Florence + The Machine */
+    if (words <= 5 && !EVENTY.test(left) && !plusName) { const rest = supports(m[2]); if (rest.length) return out(left, rest); }
+  }
+  const parts = t.split(/\s*,\s*/);
+  if (parts.length >= 3 && parts.every((p) => p.split(/\s+/).length <= 7 && p.length > 1) && !EVENTY.test(t)) {
+    const last = parts[parts.length - 1].replace(/^(and|&)\s+/i, '');
+    const rest = [...parts.slice(1, -1), ...last.split(/\s+&\s+|\s+and\s+/i)].map((x) => x.trim()).filter(Boolean);
+    return out(parts[0], rest);
+  }
+  return { act: t, with: '' };
+}

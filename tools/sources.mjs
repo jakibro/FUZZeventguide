@@ -2,7 +2,7 @@
    Polite by design: our own user-agent, 1.5 s between requests, robots.txt obeyed, capped per site. A site that disallows us is skipped, never worked around. */
 import fs from 'node:fs';
 import { eventsFromHtml, robotsAllows, sitemapsOf, locsOf } from './jsonld.mjs';
-import { actFromTitle, norm } from './parse.mjs';
+import { actFromTitle, norm, splitBill } from './parse.mjs';
 
 const UA = 'FUZZ-prototype/1.0 (NZ live music map; https://jakibro.github.io/FUZZeventguide/)';
 const SITES = [
@@ -75,12 +75,13 @@ for (const site of SITES) {
         const np = nzParts(e.start); if (!np || np.date < today || np.date > horizon) continue;
         if (/cancel|postpone/i.test(e.status)) continue; if (NOT_MUSIC.test(e.name)) continue;
         if (e.lat != null && !inNZ(e.lat, e.lon)) continue;
-        const act = cleanAct((e.performers[0] || actFromTitle(e.name) || e.name || '').replace(/\s+/g, ' ').trim()); if (!act || act.length > 80) continue;
+        const act0 = cleanAct((e.performers[0] || actFromTitle(e.name) || e.name || '').replace(/\s+/g, ' ').trim()); if (!act0 || act0.length > 80) continue;
+        const sb = splitBill(act0), act = sb.act;
         const vf = await venueFor(e); if (!vf) continue;
         const dup = guide.gigs.find((g) => g.date === np.date && g.venue === vf.key && (norm(g.act).includes(norm(act)) || norm(act).includes(norm(g.act))));
         if (dup) { if (!dup.utr && e.url) { dup.utr = e.url; rep.linked++; linked++; } if (!dup.img && e.image && /^https:/.test(e.image)) dup.img = e.image; continue; }
         if (!vf.known) guide.venues[vf.key] = vf.v;
-        const rec = { id: 'tx' + site.id.slice(0, 3) + norm(act).slice(0, 12) + np.date.replace(/-/g, '') + vf.key.slice(0, 6), date: np.date, venue: vf.key, act, with: e.performers.length > 1 ? 'w/ ' + e.performers.slice(1, 5).join(', ') : '', kind: FEST.test(e.name) ? 'festival' : /\b(dj|club night|party)\b/i.test(e.name) ? 'dj' : 'band', genre: '', time: np.time, start: np.time, utr: e.url, src: site.id };
+        const rec = { id: 'tx' + site.id.slice(0, 3) + norm(act).slice(0, 12) + np.date.replace(/-/g, '') + vf.key.slice(0, 6), date: np.date, venue: vf.key, act, with: e.performers.length > 1 ? 'w/ ' + e.performers.slice(1, 5).join(', ') : sb.with, kind: FEST.test(e.name) ? 'festival' : /\b(dj|club night|party)\b/i.test(e.name) ? 'dj' : 'band', genre: '', time: np.time, start: np.time, utr: e.url, src: site.id };
         if (e.free) rec.entry = 'free'; else if (e.price) rec.price = '$' + e.price; if (e.image && /^https:/.test(e.image)) rec.img = e.image;
         guide.gigs.push(rec); rep.kept++; added++;
       }
