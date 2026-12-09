@@ -8,6 +8,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const readJSON = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { return d; } };
 const norm = (s) => String(s || '').toLowerCase().replace(/&/g, 'and').replace(/^the\s+/, '').replace(/[^a-z0-9]+/g, '');
 const cache = readJSON('data/vphoto-cache.json', {});
+/* Stay inside Google's free monthly allowance (1,000 text searches and 1,000 photo fetches a month): we stop at 900 of each. */
+const month = new Date().toISOString().slice(0, 7);
+let budget = readJSON('data/vphoto-budget.json', {}); if (budget.month !== month) budget = { month, searches: 0, photos: 0 };
+const CAP = 900, PHOTOS_PER_VENUE = 3;
+let sharp = null; try { sharp = (await import('sharp')).default; } catch (e) { console.log('sharp not installed: taking the first photo Google lists'); }
 const MAX_NEW = +process.env.VP_MAX || 250, RETRY_DAYS = 14;
 
 /* every venue we know: guides written by the scans, plus known-venues and the app's own list (tools/app-venues.json, if present) */
@@ -20,7 +25,25 @@ for (const v of Object.values(readJSON('tools/known-venues.json', {}))) add(v.na
 for (const v of readJSON('tools/app-venues.json', [])) add(v.name, v.lat, v.lon, v.street, true);
 console.log('venues known:', venues.size);
 
+/* Pick the likeliest "show" photo without AI: from the first few Google photos, favour dark, contrasty, colourful, wide pictures
+   (stage lights, a crowd) and mark down bright flat ones with sky in them (the building from outside). */
+async function scoreImage(url, w, h, idx) {
+  if (!sharp) return -idx;
+  const r = await fetch(url); if (!r.ok) return -99;
+  const { data } = await sharp(Buffer.from(await r.arrayBuffer())).resize(48, 48, { fit: 'fill' }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  let sum = 0, sum2 = 0, sat = 0, sky = 0, bright = 0; const n = 48 * 48;
+  for (let i = 0; i < n; i++) {
+    const R = data[i * 3] / 255, G = data[i * 3 + 1] / 255, B = data[i * 3 + 2] / 255, mx = Math.max(R, G, B), mn = Math.min(R, G, B), L = 0.2126 * R + 0.7152 * G + 0.0722 * B;
+    sum += L; sum2 += L * L; sat += mx ? (mx - mn) / mx : 0; if (L > 0.8) bright++;
+    if (i < n * 0.4 && B > R + 0.06 && B >= G && L > 0.5) sky++;
+  }
+  const mean = sum / n, sd = Math.sqrt(Math.max(0, sum2 / n - mean * mean)), sa = sat / n;
+  const ar = w && h ? w / h : 1.5;
+  return sd * 3 + Math.min(sa, 0.6) * 1.5 + (1 - mean) - (sky / n) * 4 - (bright / n) * 2 + (ar >= 1.2 && ar <= 2.2 ? 0.5 : ar < 0.9 ? -0.7 : 0) + Math.min(w || 0, 2400) / 2400 * 0.4 - idx * 0.1;
+}
 async function places(v) {
+  if (budget.searches >= CAP || budget.photos >= CAP) return null;
+  budget.searches++;
   const body = { textQuery: `${v.name} ${v.street || ''} New Zealand`.trim(), maxResultCount: 1 };
   if (v.lat != null) body.locationBias = { circle: { center: { latitude: v.lat, longitude: v.lon }, radius: v.approx ? 7000 : 1500 } };
   const r = await fetch('https://places.googleapis.com/v1/places:searchText', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': KEY, 'X-Goog-FieldMask': 'places.displayName,places.photos,places.websiteUri,places.location' }, body: JSON.stringify(body) });
@@ -30,10 +53,14 @@ async function places(v) {
   /* the match has to be the same name, else we would show the wrong building */
   const dn = norm(p.displayName && p.displayName.text); const vn = norm(v.name);
   if (!(dn.includes(vn) || vn.includes(dn))) return { web: '', img: '', mismatch: dn };
-  let img = '';
-  if (p.photos && p.photos[0]) {
-    const pr = await fetch(`https://places.googleapis.com/v1/${p.photos[0].name}/media?maxWidthPx=900&skipHttpRedirect=true&key=${KEY}`);
-    if (pr.ok) { const j = await pr.json(); if (/^https:/.test(j.photoUri || '')) img = j.photoUri; }
+  let img = '', best = -1e9;
+  const list = (p.photos || []).slice(0, PHOTOS_PER_VENUE);
+  for (let i = 0; i < list.length; i++) {
+    if (budget.photos >= CAP) break; budget.photos++;
+    const pr = await fetch(`https://places.googleapis.com/v1/${list[i].name}/media?maxWidthPx=900&skipHttpRedirect=true&key=${KEY}`);
+    if (!pr.ok) continue; const j = await pr.json(); if (!/^https:/.test(j.photoUri || '')) continue;
+    let sc = -i; try { sc = await scoreImage(j.photoUri, list[i].widthPx, list[i].heightPx, i); } catch (e) { /* keep Google's order */ }
+    if (sc > best) { best = sc; img = j.photoUri; }
   }
   return { img, web: p.websiteUri || '' };
 }
@@ -64,6 +91,8 @@ for (const [k, v] of venues) {
   cache[k] = rec;
 }
 fs.mkdirSync('data', { recursive: true });
+fs.writeFileSync('data/vphoto-budget.json', JSON.stringify(budget));
+console.log('Google free-allowance used this month: searches', budget.searches, 'photos', budget.photos, 'of', CAP);
 fs.writeFileSync('data/vphoto-cache.json', JSON.stringify(cache));
 const out = {}; for (const [k, c] of Object.entries(cache)) if (c.img) out[k] = c.img;
 fs.writeFileSync('guides/venuephotos.js', '/* Written by tools/venuephotos.mjs. Photos: Google Places (attribution: Google Maps) and venues\' own websites. */\nwindow.FUZZ_VPHOTO = Object.assign(window.FUZZ_VPHOTO || {}, ' + JSON.stringify(out) + ');\n');

@@ -774,6 +774,18 @@ const GUIDE6 = [
   w6("erskine-sun", "sun", "erskine", "Christmas Carols", "", "band", "Carols"),
   w6("museum-tue", "tue", "museum", "Carmen Forever", "Celebrating the life and legacy of Carmen Tione Rupe on the anniversary of her passing. Special events all day", "other", "Tribute", { time: "10:00 AM", start: "10 AM to 4 PM" })
 ];
+const mergeGenres = (guide, extra) => {
+  const g = /^(live music|dj|djs|live show)$/i.test(String(guide || "").trim()) ? "" : String(guide || "");
+  const seen = /* @__PURE__ */ new Set(), out = [];
+  [g, extra || ""].join(" \xB7 ").split(/\s*[\u00b7\/,]\s*/).map((t) => t.trim()).filter(Boolean).forEach((t) => {
+    const k = t.toLowerCase();
+    if (!seen.has(k)) {
+      seen.add(k);
+      out.push(t);
+    }
+  });
+  return out.slice(0, 4).join(" \xB7 ") || String(guide || "");
+};
 (window.FUZZ_GUIDES || []).forEach((gd) => {
   const mer = (lat, lon) => {
     const R = 6378137, cl = Math.cos((-41.28971 + -41.317085) / 2 * Math.PI / 180), m0 = R * Math.log(Math.tan(Math.PI / 4 + -41.28971 * Math.PI / 360)), m = R * Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360));
@@ -790,7 +802,7 @@ const GUIDE6 = [
   });
   (gd.gigs || []).forEach((r) => {
     if (!GV[r.venue]) return;
-    GUIDE6.push(gg("x-" + r.id, "wed", r.venue, BFX(r).a, BFX(r).w, r.kind === "festival" || FEST_RE.test(r.act || "") ? "other" : r.kind || "band", r.genre && !/^(live music|dj|djs|live show)$/i.test(r.genre.trim()) ? r.genre : (window.__FUZZ_GENRE || {})[String(BFX(r).a || "").trim().toLowerCase()] || r.genre || "", { src: gd.src || "Gig guide", date: r.date, ...r.kind === "festival" || FEST_RE.test(r.act || "") ? { fest: true } : {}, ...r.time ? { time: r.time } : {}, ...r.start ? { start: r.start } : {}, ...r.utr ? { utr: r.utr } : {}, ...r.url ? { url: r.url } : {}, ...r.fb ? { fb: r.fb } : {}, ...r.ig ? { ig: r.ig } : {}, ...r.spotify ? { spotify: r.spotify } : {}, ...r.apple ? { apple: r.apple } : {}, ...r.entry ? { entry: r.entry } : {}, ...r.price ? { price: r.price } : {}, ...r.img ? { cover: r.img } : {}, ...r.poster ? { poster: r.poster } : {}, ...r.vimg ? { vphotoAuto: r.vimg } : {} }));
+    GUIDE6.push(gg("x-" + r.id, "wed", r.venue, BFX(r).a, BFX(r).w, r.kind === "festival" || FEST_RE.test(r.act || "") ? "other" : r.kind || "band", mergeGenres(r.genre, (window.__FUZZ_GENRE || {})[String(BFX(r).a || "").trim().toLowerCase()]), { src: gd.src || "Gig guide", date: r.date, ...r.kind === "festival" || FEST_RE.test(r.act || "") ? { fest: true } : {}, ...r.time ? { time: r.time } : {}, ...r.start ? { start: r.start } : {}, ...r.utr ? { utr: r.utr } : {}, ...r.url ? { url: r.url } : {}, ...r.fb ? { fb: r.fb } : {}, ...r.ig ? { ig: r.ig } : {}, ...r.spotify ? { spotify: r.spotify } : {}, ...r.apple ? { apple: r.apple } : {}, ...r.entry ? { entry: r.entry } : {}, ...r.price ? { price: r.price } : {}, ...r.img ? { cover: r.img } : {}, ...r.poster ? { poster: r.poster } : {}, ...r.vimg ? { vphotoAuto: r.vimg } : {} }));
   });
 });
 GUIDE6.forEach((g) => {
