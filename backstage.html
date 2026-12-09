@@ -65,7 +65,7 @@ async function guideGigs(f) {
     return (a.gigs || []).map((g) => ({ ...g, vname: (a.venues[g.venue] || {}).name || '', src: a.src || f })); } catch (e) { return []; }
 }
 async function load() {
-  const [q, d] = await Promise.all([getJSON('data/review-queue.json'), getJSON('data/review-decisions.json')]);
+  const [q, d, led] = await Promise.all([getJSON('data/review-queue.json'), getJSON('data/review-decisions.json'), getJSON('data/gig-ledger.json')]); S.ledger = led || {};
   S.queue = (q && q.items) || []; S.made = q && q.made; S.dec = d || {};
   const [a, b] = await Promise.all([guideGigs('auto.js'), guideGigs('eventfinda.js')]);
   S.gigs = [...a, ...b].filter((g) => g.date >= today);
@@ -140,6 +140,15 @@ async function renderActivity(m) {
   h += R ? '<div class="card"><table>' + R.map((r) => { const dur = r.status === 'completed' ? Math.round((new Date(r.updated_at) - new Date(r.run_started_at)) / 60000) + ' min' : r.status.replace('_', ' '); const cls = r.conclusion === 'success' ? 'ok' : r.conclusion === 'failure' ? 'bad' : ''; return '<tr><td>' + ago(r.run_started_at) + '</td><td><a href="' + esc(r.html_url) + '" target="_blank" rel="noopener">' + esc(r.name) + '</a></td><td class="' + cls + '">' + esc(r.conclusion || r.status) + '</td><td>' + dur + '</td><td>' + (r.event === 'schedule' ? 'scheduled' : r.event === 'workflow_run' ? 'after another run' : 'by hand') + '</td></tr>'; }).join('') + '</table></div>' : '<div class="empty">Could not reach GitHub (too many requests, try again in a few minutes).</div>';
   m.innerHTML = h;
 }
+function allTime() {
+  const v = Object.values(S.ledger || {}); if (!v.length) return '<h3>All time</h3><div class="empty">The all-time count starts after the next scan.</div>';
+  const u = v.filter((x) => x[1] === 'u').length, e = v.filter((x) => x[1] === 'e').length, past = v.filter((x) => x[2] && x[2] < today).length;
+  const first = v.map((x) => x[0]).sort()[0];
+  const wk = {}; v.forEach((x) => { const d = new Date(x[0] + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); const k = d.toISOString().slice(0, 10); wk[k] = (wk[k] || 0) + 1; });
+  const st = (l, n) => '<div class="stat"><div class="v">' + n + '</div><div class="l">' + l + '</div></div>';
+  return '<h3>All time <span class="meta">(since ' + esc(first) + ')</span></h3><div class="stats">' + st('Gigs ever scraped', v.length) + st('… from UnderTheRadar', u) + st('… from Eventfinda', e) + st('Gigs already played', past) + st('Gigs uploaded by hand', 'not tracked yet') + '</div>' +
+    '<h3>New gigs found per week</h3><div class="card"><table>' + Object.keys(wk).sort().reverse().slice(0, 12).map((k) => '<tr><td>week of ' + esc(k) + '</td><td>' + wk[k] + ' new gigs</td></tr>').join('') + '</table></div>';
+}
 const gigLink = (g) => g.url ? '<a href="' + esc(g.url) + '" target="_blank" rel="noopener">gig page</a>' : '';
 const dupes = () => {
   const by = new Map(); S.gigs.filter((g) => g.kind !== 'festival').forEach((g) => { const k = g.date + '|' + nk(g.act); if (!k.endsWith('|')) (by.get(k) || by.set(k, []).get(k)).push(g); });
@@ -172,7 +181,7 @@ function render() {
     m.onclick = null; const n = gp.acts.length || 1, pc = (x) => Math.round((100 * (n - x)) / n);
     const st = (l, v, p) => '<div class="stat"><div class="v">' + v + '</div><div class="l">' + l + '</div>' + (p != null ? '<div class="bar"><i style="width:' + p + '%"></i></div>' : '') + '</div>';
     const tix = S.gigs.filter((g) => g.kind !== 'other'), withT = tix.filter((g) => g.utr || g.entry === 'free').length;
-    m.innerHTML = '<div class="stats">' + st('Gigs scraped automatically', S.gigs.length) + st('… from UnderTheRadar', S.gigs.filter((g) => /under|utr/i.test(g.src)).length) + st('… from Eventfinda', S.gigs.filter((g) => /eventfinda/i.test(g.src)).length) + st('Gigs uploaded by hand', 'not tracked yet') + st('Acts', gp.acts.length) + st('Audio previews', pc(gp.noPrev.length) + '%', pc(gp.noPrev.length)) + st('Genres', pc(gp.noGenre.length) + '%', pc(gp.noGenre.length)) + st('Artist photos', pc(gp.noHero.length) + '%', pc(gp.noHero.length)) + st('Any social link', pc(gp.noLinks.length) + '%', pc(gp.noLinks.length)) + st('Bandcamp links', gp.bc) + st('Gigs with a ticket link or free', Math.round((100 * withT) / (tix.length || 1)) + '%', Math.round((100 * withT) / (tix.length || 1))) + '</div><p class="meta" style="margin-top:14px">Gigs uploaded by hand through the app\u2019s Submit a gig feature are saved only on the phone that submitted them, so they can\u2019t be counted here until submissions are sent to a shared place. Tap counts and visitors need analytics switched on too.</p>';
+    m.innerHTML = '<div class="stats">' + st('Gigs scraped automatically', S.gigs.length) + st('… from UnderTheRadar', S.gigs.filter((g) => /under|utr/i.test(g.src)).length) + st('… from Eventfinda', S.gigs.filter((g) => /eventfinda/i.test(g.src)).length) + st('Gigs uploaded by hand', 'not tracked yet') + st('Acts', gp.acts.length) + st('Audio previews', pc(gp.noPrev.length) + '%', pc(gp.noPrev.length)) + st('Genres', pc(gp.noGenre.length) + '%', pc(gp.noGenre.length)) + st('Artist photos', pc(gp.noHero.length) + '%', pc(gp.noHero.length)) + st('Any social link', pc(gp.noLinks.length) + '%', pc(gp.noLinks.length)) + st('Bandcamp links', gp.bc) + st('Gigs with a ticket link or free', Math.round((100 * withT) / (tix.length || 1)) + '%', Math.round((100 * withT) / (tix.length || 1))) + '</div>' + allTime() + '<p class="meta" style="margin-top:14px">Gigs uploaded by hand through the app\u2019s Submit a gig feature are saved only on the phone that submitted them, so they can\u2019t be counted here until submissions are sent to a shared place. Tap counts and visitors need analytics switched on too.</p>';
   } else if (S.tab === 'activity') {
     m.onclick = null; renderActivity(m);
   } else {

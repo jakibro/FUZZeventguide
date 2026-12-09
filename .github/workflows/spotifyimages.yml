@@ -25,7 +25,7 @@ jobs:
           git config user.name "FUZZ scanner"
           git config user.email "actions@users.noreply.github.com"
           node tools/snapshot.mjs "Spotify photos" || true
-          git add guides/spotifyimages.js data/spotify-cache.json data/activity-log.json
+          git add guides/spotifyimages.js data/spotify-cache.json data/activity-log.json data/gig-ledger.json
           git diff --cached --quiet && exit 0
           git commit -m "Spotify artist photos"
           for i in 1 2 3 4; do git pull --rebase -X theirs origin main && git push && exit 0; sleep 5; done

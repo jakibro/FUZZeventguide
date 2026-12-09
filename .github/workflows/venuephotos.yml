@@ -26,7 +26,7 @@ jobs:
           git config user.name "FUZZ scanner"
           git config user.email "actions@users.noreply.github.com"
           node tools/snapshot.mjs "Venue photos" || true
-          git add guides/venuephotos.js data/vphoto-cache.json data/vphoto-budget.json data/activity-log.json
+          git add guides/venuephotos.js data/vphoto-cache.json data/vphoto-budget.json data/activity-log.json data/gig-ledger.json
           git diff --cached --quiet && exit 0
           git commit -m "Venue photos"
           for i in 1 2 3 4; do git pull --rebase -X theirs origin main && git push && exit 0; sleep 5; done
