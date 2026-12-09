@@ -135,7 +135,9 @@ async function venueImg(name) {
 }
 
 const links = await collectLinks(); log('gig links found:', links.length);
-const gigs = [], venues = {}; let skipped = 0, bios = 0, pvN = 0;
+const gigs = [], venues = {}, review = []; let skipped = 0, bios = 0, pvN = 0;
+const decisions = readJSON('data/review-decisions.json', {}); /* answers you gave in Backstage: { gigId: { act, with, kind } } */
+const EVENTISH = /\b(fight|benefit|fundrais\w*|night|party|showcase|battle|launch|presents|celebration|tribute|fest|social|session|jam|open mic|market|gala|carols?|xmas|christmas)\b/i;
 for (const url of links) {
   if (gigs.length >= MAX_GIGS) break;
   let html; try { await sleep(350); const r = await fetch(url, { headers: { 'User-Agent': UA } }); if (!r.ok) { skipped++; continue; } html = await r.text(); } catch (e) { skipped++; continue; }
@@ -144,17 +146,33 @@ for (const url of links) {
   const vf = await venueFor(g.venue, g.city); if (!vf) { skipped++; continue; }
   if (!vf.known) venues[vf.key] = vf.v;
   const act0 = cleanAct(g.acts[0] || actFromTitle(g.title)); if (!act0) { skipped++; continue; }
+  const tagActs = [...new Set(g.acts)].filter((a) => pnorm(a).length >= 2);
+  const titleN = pnorm(g.title), titleHasAct = tagActs.some((a) => pnorm(a).length >= 3 && titleN.includes(pnorm(a)));
+  const isFest = FEST.test(g.title);
+  /* what is this listing? festival, a named event with a line-up, or a normal gig */
+  let shape = 'gig', why = '';
+  if (isFest) shape = 'festival';
+  else if (tagActs.length >= 3 && !titleHasAct) shape = 'event';
+  else if (tagActs.length === 2 && !titleHasAct) { shape = 'event'; why = 'Event name used as the headline with only two acts listed'; }
+  else if (tagActs.length === 1 && !titleHasAct && pnorm(g.title) !== pnorm(tagActs[0])) why = 'The title does not name the one act that is tagged';
+  else if (!tagActs.length && EVENTISH.test(g.title)) why = 'Looks like an event name but no line-up was found';
   const sb = splitBill(act0), act = sb.act; /* "A with B" is two bands: A is the act, B goes in with */
   const rec = { id: g.id, date: g.date, venue: vf.key, act, with: g.acts.length > 1 ? 'w/ ' + g.acts.slice(1, 5).join(', ') : sb.with, kind: FEST.test(g.title) ? 'festival' : /\b(dj|club night|party)\b/i.test(g.title) ? 'dj' : 'band', genre: g.genres.slice(0, 3).join(' · '), time: g.start || '', start: [g.doors && 'Doors ' + g.doors, g.start && 'Starts ' + g.start].filter(Boolean).join(' · ') || 'Time not listed', url: g.page };
+  if (shape === 'festival') { rec.act = cleanAct(g.title); rec.with = ''; rec.kind = 'festival'; if (tagActs.length) rec.lineup = tagActs.slice(0, 12); }
+  else if (shape === 'event') { rec.act = cleanAct(g.title); rec.with = 'w/ ' + tagActs.slice(0, 6).join(', '); rec.kind = 'other'; rec.event = 1; rec.lineup = tagActs.slice(0, 12); }
+  { const d = decisions[g.id]; if (d) { if (d.act) rec.act = d.act; if (d.with != null) rec.with = d.with; if (d.kind) rec.kind = d.kind; rec.reviewed = 1; why = ''; } }
+  if (why) review.push({ id: g.id, url, date: g.date, venue: g.venue, title: g.title, reason: why, shows: rec.act, with: rec.with, tags: tagActs.slice(0, 8), kind: rec.kind });
   if (g.ticket) rec.utr = g.ticket; if (g.fb) rec.fb = g.fb; if (g.ig) rec.ig = g.ig; if (g.spotify) rec.spotify = g.spotify; if (g.apple) rec.apple = g.apple; if (g.price) rec.price = g.price; if (g.entry) rec.entry = g.entry;
-  if (bios < 250) { const b = await bioFor(act); if (b) { rec.bio = b.text; rec.bioSrc = b.src; if (b.img) rec.img = b.img; bios++; } }
-  if (!rec.img) { for (const u of [g.bandcamp, g.web]) { if (!u || rec.img) continue; const o = await ogImage(u); if (o) rec.img = o; } }
-  if (!rec.img) { const d = await deezerImg(act); if (d) rec.img = d; }
+  const isAct = rec.kind !== 'other' && rec.kind !== 'festival'; /* event and festival names are not artists: no bio, photo or preview lookups for them */
+  if (isAct && bios < 250) { const b = await bioFor(act); if (b) { rec.bio = b.text; rec.bioSrc = b.src; if (b.img) rec.img = b.img; bios++; } }
+  if (isAct && !rec.img) { for (const u of [g.bandcamp, g.web]) { if (!u || rec.img) continue; const o = await ogImage(u); if (o) rec.img = o; } }
+  if (isAct && !rec.img) { const d = await deezerImg(act); if (d) rec.img = d; }
   if (g.poster) rec.poster = g.poster;
-  { const pv = await applePrev(act); if (pv) { rec.pv = pv; pvN++; } }
+  if (isAct) { const pv = await applePrev(act); if (pv) { rec.pv = pv; pvN++; } }
   { const vi = await venueImg(g.venue); if (vi) rec.vimg = vi; }
   gigs.push(rec);
 }
+fs.mkdirSync('data', { recursive: true }); fs.writeFileSync('data/review-queue.json', JSON.stringify({ made: new Date().toISOString(), items: review }, null, 1)); log('needs your review:', review.length);
 log('apple previews attached:', pvN, 'of', gigs.length); log('gigs kept:', gigs.length, 'skipped:', skipped, 'new venues:', Object.keys(venues).length, 'bios:', bios);
 fs.mkdirSync('data', { recursive: true }); fs.mkdirSync('guides', { recursive: true });
 fs.writeFileSync('data/venue-cache.json', JSON.stringify(vcache)); fs.writeFileSync('data/bio-cache.json', JSON.stringify(bcache)); fs.writeFileSync('data/img-cache.json', JSON.stringify(icache));

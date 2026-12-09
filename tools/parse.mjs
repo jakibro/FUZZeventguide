@@ -37,7 +37,9 @@ export const parseGig = (html, url) => {
   const g = (lab) => { const a = after(L, lab, ['doors', 'gig starts', 'entry', 'cover', 'share', 'gig information', 'when', 'where']); return a && a[0] ? a[0] : ''; };
   const doors = g('Doors open'), start = g('Gig starts'), entry = g('Entry');
   let price = g('Cover charge*') || g('Cover charge'); if (!price) { const f = L.find((x) => /^FREE!?$/i.test(x)); if (f) price = 'Free'; }
-  const ti = L.findIndex((x) => /^Tags$/i.test(x)); let tags = []; if (ti >= 0 && L[ti + 1]) tags = L[ti + 1].split(',').map((x) => x.trim()).filter(Boolean);
+  /* Tags: on the real page each tag is often its own line (alternative / punk / S.H.E / Marichiweu ...), so read every line until the footer, not just the first. */
+  const ti = L.findIndex((x) => /^Tags$/i.test(x)); let tags = [];
+  if (ti >= 0) { for (let i = ti + 1; i < Math.min(L.length, ti + 25); i++) { const x = L[i]; if (!x || (x.length > 40 && !(x.includes(',') && x.length < 200 && !/[.!?]\s/.test(x))) || /[!?]$/.test(x) || /^(subscribe|follow|share|links?|comments?|report|advertise|contact|about|privacy|terms|more|back to)/i.test(x)) break; tags.push(...x.split(',').map((y) => y.trim()).filter(Boolean)); } }
   const genres = tags.filter((x) => GENRES.has(x.toLowerCase()) || (x === x.toLowerCase() && x.length < 18)).map((x) => x.replace(/\b\w/g, (c) => c.toUpperCase()));
   const acts = tags.filter((x) => !(GENRES.has(x.toLowerCase()) || (x === x.toLowerCase() && x.length < 18)));
   const links = linksOf(html).map((u) => [classify(u), u]).filter((x) => x[0]);
