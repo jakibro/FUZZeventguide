@@ -3468,6 +3468,25 @@ function StreetMap({ venues, isVisible, selectedId, onSelect, onHeatTap, heatOn,
     }
   };
   locateRef.current = locate;
+  useEffect(() => {
+    const go = () => {
+      try {
+        locateRef.current && locateRef.current();
+      } catch (e) {
+      }
+    };
+    const t = setTimeout(() => {
+      try {
+        if (navigator.permissions && navigator.permissions.query) navigator.permissions.query({ name: "geolocation" }).then((p) => {
+          if (p.state !== "denied") go();
+        }, go);
+        else go();
+      } catch (e) {
+        go();
+      }
+    }, 1200);
+    return () => clearTimeout(t);
+  }, []);
   const zoomAt = (cx, cy, f, animate) => {
     const v = viewRef.current;
     if (!v) return;
