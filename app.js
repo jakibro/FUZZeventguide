@@ -4493,6 +4493,8 @@ function artRun() {
 const artPick = (act) => {
   const k = String(act || "").trim().toLowerCase();
   if (!k) return cdPick(act);
+  const sp = (window.FUZZ_SPIMG || {})[k];
+  if (sp && sp.i) return sp.i;
   const e = ARTC[k];
   if (e && e[0]) return e[0];
   if ((!e || Date.now() - e[1] > 7 * 864e5) && !ART_BLOCKED && !ART_Q.includes(k)) {

@@ -1,0 +1,31 @@
+name: Spotify artist photos
+on:
+  schedule:
+    - cron: '30 17 * * *'   # daily, after the other scans
+  workflow_dispatch: {}     # the "Run workflow" button
+permissions:
+  contents: write
+concurrency: { group: spotify, cancel-in-progress: false }
+jobs:
+  spotify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Look up Spotify artist photos (exact artist name only)
+        env:
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+        run: node tools/spotifyimages.mjs
+      - name: Save results
+        if: always()
+        run: |
+          git config user.name "FUZZ scanner"
+          git config user.email "actions@users.noreply.github.com"
+          git add guides/spotifyimages.js data/spotify-cache.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Spotify artist photos"
+          for i in 1 2 3 4; do git pull --rebase -X theirs origin main && git push && exit 0; sleep 5; done
+          exit 1
