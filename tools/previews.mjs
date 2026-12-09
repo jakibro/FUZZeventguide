@@ -52,10 +52,13 @@ for (const k of due) {
   if (n >= MAX_NEW) break; n++; await sleep(GAP);
   try { const r = await lookup(k); if (r === undefined) continue; cache[pnorm(k)] = { r, at: Date.now(), v: 2 }; if (r) hits++; }
   catch (e) { console.log('stopping:', e.message); break; }
-  if (n % 50 === 0) fs.writeFileSync('data/preview-cache.json', JSON.stringify(cache)); /* keep progress if the run is cut off */
+  if (n % 50 === 0) writeAll(); /* keep progress, and publish what we have so far, if the run is cut off */
 }
+function writeAll() {
 fs.mkdirSync('data', { recursive: true }); fs.mkdirSync('guides', { recursive: true });
 fs.writeFileSync('data/preview-cache.json', JSON.stringify(cache));
 const out = {}; for (const k of acts.keys()) { const c = cache[pnorm(k)]; if (c && c.r) out[k] = [c.r, 1]; }
 fs.writeFileSync('guides/previews.js', '/* Written by tools/previews.mjs. Previews: Apple Music (iTunes Search). */\nwindow.__FUZZ_PREV = Object.assign(window.__FUZZ_PREV || {}, ' + JSON.stringify(out) + ');\n');
+}
+writeAll();
 console.log('previews: looked up', n, 'new hits', hits, 'acts with a preview', Object.keys(out).length, 'of', acts.size);
