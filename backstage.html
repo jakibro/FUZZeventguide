@@ -140,6 +140,31 @@ async function renderActivity(m) {
   h += R ? '<div class="card"><table>' + R.map((r) => { const dur = r.status === 'completed' ? Math.round((new Date(r.updated_at) - new Date(r.run_started_at)) / 60000) + ' min' : r.status.replace('_', ' '); const cls = r.conclusion === 'success' ? 'ok' : r.conclusion === 'failure' ? 'bad' : ''; return '<tr><td>' + ago(r.run_started_at) + '</td><td><a href="' + esc(r.html_url) + '" target="_blank" rel="noopener">' + esc(r.name) + '</a></td><td class="' + cls + '">' + esc(r.conclusion || r.status) + '</td><td>' + dur + '</td><td>' + (r.event === 'schedule' ? 'scheduled' : r.event === 'workflow_run' ? 'after another run' : 'by hand') + '</td></tr>'; }).join('') + '</table></div>' : '<div class="empty">Could not reach GitHub (too many requests, try again in a few minutes).</div>';
   m.innerHTML = h;
 }
+function outreachRows() {
+  const P = window.__FUZZ_PREV || {}, G = window.__FUZZ_GENRE || {}, B = window.__FUZZ_BC || {}, SP = window.FUZZ_SPIMG || {}, SO = window.__FUZZ_SOC || {}, AL = window.__FUZZ_ALINK || {}, W = window.__FUZZ_WIKI || {};
+  const by = new Map(); S.gigs.filter((g) => g.kind !== 'festival' && g.kind !== 'other').forEach((g) => { const k = String(g.act).toLowerCase(); (by.get(k) || by.set(k, []).get(k)).push(g); });
+  return [...by.entries()].map(([k, gs]) => { gs.sort((a, b) => a.date.localeCompare(b.date)); const g = gs[0];
+    return { key: k, act: g.act, genre: G[k] || g.genre || '', gigs: gs.length, next: g.date, venue: g.vname, ig: g.ig || (SO[k] || {}).ig || '', fb: g.fb || (SO[k] || {}).fb || '', spotify: g.spotify || (AL[k] || {}).spotify || (SO[k] || {}).spotify || (SP[k] || {}).u || '', apple: g.apple || (AL[k] || {}).apple || (SO[k] || {}).apple || '', bandcamp: B[k] || '', wikipedia: (W[k] || {}).p || '', gigPage: g.url || '', status: 'Unclaimed' };
+  }).sort((a, b) => a.next.localeCompare(b.next));
+}
+const contacted = () => { try { return JSON.parse(localStorage.getItem('fuzz_bs_contacted') || '{}'); } catch (e) { return {}; } };
+const setContacted = (k, v) => { const c = contacted(); if (v) c[k] = new Date().toISOString().slice(0, 10); else delete c[k]; try { localStorage.setItem('fuzz_bs_contacted', JSON.stringify(c)); } catch (e) {} };
+const csvCell = (x) => '"' + String(x == null ? '' : x).replace(/"/g, '""') + '"';
+function renderOutreach(m) {
+  const all = outreachRows(), c = contacted(); const f = S.of || { q: '', link: 'all', hide: false };
+  const rows = all.filter((r) => (!f.q || (r.act + ' ' + r.genre + ' ' + r.venue).toLowerCase().includes(f.q.toLowerCase())) && (f.link === 'all' || (f.link === 'some' ? (r.ig || r.fb || r.spotify || r.apple || r.bandcamp) : !(r.ig || r.fb || r.spotify || r.apple || r.bandcamp))) && !(f.hide && c[r.key]));
+  m.innerHTML = '<p class="meta">Every scraped act has an unclaimed profile in the app. Contact them one at a time through the public pages below (or through the venue). Tick Contacted as you go. The ticks live in this browser only. There are no email addresses here on purpose: collect them when an artist claims their profile.</p>' +
+    '<div class="row"><input type="text" id="oq" placeholder="Search act, genre or venue" value="' + esc(f.q) + '"><select id="ol" class="b"><option value="all">All acts</option><option value="some"' + (f.link === 'some' ? ' selected' : '') + '>Has a public link</option><option value="none"' + (f.link === 'none' ? ' selected' : '') + '>No links</option></select><label class="meta"><input type="checkbox" id="oh"' + (f.hide ? ' checked' : '') + '> hide contacted</label><button class="b go" id="odl">Download spreadsheet (CSV)</button></div>' +
+    '<p class="meta" style="margin-top:10px">' + rows.length + ' of ' + all.length + ' acts</p><div class="card" style="overflow-x:auto"><table><tr><th></th><th>Act</th><th>Next gig</th><th>Links</th></tr>' + rows.slice(0, 150).map((r) => '<tr><td><input type="checkbox" data-c="' + esc(r.key) + '"' + (c[r.key] ? ' checked' : '') + ' title="Contacted"></td><td><button class="al" data-act="' + esc(r.key) + '">' + esc(r.act) + '</button><div class="meta">' + esc(r.genre) + '</div></td><td>' + esc(r.next) + '<div class="meta">' + esc(r.venue) + '</div></td><td>' + [['Instagram', r.ig], ['Facebook', r.fb], ['Spotify', r.spotify], ['Apple', r.apple], ['Bandcamp', r.bandcamp]].filter((x) => x[1]).map((x) => '<a href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + x[0] + '</a>').join(' · ') + '</td></tr>').join('') + '</table></div>' + (rows.length > 150 ? '<p class="meta">Showing the first 150. The spreadsheet has all of them.</p>' : '');
+  const up = () => { S.of = { q: $('#oq').value, link: $('#ol').value, hide: $('#oh').checked }; renderOutreach(m); const q = $('#oq'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); };
+  $('#oq').oninput = up; $('#ol').onchange = up; $('#oh').onchange = up;
+  m.onchange = (e) => { const k = e.target.dataset && e.target.dataset.c; if (k) setContacted(k, e.target.checked); };
+  $('#odl').onclick = () => {
+    const c2 = contacted(), H = ['Act', 'Genre', 'Upcoming gigs', 'Next gig', 'Venue', 'Instagram', 'Facebook', 'Spotify', 'Apple Music', 'Bandcamp', 'Wikipedia', 'Gig page', 'Profile status', 'Contacted on'];
+    const csv = [H.map(csvCell).join(',')].concat(all.map((r) => [r.act, r.genre, r.gigs, r.next, r.venue, r.ig, r.fb, r.spotify, r.apple, r.bandcamp, r.wikipedia, r.gigPage, r.status, c2[r.key] || ''].map(csvCell).join(','))).join('\r\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv' })); a.download = 'fuzz-outreach-' + today + '.csv'; document.body.appendChild(a); a.click(); a.remove(); toast('Spreadsheet downloaded');
+  };
+}
 function allTime() {
   const v = Object.values(S.ledger || {}); if (!v.length) return '<h3>All time</h3><div class="empty">The all-time count starts after the next scan.</div>';
   const u = v.filter((x) => x[1] === 'u').length, e = v.filter((x) => x[1] === 'e').length, past = v.filter((x) => x[2] && x[2] < today).length;
@@ -156,7 +181,7 @@ const dupes = () => {
 };
 function render() {
   const gp = gaps(), dp = dupes(), open = S.queue.filter((i) => !S.dec[i.id] && !S.done.has(i.id));
-  const tabs = [['review', 'Review', open.length], ['dupes', 'Duplicates', dp.length], ['gaps', 'Gaps', gp.noHero.length + gp.noLinks.length], ['stats', 'Stats'], ['activity', 'Activity'], ['setup', 'Setup']];
+  const tabs = [['review', 'Review', open.length], ['dupes', 'Duplicates', dp.length], ['gaps', 'Gaps', gp.noHero.length + gp.noLinks.length], ['stats', 'Stats'], ['outreach', 'Outreach'], ['activity', 'Activity'], ['setup', 'Setup']];
   $('#nav').innerHTML = tabs.map(([k, l, n]) => '<button data-t="' + k + '" class="' + (S.tab === k ? 'on' : '') + '">' + l + (n != null ? '<span class="n">' + n + '</span>' : '') + '</button>').join('');
   $('#nav').onclick = (e) => { const b = e.target.closest('button'); if (b) { S.tab = b.dataset.t; render(); } };
   const m = $('#main');
@@ -182,6 +207,8 @@ function render() {
     const st = (l, v, p) => '<div class="stat"><div class="v">' + v + '</div><div class="l">' + l + '</div>' + (p != null ? '<div class="bar"><i style="width:' + p + '%"></i></div>' : '') + '</div>';
     const tix = S.gigs.filter((g) => g.kind !== 'other'), withT = tix.filter((g) => g.utr || g.entry === 'free').length;
     m.innerHTML = '<div class="stats">' + st('Gigs scraped automatically', S.gigs.length) + st('… from UnderTheRadar', S.gigs.filter((g) => /under|utr/i.test(g.src)).length) + st('… from Eventfinda', S.gigs.filter((g) => /eventfinda/i.test(g.src)).length) + st('Gigs uploaded by hand', 'not tracked yet') + st('Acts', gp.acts.length) + st('Audio previews', pc(gp.noPrev.length) + '%', pc(gp.noPrev.length)) + st('Genres', pc(gp.noGenre.length) + '%', pc(gp.noGenre.length)) + st('Artist photos', pc(gp.noHero.length) + '%', pc(gp.noHero.length)) + st('Any social link', pc(gp.noLinks.length) + '%', pc(gp.noLinks.length)) + st('Bandcamp links', gp.bc) + st('Gigs with a ticket link or free', Math.round((100 * withT) / (tix.length || 1)) + '%', Math.round((100 * withT) / (tix.length || 1))) + '</div>' + allTime() + '<p class="meta" style="margin-top:14px">Gigs uploaded by hand through the app\u2019s Submit a gig feature are saved only on the phone that submitted them, so they can\u2019t be counted here until submissions are sent to a shared place. Tap counts and visitors need analytics switched on too.</p>';
+  } else if (S.tab === 'outreach') {
+    m.onclick = null; renderOutreach(m);
   } else if (S.tab === 'activity') {
     m.onclick = null; renderActivity(m);
   } else {
