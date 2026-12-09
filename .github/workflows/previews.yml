@@ -2,6 +2,9 @@ name: Apple Music previews
 on:
   schedule:
     - cron: '0 17 * * *'   # daily, after the other scans
+  workflow_run:             # also right after the 3am gig scan and the Eventfinda scan
+    workflows: ['Scan gig guides', 'Scan Eventfinda']
+    types: [completed]
   workflow_dispatch: {}     # the "Run workflow" button
 permissions:
   contents: write
