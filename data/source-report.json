@@ -1,5 +1,5 @@
 {
- "at": "2026-12-09T11:45:13.428Z",
+ "at": "2026-12-09T13:13:46.936Z",
  "sites": [
   {
    "site": "moshtix",
@@ -8,7 +8,22 @@
    "pages": 0,
    "events": 0,
    "kept": 0,
-   "linked": 0
+   "linked": 0,
+   "kinds": {
+    "band": 0,
+    "dj": 0,
+    "festival": 0,
+    "other": 0
+   },
+   "dropped": {
+    "date": 0,
+    "cancelled": 0,
+    "notMusic": 0,
+    "notNZ": 0,
+    "noName": 0,
+    "noVenue": 0,
+    "duplicate": 0
+   }
   },
   {
    "site": "ticketek",
@@ -17,7 +32,22 @@
    "pages": 0,
    "events": 0,
    "kept": 0,
-   "linked": 0
+   "linked": 0,
+   "kinds": {
+    "band": 0,
+    "dj": 0,
+    "festival": 0,
+    "other": 0
+   },
+   "dropped": {
+    "date": 0,
+    "cancelled": 0,
+    "notMusic": 0,
+    "notNZ": 0,
+    "noName": 0,
+    "noVenue": 0,
+    "duplicate": 0
+   }
   },
   {
    "site": "flicket",
@@ -26,7 +56,22 @@
    "pages": 0,
    "events": 0,
    "kept": 0,
-   "linked": 0
+   "linked": 0,
+   "kinds": {
+    "band": 0,
+    "dj": 0,
+    "festival": 0,
+    "other": 0
+   },
+   "dropped": {
+    "date": 0,
+    "cancelled": 0,
+    "notMusic": 0,
+    "notNZ": 0,
+    "noName": 0,
+    "noVenue": 0,
+    "duplicate": 0
+   }
   },
   {
    "site": "iticket",
@@ -35,16 +80,46 @@
    "pages": 0,
    "events": 0,
    "kept": 0,
-   "linked": 0
+   "linked": 0,
+   "kinds": {
+    "band": 0,
+    "dj": 0,
+    "festival": 0,
+    "other": 0
+   },
+   "dropped": {
+    "date": 0,
+    "cancelled": 0,
+    "notMusic": 0,
+    "notNZ": 0,
+    "noName": 0,
+    "noVenue": 0,
+    "duplicate": 0
+   }
   },
   {
    "site": "humanitix",
    "robots": "ok",
    "sitemapUrls": 9969,
-   "pages": 147,
-   "events": 248,
-   "kept": 1,
-   "linked": 0
+   "pages": 144,
+   "events": 201,
+   "kept": 0,
+   "linked": 0,
+   "kinds": {
+    "band": 0,
+    "dj": 0,
+    "festival": 0,
+    "other": 0
+   },
+   "dropped": {
+    "date": 59,
+    "cancelled": 0,
+    "notMusic": 25,
+    "notNZ": 0,
+    "noName": 4,
+    "noVenue": 113,
+    "duplicate": 0
+   }
   },
   {
    "site": "ticketmaster",
@@ -53,7 +128,22 @@
    "pages": 0,
    "events": 0,
    "kept": 0,
-   "linked": 0
+   "linked": 0,
+   "kinds": {
+    "band": 0,
+    "dj": 0,
+    "festival": 0,
+    "other": 0
+   },
+   "dropped": {
+    "date": 0,
+    "cancelled": 0,
+    "notMusic": 0,
+    "notNZ": 0,
+    "noName": 0,
+    "noVenue": 0,
+    "duplicate": 0
+   }
   },
   {
    "site": "eventfinda",
@@ -62,7 +152,22 @@
    "pages": 0,
    "events": 0,
    "kept": 0,
-   "linked": 0
+   "linked": 0,
+   "kinds": {
+    "band": 0,
+    "dj": 0,
+    "festival": 0,
+    "other": 0
+   },
+   "dropped": {
+    "date": 0,
+    "cancelled": 0,
+    "notMusic": 0,
+    "notNZ": 0,
+    "noName": 0,
+    "noVenue": 0,
+    "duplicate": 0
+   }
   },
   {
    "site": "ticketfairy",
@@ -71,7 +176,22 @@
    "pages": 0,
    "events": 0,
    "kept": 0,
-   "linked": 0
+   "linked": 0,
+   "kinds": {
+    "band": 0,
+    "dj": 0,
+    "festival": 0,
+    "other": 0
+   },
+   "dropped": {
+    "date": 0,
+    "cancelled": 0,
+    "notMusic": 0,
+    "notNZ": 0,
+    "noName": 0,
+    "noVenue": 0,
+    "duplicate": 0
+   }
   }
  ]
 }

@@ -1,5 +1,5 @@
 {
- "made": "2026-12-09T11:27:33.008Z",
+ "made": "2026-12-09T12:56:41.750Z",
  "items": [
   {
    "id": "106142",
@@ -17,18 +17,6 @@
    "kind": "other"
   },
   {
-   "id": "105980",
-   "url": "https://www.undertheradar.co.nz/gig/105980/Alex-Keatley.utr",
-   "date": "2026-12-12",
-   "venue": "Ponsonby Social Club",
-   "title": "Alex Keatley - Ponsonby Social Club, Auckland",
-   "reason": "Looks like an event name but no line-up was found",
-   "shows": "Alex Keatley",
-   "with": "",
-   "tags": [],
-   "kind": "band"
-  },
-  {
    "id": "104958",
    "url": "https://www.undertheradar.co.nz/gig/104958/Coca-Cola-Christmas-In-The-Park.utr",
    "date": "2026-12-12",
@@ -39,6 +27,94 @@
    "with": "",
    "tags": [],
    "kind": "band"
+  },
+  {
+   "id": "105630",
+   "url": "https://www.undertheradar.co.nz/gig/105630/Welcomebacknz--Launch-Party.utr",
+   "date": "2026-12-12",
+   "venue": "Valhalla",
+   "title": "Welcomeback.nz  Launch Party - Valhalla, Wellington",
+   "reason": "Looks like an event name but no line-up was found",
+   "shows": "Welcomeback.nz Launch Party",
+   "with": "",
+   "tags": [],
+   "kind": "dj"
+  },
+  {
+   "id": "105893",
+   "url": "https://www.undertheradar.co.nz/gig/105893/Wellington-Calling-Open-Mic.utr",
+   "date": "2026-12-13",
+   "venue": "The Undercurrent",
+   "title": "Wellington Calling Open Mic - The Undercurrent, Wellington",
+   "reason": "The title does not name the one act that is tagged",
+   "shows": "Dunluvly",
+   "with": "",
+   "tags": [
+    "Dunluvly"
+   ],
+   "kind": "band"
+  },
+  {
+   "id": "106050",
+   "url": "https://www.undertheradar.co.nz/gig/106050/Freidas-Festive-Fundraiser-2026.utr",
+   "date": "2026-12-13",
+   "venue": "Freida Margolis",
+   "title": "Freida's Festive Fundraiser 2026 - Freida Margolis, Auckland",
+   "reason": "Looks like an event name but no line-up was found",
+   "shows": "Freida's Festive Fundraiser 2026",
+   "with": "",
+   "tags": [],
+   "kind": "band"
+  },
+  {
+   "id": "105946",
+   "url": "https://www.undertheradar.co.nz/gig/105946/Bigboyband-Christmas-Special-Vol-5.utr",
+   "date": "2026-12-17",
+   "venue": "Rogue and Vagabond",
+   "title": "Bigboyband Christmas Special Vol. 5 - Rogue and Vagabond, Wellington",
+   "reason": "The title does not name the one act that is tagged",
+   "shows": "Seth Boy",
+   "with": "",
+   "tags": [
+    "Seth Boy"
+   ],
+   "kind": "band"
+  },
+  {
+   "id": "106144",
+   "url": "https://www.undertheradar.co.nz/gig/106144/Hostile-Witness.utr",
+   "date": "2026-12-18",
+   "venue": "Ponsonby Social Club",
+   "title": "Hostile Witness - Ponsonby Social Club, Auckland",
+   "reason": "Looks like an event name but no line-up was found",
+   "shows": "Hostile Witness",
+   "with": "",
+   "tags": [],
+   "kind": "band"
+  },
+  {
+   "id": "105684",
+   "url": "https://www.undertheradar.co.nz/gig/105684/The-Alex-Pipes-Band-plays-THE-METERS.utr",
+   "date": "2026-12-19",
+   "venue": "Ponsonby Social Club",
+   "title": "The Alex Pipes Band plays THE METERS - Ponsonby Social Club, Auckland",
+   "reason": "Looks like an event name but no line-up was found",
+   "shows": "The Alex Pipes Band plays THE METERS",
+   "with": "",
+   "tags": [],
+   "kind": "band"
+  },
+  {
+   "id": "106100",
+   "url": "https://www.undertheradar.co.nz/gig/106100/The-Great-British-Xmas-Party-2026.utr",
+   "date": "2026-12-19",
+   "venue": "Paisley Stage",
+   "title": "The Great British Xmas Party 2026 - Paisley Stage, Napier",
+   "reason": "Looks like an event name but no line-up was found",
+   "shows": "The Great British Xmas Party 2026",
+   "with": "",
+   "tags": [],
+   "kind": "dj"
   },
   {
    "id": "104941",
@@ -67,6 +143,18 @@
    "tags": [
     "born under punches"
    ],
+   "kind": "band"
+  },
+  {
+   "id": "105957",
+   "url": "https://www.undertheradar.co.nz/gig/105957/Afters-Smoke-Cannon-Christmas-Special.utr",
+   "date": "2026-12-19",
+   "venue": "Afters.",
+   "title": "Afters: Smoke Cannon Christmas Special - Afters., Wellington",
+   "reason": "Looks like an event name but no line-up was found",
+   "shows": "Afters",
+   "with": "",
+   "tags": [],
    "kind": "band"
   },
   {
@@ -104,287 +192,6 @@
    "with": "",
    "tags": [],
    "kind": "dj"
-  },
-  {
-   "id": "106100",
-   "url": "https://www.undertheradar.co.nz/gig/106100/The-Great-British-Xmas-Party-2026.utr",
-   "date": "2026-12-19",
-   "venue": "Paisley Stage",
-   "title": "The Great British Xmas Party 2026 - Paisley Stage, Napier",
-   "reason": "Looks like an event name but no line-up was found",
-   "shows": "The Great British Xmas Party 2026",
-   "with": "",
-   "tags": [],
-   "kind": "dj"
-  },
-  {
-   "id": "105847",
-   "url": "https://www.undertheradar.co.nz/gig/105847/Gusto-Gusto-AUS-Folk-Funk-Party-With-The-Funk-Rockets.utr",
-   "date": "2027-01-08",
-   "venue": "Porridge Watson",
-   "title": "Gusto Gusto (AUS) Folk Funk Party With The Funk Rockets - Porridge Watson, Whanganui",
-   "reason": "Looks like an event name but no line-up was found",
-   "shows": "Gusto Gusto",
-   "with": "",
-   "tags": [],
-   "kind": "dj"
-  },
-  {
-   "id": "106153",
-   "url": "https://www.undertheradar.co.nz/gig/106153/Ballads-To-Blues-27.utr",
-   "date": "2027-01-03",
-   "venue": "Hanover Hall",
-   "title": "Ballads To Blues '27 - Hanover Hall, Dunedin",
-   "reason": "Event name used as the headline with only two acts listed",
-   "shows": "Ballads To Blues '27 - Hanover Hall",
-   "with": "w/ Andrew London, Ali Whitton",
-   "tags": [
-    "Andrew London",
-    "Ali Whitton"
-   ],
-   "kind": "other"
-  },
-  {
-   "id": "105630",
-   "url": "https://www.undertheradar.co.nz/gig/105630/Welcomebacknz--Launch-Party.utr",
-   "date": "2026-12-12",
-   "venue": "Valhalla",
-   "title": "Welcomeback.nz  Launch Party - Valhalla, Wellington",
-   "reason": "Looks like an event name but no line-up was found",
-   "shows": "Welcomeback.nz Launch Party",
-   "with": "",
-   "tags": [],
-   "kind": "dj"
-  },
-  {
-   "id": "106151",
-   "url": "https://www.undertheradar.co.nz/gig/106151/Noir---Live-Music-At-Park-Kitchen--New-Songs-In-The-Air.utr",
-   "date": "2026-12-12",
-   "venue": "Park Kitchen",
-   "title": "Noir - Live Music At Park Kitchen | New Songs In The Air - Park Kitchen, Wellington",
-   "reason": "The title does not name the one act that is tagged",
-   "shows": "Mary Watson",
-   "with": "",
-   "tags": [
-    "Mary Watson"
-   ],
-   "kind": "band"
-  },
-  {
-   "id": "105893",
-   "url": "https://www.undertheradar.co.nz/gig/105893/Wellington-Calling-Open-Mic.utr",
-   "date": "2026-12-13",
-   "venue": "The Undercurrent",
-   "title": "Wellington Calling Open Mic - The Undercurrent, Wellington",
-   "reason": "The title does not name the one act that is tagged",
-   "shows": "Dunluvly",
-   "with": "",
-   "tags": [
-    "Dunluvly"
-   ],
-   "kind": "band"
-  },
-  {
-   "id": "106078",
-   "url": "https://www.undertheradar.co.nz/gig/106078/Moon-Jam-Nite.utr",
-   "date": "2026-12-15",
-   "venue": "MOON",
-   "title": "Moon Jam Nite - MOON, Wellington",
-   "reason": "Looks like an event name but no line-up was found",
-   "shows": "Moon Jam Nite",
-   "with": "",
-   "tags": [],
-   "kind": "band"
-  },
-  {
-   "id": "105946",
-   "url": "https://www.undertheradar.co.nz/gig/105946/Bigboyband-Christmas-Special-Vol-5.utr",
-   "date": "2026-12-17",
-   "venue": "Rogue and Vagabond",
-   "title": "Bigboyband Christmas Special Vol. 5 - Rogue and Vagabond, Wellington",
-   "reason": "The title does not name the one act that is tagged",
-   "shows": "Seth Boy",
-   "with": "",
-   "tags": [
-    "Seth Boy"
-   ],
-   "kind": "band"
-  },
-  {
-   "id": "105957",
-   "url": "https://www.undertheradar.co.nz/gig/105957/Afters-Smoke-Cannon-Christmas-Special.utr",
-   "date": "2026-12-19",
-   "venue": "Afters.",
-   "title": "Afters: Smoke Cannon Christmas Special - Afters., Wellington",
-   "reason": "Looks like an event name but no line-up was found",
-   "shows": "Afters",
-   "with": "",
-   "tags": [],
-   "kind": "band"
-  },
-  {
-   "id": "106079",
-   "url": "https://www.undertheradar.co.nz/gig/106079/Moon-Jam-Nite.utr",
-   "date": "2026-12-22",
-   "venue": "MOON",
-   "title": "Moon Jam Nite - MOON, Wellington",
-   "reason": "Looks like an event name but no line-up was found",
-   "shows": "Moon Jam Nite",
-   "with": "",
-   "tags": [],
-   "kind": "band"
-  },
-  {
-   "id": "105914",
-   "url": "https://www.undertheradar.co.nz/gig/105914/The-Toffeepops!.utr",
-   "date": "2026-12-23",
-   "venue": "Cable Top Eatery",
-   "title": "The Toffeepops! - Cable Top Eatery, Wellington",
-   "reason": "The title does not name the one act that is tagged",
-   "shows": "April Phillips",
-   "with": "",
-   "tags": [
-    "April Phillips"
-   ],
-   "kind": "band"
-  },
-  {
-   "id": "105848",
-   "url": "https://www.undertheradar.co.nz/gig/105848/Gusto-Gusto-AUS-Folk-Funk-Party-With-Niko-Ne-Zna.utr",
-   "date": "2027-01-07",
-   "venue": "Meow",
-   "title": "Gusto Gusto (AUS) Folk Funk Party With Niko Ne Zna - Meow, Wellington",
-   "reason": "Looks like an event name but no line-up was found",
-   "shows": "Gusto Gusto",
-   "with": "",
-   "tags": [],
-   "kind": "dj"
-  },
-  {
-   "id": "106080",
-   "url": "https://www.undertheradar.co.nz/gig/106080/Moon-Jam-Nite.utr",
-   "date": "2027-01-12",
-   "venue": "MOON",
-   "title": "Moon Jam Nite - MOON, Wellington",
-   "reason": "Looks like an event name but no line-up was found",
-   "shows": "Moon Jam Nite",
-   "with": "",
-   "tags": [],
-   "kind": "band"
-  },
-  {
-   "id": "106081",
-   "url": "https://www.undertheradar.co.nz/gig/106081/Moon-Jam-Nite.utr",
-   "date": "2027-01-19",
-   "venue": "MOON",
-   "title": "Moon Jam Nite - MOON, Wellington",
-   "reason": "Looks like an event name but no line-up was found",
-   "shows": "Moon Jam Nite",
-   "with": "",
-   "tags": [],
-   "kind": "band"
-  },
-  {
-   "id": "104999",
-   "url": "https://www.undertheradar.co.nz/gig/104999/Donal-Gunning--The-Bucks---No-Other-Option---Album-Tour.utr",
-   "date": "2027-01-22",
-   "venue": "Valhalla",
-   "title": "Donal Gunning & The Bucks - No Other Option - Album Tour - Valhalla, Wellington",
-   "reason": "The title does not name the one act that is tagged",
-   "shows": "Dónal Gunning",
-   "with": "",
-   "tags": [
-    "Dónal Gunning"
-   ],
-   "kind": "band"
-  },
-  {
-   "id": "106082",
-   "url": "https://www.undertheradar.co.nz/gig/106082/Moon-Jam-Nite.utr",
-   "date": "2027-01-26",
-   "venue": "MOON",
-   "title": "Moon Jam Nite - MOON, Wellington",
-   "reason": "Looks like an event name but no line-up was found",
-   "shows": "Moon Jam Nite",
-   "with": "",
-   "tags": [],
-   "kind": "band"
-  },
-  {
-   "id": "106059",
-   "url": "https://www.undertheradar.co.nz/gig/106059/Estere-WGTN.utr",
-   "date": "2027-01-28",
-   "venue": "Meow",
-   "title": "Estere (WGTN) - Meow, Wellington",
-   "reason": "The title does not name the one act that is tagged",
-   "shows": "Estère",
-   "with": "",
-   "tags": [
-    "Estère"
-   ],
-   "kind": "band"
-  },
-  {
-   "id": "106083",
-   "url": "https://www.undertheradar.co.nz/gig/106083/Moon-Jam-Nite.utr",
-   "date": "2027-02-02",
-   "venue": "MOON",
-   "title": "Moon Jam Nite - MOON, Wellington",
-   "reason": "Looks like an event name but no line-up was found",
-   "shows": "Moon Jam Nite",
-   "with": "",
-   "tags": [],
-   "kind": "band"
-  },
-  {
-   "id": "106084",
-   "url": "https://www.undertheradar.co.nz/gig/106084/Moon-Jam-Nite.utr",
-   "date": "2027-02-09",
-   "venue": "MOON",
-   "title": "Moon Jam Nite - MOON, Wellington",
-   "reason": "Looks like an event name but no line-up was found",
-   "shows": "Moon Jam Nite",
-   "with": "",
-   "tags": [],
-   "kind": "band"
-  },
-  {
-   "id": "106085",
-   "url": "https://www.undertheradar.co.nz/gig/106085/Moon-Jam-Nite.utr",
-   "date": "2027-02-16",
-   "venue": "MOON",
-   "title": "Moon Jam Nite - MOON, Wellington",
-   "reason": "Looks like an event name but no line-up was found",
-   "shows": "Moon Jam Nite",
-   "with": "",
-   "tags": [],
-   "kind": "band"
-  },
-  {
-   "id": "106086",
-   "url": "https://www.undertheradar.co.nz/gig/106086/Moon-Jam-Nite.utr",
-   "date": "2027-02-23",
-   "venue": "MOON",
-   "title": "Moon Jam Nite - MOON, Wellington",
-   "reason": "Looks like an event name but no line-up was found",
-   "shows": "Moon Jam Nite",
-   "with": "",
-   "tags": [],
-   "kind": "band"
-  },
-  {
-   "id": "105641",
-   "url": "https://www.undertheradar.co.nz/gig/105641/Jose-Gonzales-NZ-Tour.utr",
-   "date": "2027-03-02",
-   "venue": "Meow Nui",
-   "title": "Jose Gonzales NZ Tour - Meow Nui, Wellington",
-   "reason": "The title does not name the one act that is tagged",
-   "shows": "JOSÉ GONZÁLEZ",
-   "with": "",
-   "tags": [
-    "JOSÉ GONZÁLEZ"
-   ],
-   "kind": "band"
   }
  ]
 }
