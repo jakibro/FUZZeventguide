@@ -66,9 +66,10 @@ function writeAll() {
   fs.writeFileSync('guides/genres.js', '/* Written by tools/genres.mjs. Genres from Apple Music (and Spotify in the prototype), exact artist name only. */\nwindow.__FUZZ_GENRE = Object.assign(window.__FUZZ_GENRE || {}, ' + JSON.stringify(out) + ');\n');
   return Object.keys(out).length;
 }
+const T0 = Date.now(), BUDGET = (+process.env.GENRE_MINUTES || 60) * 60e3;
 let n = 0, hit = 0;
 for (const k of due) {
-  if (n >= MAX) break; n++; await sleep(3300);
+  if (n >= MAX || Date.now() - T0 > BUDGET) break; n++; await sleep(3300);
   try { const g = await find(k); if (g === undefined) continue; cache[pnorm(k)] = { ...(g || {}), at: Date.now() }; if (g) hit++; }
   catch (e) { console.log('stopping:', e.message); break; }
   if (n % 50 === 0) writeAll();

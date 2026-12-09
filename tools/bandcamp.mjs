@@ -51,15 +51,19 @@ const due = [...acts.entries()].sort((a, b) => a[1].localeCompare(b[1])).map(([k
   const c = cache[pnorm(k)]; if (!c) return true; const age = (Date.now() - c.at) / 864e5; return age > (c.u ? HIT_DAYS : MISS_DAYS);
 });
 console.log('to look up this run:', Math.min(due.length, MAX), 'of', due.length, 'due');
+const T0 = Date.now(), BUDGET = (+process.env.BC_MINUTES || 50) * 60e3; /* end politely so the results get saved */
 let n = 0, hit = 0;
 for (const k of due) {
-  if (n >= MAX) break; n++; await sleep(2000);
+  if (n >= MAX || Date.now() - T0 > BUDGET) break; n++; await sleep(2000);
   try { const u = await find(k); if (u === undefined) continue; cache[pnorm(k)] = { u, at: Date.now() }; if (u) hit++; }
   catch (e) { console.log('stopping:', e.message); break; }
-  if (n % 50 === 0) fs.writeFileSync('data/bandcamp-cache.json', JSON.stringify(cache));
+  if (n % 25 === 0) writeAll();
 }
+function writeAll() {
 fs.mkdirSync('data', { recursive: true }); fs.mkdirSync('guides', { recursive: true });
 fs.writeFileSync('data/bandcamp-cache.json', JSON.stringify(cache));
 const out = {}; for (const k of acts.keys()) { const c = cache[pnorm(k)]; if (c && c.u) out[k] = c.u; }
 fs.writeFileSync('guides/bandcamp.js', '/* Written by tools/bandcamp.mjs. Bandcamp pages listed on MusicBrainz, exact name match only. */\nwindow.__FUZZ_BC = Object.assign(window.__FUZZ_BC || {}, ' + JSON.stringify(out) + ');\n');
-console.log('bandcamp: looked up', n, 'new links', hit, 'acts with a link', Object.keys(out).length, 'of', acts.size);
+  return Object.keys(out).length;
+}
+console.log('bandcamp: looked up', n, 'new links', hit, 'acts with a link', writeAll(), 'of', acts.size);
