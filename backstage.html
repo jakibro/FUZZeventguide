@@ -47,10 +47,12 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;p
 <script src="guides/genres.js" onerror="void 0"></script>
 <script src="guides/bandcamp.js" onerror="void 0"></script>
 <script src="guides/sociallinks.js" onerror="void 0"></script>
+<script src="guides/sociallinks2.js" onerror="void 0"></script>
 <script src="guides/artistlinks.js" onerror="void 0"></script>
 <script src="guides/spotifyimages.js" onerror="void 0"></script>
 <script>
 const REPO = 'jakibro/FUZZeventguide', BRANCH = 'main';
+(() => { const a = window.__FUZZ_SOC2 || {}, b = (window.__FUZZ_SOC = window.__FUZZ_SOC || {}); Object.keys(a).forEach((k) => { b[k] = { ...a[k], ...(b[k] || {}) }; }); })();
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const nk = (s) => String(s || '').toLowerCase().replace(/&/g, 'and').replace(/^the /, '').replace(/[^a-z0-9]/g, '');
@@ -126,7 +128,7 @@ function showAct(k) {
 const closeAct = () => { $('#modal').style.display = 'none'; const a = document.querySelector('#mbox audio'); if (a) a.pause(); };
 document.addEventListener('click', (e) => { const b = e.target.closest('.al'); if (b) showAct(b.dataset.act); else if (e.target.id === 'modal') closeAct(); });
 const ago = (t) => { const m = Math.round((Date.now() - new Date(t)) / 6e4); return m < 90 ? m + ' min ago' : m < 2880 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' days ago'; };
-const LAB = { gigs_utr: 'UTR gigs', gigs_eventfinda: 'Eventfinda gigs', with_ticket_link: 'gigs with a ticket link', previews: 'audio previews', genres: 'genres', bandcamp: 'Bandcamp links', social_links: 'social links', artist_links: 'Apple/Spotify links', spotify_photos: 'Spotify photos', wikipedia: 'Wikipedia pages', venue_photos: 'venue photos' };
+const LAB = { gigs_utr: 'UTR gigs', gigs_eventfinda: 'Eventfinda gigs', with_ticket_link: 'gigs with a ticket link', previews: 'audio previews', genres: 'genres', bandcamp: 'Bandcamp links', social_links: 'social links', social_links2: 'Wikidata social links', social_links2: 'Wikidata social links', artist_links: 'Apple/Spotify links', spotify_photos: 'Spotify photos', wikipedia: 'Wikipedia pages', venue_photos: 'venue photos' };
 async function renderActivity(m) {
   m.innerHTML = '<div class="empty">Loading…</div>';
   const [log, runs] = await Promise.all([getJSON('data/activity-log.json'), fetch('https://api.github.com/repos/' + REPO + '/actions/runs?per_page=60').then((r) => r.ok ? r.json() : null).catch(() => null)]);

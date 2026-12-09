@@ -18,7 +18,7 @@ const c = {
   gigs_utr: a.length, gigs_eventfinda: e.length, ever_utr: L2.filter((x) => x[1] === 'u').length, ever_eventfinda: L2.filter((x) => x[1] === 'e').length,
   with_ticket_link: [...a, ...e].filter((g) => g.utr).length,
   previews: mapSize('guides/previews.js'), genres: mapSize('guides/genres.js'), bandcamp: mapSize('guides/bandcamp.js'),
-  social_links: mapSize('guides/sociallinks.js'), artist_links: mapSize('guides/artistlinks.js'),
+  social_links: mapSize('guides/sociallinks.js'), social_links2: mapSize('guides/sociallinks2.js'), artist_links: mapSize('guides/artistlinks.js'),
   spotify_photos: mapSize('guides/spotifyimages.js'), wikipedia: mapSize('guides/wikimedia.js'), venue_photos: mapSize('guides/venuephotos.js')
 };
 let log = []; try { log = JSON.parse(read('data/activity-log.json') || '[]'); } catch (x) {}

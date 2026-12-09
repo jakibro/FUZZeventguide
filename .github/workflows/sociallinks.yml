@@ -1,0 +1,29 @@
+name: Social links
+on:
+  schedule:
+    - cron: '30 16 * * *'   # daily
+  workflow_dispatch: {}     # the "Run workflow" button
+permissions:
+  contents: write
+concurrency: { group: sociallinks, cancel-in-progress: false }
+jobs:
+  social:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Look up Social links (exact artist name only)
+        run: node tools/sociallinks.mjs
+      - name: Save results
+        if: always()
+        run: |
+          git config user.name "FUZZ scanner"
+          git config user.email "actions@users.noreply.github.com"
+          node tools/snapshot.mjs "Social links" || true
+          git add guides/sociallinks2.js data/social-cache.json data/activity-log.json data/gig-ledger.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Social links"
+          for i in 1 2 3 4; do git pull --rebase -X theirs origin main && git push && exit 0; sleep 5; done
+          exit 1

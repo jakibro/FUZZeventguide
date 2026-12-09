@@ -72,8 +72,8 @@ const BFX = (r) => {
 };
 const SOCL = (r) => {
   const k = String((typeof BFX === "function" ? BFX(r).a : r.act) || r.act || "").trim().toLowerCase();
-  const a = (window.__FUZZ_ALINK || {})[k] || {}, m = (window.__FUZZ_SOC || {})[k] || {};
-  return { fb: m.fb, ig: m.ig, spotify: a.spotify || m.spotify, apple: a.apple || m.apple };
+  const a = (window.__FUZZ_ALINK || {})[k] || {}, m = (window.__FUZZ_SOC || {})[k] || {}, w = (window.__FUZZ_SOC2 || {})[k] || {};
+  return { fb: m.fb || w.fb, ig: m.ig || w.ig, spotify: a.spotify || m.spotify || w.spotify, apple: a.apple || m.apple || w.apple };
 };
 const FEST_RE = /\b(festival|fest|fiesta|carnival|jamboree)\b/i;
 const pinKind = (v) => v.fest ? "festival" : v.kebab ? "kebab" : v.kind === "bar" ? "bar" : v.kind === "other" ? "other" : "music";
@@ -1595,7 +1595,30 @@ const unifyCovers = (list) => {
     return c && g.cover !== c && !g.sponsored && !g.osm && !g.sample && !g.fest && g.kind !== "other" ? { ...g, cover: c } : g;
   });
 };
-const SEED = unifyCovers(dedupeGigs(SEED0));
+const unifySocial = (list) => {
+  const m = /* @__PURE__ */ new Map();
+  list.forEach((g) => {
+    if (!g || !g.act) return;
+    const k = actKey(g.act);
+    if (!k) return;
+    const e = m.get(k) || {};
+    ["fb", "ig", "spotify", "apple"].forEach((f) => {
+      if (g[f] && !e[f]) e[f] = g[f];
+    });
+    m.set(k, e);
+  });
+  return list.map((g) => {
+    if (!g || !g.act || g.osm || g.sample) return g;
+    const e = m.get(actKey(g.act));
+    if (!e) return g;
+    let o = g;
+    ["fb", "ig", "spotify", "apple"].forEach((f) => {
+      if (!g[f] && e[f]) o = { ...o, [f]: e[f] };
+    });
+    return o;
+  });
+};
+const SEED = unifySocial(unifyCovers(dedupeGigs(SEED0)));
 const TASTES = [
   { id: "indie", label: "Indie & Alt-Rock" },
   { id: "punk", label: "Punk & Hardcore" },
