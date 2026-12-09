@@ -10,8 +10,13 @@ const UA = 'FUZZ-prototype/1.0 (https://jakibro.github.io/FUZZeventguide/; jakib
 const MAX = +process.env.VS_MAX || 400, MINUTES = +process.env.VS_MINUTES || 40, HIT_DAYS = 60, MISS_DAYS = 14;
 const t0 = Date.now(), today = new Date().toLocaleDateString('en-CA', { timeZone: 'Pacific/Auckland' });
 const cache = readJSON('data/venue-sites.json', {});
-const ven = new Map();
-for (const f of ['guides/auto.js', 'guides/eventfinda.js']) { try { const s = fs.readFileSync(f, 'utf8'); for (const g of JSON.parse(s.slice(s.indexOf('.concat(') + 8, s.lastIndexOf(')')))) { const n = {}; for (const x of g.gigs || []) { const v = (g.venues || {})[x.venue]; if (v && v.name) { const k = v.name.trim().toLowerCase(); const r = ven.get(k) || { name: v.name.trim(), lat: v.lat, lon: v.lon, gigs: 0 }; r.gigs++; ven.set(k, r); } } } } catch (e) { /* skip */ } }
+const CITIES = [['Wellington',-41.29,174.78],['Auckland',-36.85,174.76],['Christchurch',-43.53,172.64],['Dunedin',-45.87,170.50],['Hamilton',-37.79,175.28],['Tauranga',-37.69,176.17],['Napier',-39.49,176.91],['Nelson',-41.27,173.28],['Queenstown',-45.03,168.66],['Palmerston North',-40.35,175.61],['Rotorua',-38.14,176.25],['New Plymouth',-39.06,174.08],['Whanganui',-39.93,175.05],['Raglan',-37.80,174.87],['Lyttelton',-43.60,172.72],['Invercargill',-46.41,168.35],['Whangarei',-35.73,174.32],['Taupo',-38.69,176.07],['Gisborne',-38.66,178.02],['Masterton',-40.95,175.66],['Blenheim',-41.51,173.96],['Timaru',-44.40,171.25],['Kerikeri',-35.23,173.95],['Greymouth',-42.45,171.21],['Whitianga',-36.83,175.70]];
+const cityNear = (la, lo) => { if (la == null || lo == null) return ''; let b = '', d = 1e9; CITIES.forEach(([n, a, o]) => { const x = Math.hypot(la - a, (lo - o) * 0.8); if (x < d) { d = x; b = n; } }); return d < 0.6 ? b : ''; };
+const ven0 = new Map();
+for (const f of ['guides/auto.js', 'guides/eventfinda.js']) { try { const s = fs.readFileSync(f, 'utf8'); for (const g of JSON.parse(s.slice(s.indexOf('.concat(') + 8, s.lastIndexOf(')')))) { const n = {}; for (const x of g.gigs || []) { const v = (g.venues || {})[x.venue]; if (v && v.name) { const city = cityNear(v.lat, v.lon), k = v.name.trim().toLowerCase() + '|' + city.toLowerCase(); const r = ven0.get(k) || { name: v.name.trim(), city, lat: v.lat, lon: v.lon, gigs: 0 }; r.gigs++; ven0.set(k, r); } } } } catch (e) { /* skip */ } }
+/* a venue name used in two towns (two Globe Theatres) gets a name|city key; a unique name keeps the plain name key */
+const nameCount = {}; for (const r of ven0.values()) nameCount[r.name.toLowerCase()] = (nameCount[r.name.toLowerCase()] || 0) + 1;
+const ven = new Map(); for (const r of ven0.values()) ven.set(nameCount[r.name.toLowerCase()] > 1 ? r.name.toLowerCase() + '|' + r.city.toLowerCase() : r.name.toLowerCase(), r);
 const hav = (a, b, c, d) => { const r = Math.PI / 180, x = (c - a) * r, y = (d - b) * r * Math.cos(((a + c) / 2) * r); return Math.hypot(x, y) * 6371000; };
 const ageDays = (d) => (Date.parse(today) - Date.parse(d || '2000-01-01')) / 864e5;
 const fetchText = async (u, ms = 12000) => { const ac = new AbortController(); const t = setTimeout(() => ac.abort(), ms); try { const r = await fetch(u, { headers: { 'User-Agent': UA, Accept: 'text/html,text/plain' }, signal: ac.signal, redirect: 'follow' }); const ct = r.headers.get('content-type') || ''; return r.ok && /text|html/.test(ct) ? (await r.text()).slice(0, 600000) : null; } catch (e) { return null; } finally { clearTimeout(t); } };
@@ -35,9 +40,9 @@ console.log('venues', ven.size, 'to look up', todo.length);
 let n = 0, withWeb = 0, withEmail = 0;
 for (const [k, v] of todo) {
   if ((Date.now() - t0) / 6e4 > MINUTES) { console.log('time limit reached, the rest next run'); break; }
-  const rec = { name: v.name, web: '', webSrc: '', emails: [], at: today };
+  const rec = { name: v.name, city: v.city || '', web: '', webSrc: '', emails: [], at: today };
   try {
-    const res = await nom(v.name + (v.lat != null ? '' : ', New Zealand'));
+    const res = await nom(v.name + (v.city ? ', ' + v.city : '') + (v.lat != null ? '' : ', New Zealand'));
     const hit = res.find((x) => x.extratags && (v.lat == null || hav(+x.lat, +x.lon, v.lat, v.lon) < 400) && (x.extratags.website || x.extratags['contact:website'] || x.extratags.url || x.extratags.email || x.extratags['contact:email']));
     if (hit) { const x = hit.extratags, w = clean(x.website || x['contact:website'] || x.url || ''); if (w && !BAD_HOST.test(w)) { rec.web = w; rec.webSrc = 'OpenStreetMap'; } const oe = String(x.email || x['contact:email'] || '').split(/[;,]/)[0].trim().toLowerCase(); if (oe && !JUNK.test(oe)) rec.emails.push({ e: oe, page: 'OpenStreetMap' }); }
     if (rec.web) { const f = await fromSite(rec.web); for (const e of f) if (!rec.emails.some((y) => y.e === e.e)) rec.emails.push(e); rec.emails = rec.emails.slice(0, 3); }
