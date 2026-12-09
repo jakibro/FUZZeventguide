@@ -7665,6 +7665,58 @@ async function packArtist(a) {
   }
   return packBlobs(c);
 }
+function FlagProblem({ tab, selId, city }) {
+  const KEY = "fuzz_proto_flags";
+  const [open, setOpen] = useState(false);
+  const [txt, setTxt] = useState("");
+  const [list, setList] = useState(() => {
+    try {
+      const t = JSON.parse(localStorage.getItem(KEY) || "[]");
+      return Array.isArray(t) ? t : [];
+    } catch (e) {
+      return [];
+    }
+  });
+  const [msg, setMsg] = useState("");
+  const persist = (l) => {
+    setList(l);
+    try {
+      localStorage.setItem(KEY, JSON.stringify(l));
+    } catch (e) {
+    }
+  };
+  const ver = (() => {
+    try {
+      const m = /app\.js\?v=([\w]+)/.exec(Array.from(document.scripts).map((s) => s.src).join(" "));
+      return m ? m[1] : "";
+    } catch (e) {
+      return "";
+    }
+  })();
+  const add = () => {
+    const note = txt.trim();
+    if (!note) return;
+    persist([{ id: Date.now().toString(36), at: (/* @__PURE__ */ new Date()).toISOString(), note, tab, pin: selId || "", city: city || "", ver, done: false }, ...list]);
+    setTxt("");
+    setMsg("Flagged for later");
+    setTimeout(() => setMsg(""), 1800);
+  };
+  const lines = () => list.filter((f) => !f.done).map((f) => "- " + f.note + " [" + [f.tab, f.pin && "pin " + f.pin, f.city, f.ver].filter(Boolean).join(", ") + "]").join("\n");
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(lines());
+      setMsg("Copied. Paste it into chat");
+    } catch (e) {
+      setMsg("Copy failed: select the text below");
+    }
+    setTimeout(() => setMsg(""), 2200);
+  };
+  const openN = list.filter((f) => !f.done).length;
+  const S = { btn: { position: "absolute", zIndex: 70, left: 12, bottom: "calc(var(--safe-bottom, 0px) + 96px)", width: 40, height: 40, borderRadius: 20, border: "2px solid #fff", background: "#111", color: "#fff", font: "700 16px system-ui", cursor: "pointer" } };
+  return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("button", { type: "button", "aria-label": "Flag a problem for later", onClick: () => setOpen(true), style: S.btn }, "\u2691", openN > 0 && /* @__PURE__ */ React.createElement("span", { style: { position: "absolute", top: -6, right: -6, minWidth: 18, height: 18, borderRadius: 9, background: "#FF2D7A", color: "#fff", font: "700 11px/18px system-ui", textAlign: "center" } }, openN)), open && /* @__PURE__ */ React.createElement("div", { role: "region", "aria-label": "Prototype flag a problem", style: { position: "absolute", inset: 0, zIndex: 9e3, background: "rgba(0,0,0,.72)", display: "flex", alignItems: "flex-end" }, onClick: (e) => {
+    if (e.target === e.currentTarget) setOpen(false);
+  } }, /* @__PURE__ */ React.createElement("div", { style: { width: "100%", maxHeight: "82%", overflowY: "auto", background: "#fff", color: "#000", borderRadius: "18px 18px 0 0", padding: 16, boxSizing: "border-box", font: "14px/1.4 system-ui" } }, /* @__PURE__ */ React.createElement("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center" } }, /* @__PURE__ */ React.createElement("b", { style: { fontSize: 17 } }, "Flag a problem"), /* @__PURE__ */ React.createElement("button", { type: "button", onClick: () => setOpen(false), "aria-label": "Close", style: { border: 0, background: "none", fontSize: 22, cursor: "pointer" } }, "\xD7")), /* @__PURE__ */ React.createElement("div", { style: { color: "#555", fontSize: 12, margin: "2px 0 8px" } }, "Saves what you type plus the screen, open pin and city. Nothing leaves this phone."), /* @__PURE__ */ React.createElement("textarea", { value: txt, onChange: (e) => setTxt(e.target.value), placeholder: "What looks wrong?", rows: 3, style: { width: "100%", boxSizing: "border-box", border: "2px solid #000", borderRadius: 10, padding: 8, font: "15px system-ui", background: "#fff", color: "#000", colorScheme: "light" } }), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: 8, margin: "8px 0", alignItems: "center" } }, /* @__PURE__ */ React.createElement("button", { type: "button", onClick: add, style: { border: 0, background: "#000", color: "#fff", borderRadius: 10, padding: "9px 16px", font: "700 14px system-ui", cursor: "pointer" } }, "Flag it"), /* @__PURE__ */ React.createElement("span", { style: { fontSize: 12, color: "#B8003F" } }, msg)), list.length > 0 && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 10 } }, /* @__PURE__ */ React.createElement("b", null, openN, " open"), /* @__PURE__ */ React.createElement("button", { type: "button", onClick: copy, style: { border: "2px solid #000", background: "#fff", borderRadius: 10, padding: "5px 10px", font: "700 12px system-ui", cursor: "pointer" } }, "Copy list")), list.map((f) => /* @__PURE__ */ React.createElement("div", { key: f.id, style: { display: "flex", gap: 8, padding: "8px 0", borderTop: "1px solid #ddd", opacity: f.done ? 0.45 : 1 } }, /* @__PURE__ */ React.createElement("input", { type: "checkbox", checked: !!f.done, onChange: () => persist(list.map((x) => x.id === f.id ? { ...x, done: !x.done } : x)), "aria-label": "Mark fixed", style: { width: 20, height: 20, flex: "none" } }), /* @__PURE__ */ React.createElement("div", { style: { minWidth: 0, flex: 1, overflowWrap: "anywhere" } }, /* @__PURE__ */ React.createElement("div", { style: { textDecoration: f.done ? "line-through" : "none" } }, f.note), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 11, color: "#666" } }, [f.tab, f.pin && "pin " + f.pin, f.city, f.ver, new Date(f.at).toLocaleDateString("en-NZ")].filter(Boolean).join(" \xB7 "))), /* @__PURE__ */ React.createElement("button", { type: "button", "aria-label": "Delete flag", onClick: () => persist(list.filter((x) => x.id !== f.id)), style: { border: 0, background: "none", fontSize: 18, cursor: "pointer" } }, "\xD7")))))));
+}
 function App() {
   const [lcOpen, setLcOpen] = useState(() => {
     try {
@@ -8389,7 +8441,7 @@ function App() {
       canWrite,
       now
     }
-  ), tab === "foryou" && /* @__PURE__ */ React.createElement(ForYouTab, { city, setCity, attended, goMap: () => setTab("map"), showSamples, setShowSamples, venues: venues.filter((x) => !x.awaiting && !x.unconfirmed), timeIdx, tastes, setTastes, favs, toggleFav, openOnMap, say: say2, live, report, canWrite, now }), tab === "map" && nzDate(Date.now()) <= "2026-12-28" && /* @__PURE__ */ React.createElement("button", { type: "button", onClick: () => setLcOpen(true), className: "absolute z-[40] h-10 px-3 flex items-center justify-between text-left", style: { top: "calc(var(--safe-top) + 66px)", left: 12, right: 12, background: "linear-gradient(135deg,#F08A7A,#C46FA8 55%,#3F78BE)", color: "#F7EEDC", border: "1px solid rgba(247,238,220,.55)", boxShadow: "0 4px 14px rgba(0,0,0,.35)" } }, /* @__PURE__ */ React.createElement("span", { className: "min-w-0 truncate" }, /* @__PURE__ */ React.createElement("b", { className: "font-display text-[14px]" }, "Le Currents 2026"), " ", /* @__PURE__ */ React.createElement("span", { className: "text-[12px]", style: { opacity: 0.92 } }, "Taup\u014D \xB7 27 and 28 Dec")), /* @__PURE__ */ React.createElement("span", { className: "flex-none text-[12.5px] font-bold" }, "Set times \u203A")), lcOpen && /* @__PURE__ */ React.createElement(LeCurrents, { onClose: () => {
+  ), tab === "foryou" && /* @__PURE__ */ React.createElement(ForYouTab, { city, setCity, attended, goMap: () => setTab("map"), showSamples, setShowSamples, venues: venues.filter((x) => !x.awaiting && !x.unconfirmed), timeIdx, tastes, setTastes, favs, toggleFav, openOnMap, say: say2, live, report, canWrite, now }), tab === "map" && nzDate(Date.now()) <= "2026-12-28" && /* @__PURE__ */ React.createElement("button", { type: "button", onClick: () => setLcOpen(true), className: "absolute z-[40] h-10 px-3 flex items-center justify-between text-left", style: { top: "calc(var(--safe-top) + 66px)", left: 12, right: 12, background: "linear-gradient(135deg,#F08A7A,#C46FA8 55%,#3F78BE)", color: "#F7EEDC", border: "1px solid rgba(247,238,220,.55)", boxShadow: "0 4px 14px rgba(0,0,0,.35)" } }, /* @__PURE__ */ React.createElement("span", { className: "min-w-0 truncate" }, /* @__PURE__ */ React.createElement("b", { className: "font-display text-[14px]" }, "Le Currents 2026"), " ", /* @__PURE__ */ React.createElement("span", { className: "text-[12px]", style: { opacity: 0.92 } }, "Taup\u014D \xB7 27 and 28 Dec")), /* @__PURE__ */ React.createElement("span", { className: "flex-none text-[12.5px] font-bold" }, "Set times \u203A")), /* @__PURE__ */ React.createElement(FlagProblem, { tab, selId, city }), lcOpen && /* @__PURE__ */ React.createElement(LeCurrents, { onClose: () => {
     setLcOpen(false);
     try {
       if (location.hash === "#lecurrents") history.replaceState(null, "", location.pathname + location.search);
