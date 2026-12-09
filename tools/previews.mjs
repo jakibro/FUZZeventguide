@@ -22,7 +22,15 @@ for (const f of ['guides/auto.js', 'guides/eventfinda.js']) {
 for (const a of readJSON('tools/app-acts.json', [])) add(a, '9998');
 console.log('acts known:', acts.size);
 
-async function lookup(act) {
+/* names worth trying for one gig title: the title itself, then the band-looking pieces of it */
+function candidates(act) {
+  const out = [act]; const add = (x) => { x = String(x || '').replace(/^["'\s]+|["'\s]+$/g, '').trim(); if (x.length > 1 && !out.some((o) => pnorm(o) === pnorm(x))) out.push(x); };
+  const base = act.replace(/\(.*?\)/g, ' ').replace(/\b(album release|single launch|farewell|reunion)\b.*$/i, '').replace(/\b(new year'?s? eve|nye|xmas|christmas)\b.*$/i, '').replace(/\b(live )?(at|@|in)\s+(the\s+)?[A-Z].*$/, '').replace(/\b(presents|tour|20\d\d|trio|quartet|duo|band|live)\b.*$/i, '');
+  add(base);
+  for (const part of act.split(/\s*(?:,|&|\band\b|\bwith\b|\bw\/|\+|\bfeat\.?|\bft\.?|\bplus\b)\s*/i)) if (part.length > 2) { add(part); add(part.replace(/\s+(at|@)\s+.*$/i, '')); }
+  return out.slice(0, 4);
+}
+async function lookup1(act) {
   const r = await fetch('https://itunes.apple.com/search?media=music&entity=song&attribute=artistTerm&limit=25&country=NZ&term=' + encodeURIComponent(act), { headers: { 'User-Agent': UA } });
   if (r.status === 403 || r.status === 429) throw new Error('Apple said slow down (HTTP ' + r.status + ')');
   if (!r.ok) return undefined;
@@ -30,14 +38,19 @@ async function lookup(act) {
   return m ? { u: m.previewUrl, t: m.trackName, l: m.trackViewUrl, a: m.artistName } : null;
 }
 
+async function lookup(act) { /* try each candidate name; exact artist match only */
+  for (const c of candidates(act)) { const r = await lookup1(c); if (r === undefined) return undefined; if (r) return r; if (c !== act) await sleep(GAP); }
+  return null;
+}
+
 const due = [...acts.entries()].sort((a, b) => a[1].localeCompare(b[1])).map(([k]) => k).filter((k) => {
-  const c = cache[pnorm(k)]; if (!c) return true; const age = (Date.now() - c.at) / 864e5; return age > (c.r ? HIT_DAYS : MISS_DAYS);
+  const c = cache[pnorm(k)]; if (!c) return true; if (!c.r && c.v !== 2) return true; const age = (Date.now() - c.at) / 864e5; return age > (c.r ? HIT_DAYS : MISS_DAYS);
 });
 console.log('to look up this run:', Math.min(due.length, MAX_NEW), 'of', due.length, 'due');
 let n = 0, hits = 0;
 for (const k of due) {
   if (n >= MAX_NEW) break; n++; await sleep(GAP);
-  try { const r = await lookup(k); if (r === undefined) continue; cache[pnorm(k)] = { r, at: Date.now() }; if (r) hits++; }
+  try { const r = await lookup(k); if (r === undefined) continue; cache[pnorm(k)] = { r, at: Date.now(), v: 2 }; if (r) hits++; }
   catch (e) { console.log('stopping:', e.message); break; }
   if (n % 50 === 0) fs.writeFileSync('data/preview-cache.json', JSON.stringify(cache)); /* keep progress if the run is cut off */
 }
