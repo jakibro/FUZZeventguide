@@ -26,9 +26,10 @@ async function appleHas(name) { /* exact artist name in Apple Music */
   if (!r.ok) return undefined;
   return ((await r.json()).results || []).some((x) => pnorm(x.artistName) === pnorm(name));
 }
+let mbTry = 0;
 async function mbHas(name) { /* MusicBrainz, free, one request a second */
   const r = await fetch('https://musicbrainz.org/ws/2/artist/?fmt=json&limit=10&query=' + encodeURIComponent('artist:"' + name.replace(/"/g, '') + '"'), { headers: { 'User-Agent': UA } });
-  if (r.status === 503 || r.status === 429) throw new Error('MusicBrainz said slow down');
+  if (r.status === 503 || r.status === 429) { if (!mbTry) { await sleep(30000); mbTry = 1; try { return await mbHas(name); } finally { mbTry = 0; } } throw new Error('MusicBrainz said slow down'); }
   if (!r.ok) return undefined;
   return ((await r.json()).artists || []).some((x) => x.score >= 90 && (pnorm(x.name) === pnorm(name) || (x['sort-name'] && pnorm(x['sort-name']) === pnorm(name))));
 }

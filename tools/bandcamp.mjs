@@ -24,10 +24,13 @@ for (const a of readJSON('tools/app-acts.json', [])) add(a, '9998');
 console.log('acts known:', acts.size);
 
 async function mb(path) {
-  const r = await fetch('https://musicbrainz.org/ws/2/' + path, { headers: { 'User-Agent': UA } });
-  if (r.status === 503 || r.status === 429) throw new Error('MusicBrainz said slow down (HTTP ' + r.status + ')');
-  if (!r.ok) return undefined;
-  return r.json();
+  for (let tries = 0; tries < 4; tries++) {
+    const r = await fetch('https://musicbrainz.org/ws/2/' + path, { headers: { 'User-Agent': UA } });
+    if (r.status === 503 || r.status === 429) { await sleep(20000 * (tries + 1)); continue; } /* shared runner addresses get throttled: wait and try again */
+    if (!r.ok) return undefined;
+    return r.json();
+  }
+  throw new Error('MusicBrainz kept saying slow down');
 }
 const bcUrl = (u) => { try { const x = new URL(u); return /(^|\.)bandcamp\.com$/.test(x.hostname) && !/^(www\.)?bandcamp\.com$/.test(x.hostname) ? x.origin : null; } catch (e) { return null; } };
 
@@ -37,7 +40,7 @@ async function find(act) {
   let hits = (s.artists || []).filter((x) => x.score >= 90 && (pnorm(x.name) === pnorm(act) || (x['sort-name'] && pnorm(x['sort-name']) === pnorm(act))));
   if (hits.length > 1) { const nz = hits.filter((x) => x.country === 'NZ' || (x.area && /new zealand/i.test(x.area.name))); hits = nz.length === 1 ? nz : []; }
   if (hits.length !== 1) return null;
-  await sleep(1100);
+  await sleep(2000);
   const d = await mb('artist/' + hits[0].id + '?fmt=json&inc=url-rels');
   if (d === undefined) return undefined;
   for (const rel of d.relations || []) { const u = rel.url && rel.url.resource && bcUrl(rel.url.resource); if (u) return u; }
@@ -50,7 +53,7 @@ const due = [...acts.entries()].sort((a, b) => a[1].localeCompare(b[1])).map(([k
 console.log('to look up this run:', Math.min(due.length, MAX), 'of', due.length, 'due');
 let n = 0, hit = 0;
 for (const k of due) {
-  if (n >= MAX) break; n++; await sleep(1100);
+  if (n >= MAX) break; n++; await sleep(2000);
   try { const u = await find(k); if (u === undefined) continue; cache[pnorm(k)] = { u, at: Date.now() }; if (u) hit++; }
   catch (e) { console.log('stopping:', e.message); break; }
   if (n % 50 === 0) fs.writeFileSync('data/bandcamp-cache.json', JSON.stringify(cache));

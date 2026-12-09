@@ -30,7 +30,7 @@ async function itunes(act) {
   const m = ((await r.json()).results || []).find((x) => pnorm(x.artistName) === pnorm(act) && x.primaryGenreName);
   return m ? tidy(m.primaryGenreName) : null;
 }
-let tok = null, tokAt = 0;
+let tok = null, tokAt = 0, spotifyOff = false;
 async function spToken() {
   if (!process.env.SPOTIFY_CLIENT_ID || !process.env.SPOTIFY_CLIENT_SECRET) return null;
   if (tok && Date.now() - tokAt < 3000e3) return tok;
@@ -38,9 +38,10 @@ async function spToken() {
   if (!r.ok) return null; tok = (await r.json()).access_token; tokAt = Date.now(); return tok;
 }
 async function spotify(act) {
-  const t = await spToken(); if (!t) return null;
+  if (spotifyOff) return undefined; /* undefined = not asked */
+  const t = await spToken(); if (!t) return undefined;
   const r = await fetch('https://api.spotify.com/v1/search?type=artist&limit=10&q=' + encodeURIComponent('artist:"' + act + '"'), { headers: { Authorization: 'Bearer ' + t } });
-  if (r.status === 429) throw new Error('Spotify said slow down');
+  if (r.status === 429) { spotifyOff = true; console.log('Spotify said slow down: carrying on with Apple Music genres only for this run'); return undefined; }
   if (!r.ok) return null;
   const hits = ((await r.json()).artists || {}).items || []; const ex = hits.filter((x) => pnorm(x.name) === pnorm(act));
   if (ex.length !== 1) return null; /* two artists with that exact name: do not guess */
@@ -49,13 +50,13 @@ async function spotify(act) {
 async function find(act) { /* { a: Apple genre, s: [Spotify genres] } or null */
   const a = await itunes(act); if (a === undefined) return undefined;
   await sleep(3300);
-  const sp = (await spotify(act).catch((e) => { if (/slow down/.test(e.message)) throw e; return null; })) || [];
-  return a || sp.length ? { a: a || '', s: sp } : null;
+  const spr = await spotify(act).catch(() => undefined), sp = spr || [];
+  return a || sp.length || spr === undefined ? { a: a || '', s: sp, sp: spr === undefined ? 0 : 1 } : null;
 }
 const combine = (c) => [...new Set([c.a, ...(c.s || [])].filter(Boolean).flatMap((g) => g.split(' \u00b7 ')))].slice(0, 4).join(' \u00b7 ');
 
 const due = [...acts.entries()].sort((a, b) => a[1].localeCompare(b[1])).map(([k]) => k).filter((k) => {
-  const c = cache[pnorm(k)]; if (!c) return true; const age = (Date.now() - c.at) / 864e5; return age > (c.a || (c.s && c.s.length) ? HIT_DAYS : MISS_DAYS);
+  const c = cache[pnorm(k)]; if (!c) return true; const age = (Date.now() - c.at) / 864e5; if (process.env.SPOTIFY_CLIENT_ID && c.sp !== 1 && age > 0.5) return true; return age > (c.a || (c.s && c.s.length) ? HIT_DAYS : MISS_DAYS);
 });
 console.log('to look up this run:', Math.min(due.length, MAX), 'of', due.length, 'due');
 function writeAll() {
