@@ -1,0 +1,28 @@
+name: Wikipedia and Commons photos
+on:
+  schedule:
+    - cron: '30 18 * * 0'   # weekly, Sundays
+  workflow_dispatch: {}     # the "Run workflow" button
+permissions:
+  contents: write
+concurrency: { group: wikimedia, cancel-in-progress: false }
+jobs:
+  wiki:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Look up Wikipedia and Commons photos (exact artist name only)
+        run: node tools/wikimedia.mjs
+      - name: Save results
+        if: always()
+        run: |
+          git config user.name "FUZZ scanner"
+          git config user.email "actions@users.noreply.github.com"
+          git add guides/wikimedia.js data/wiki-cache.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Wikipedia and Commons photos"
+          for i in 1 2 3 4; do git pull --rebase -X theirs origin main && git push && exit 0; sleep 5; done
+          exit 1
