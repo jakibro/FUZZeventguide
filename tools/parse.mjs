@@ -44,6 +44,8 @@ export const parseGig = (html, url) => {
   const venue = parts[0] || '', cparts = parts.slice(1).filter((x) => !/^(new zealand|nz|aotearoa)$/i.test(x)), city = cparts.length ? cparts[cparts.length - 1] : '';
   const g = (lab) => { const a = after(L, lab, ['doors', 'gig starts', 'entry', 'cover', 'share', 'gig information', 'when', 'where']); return a && a[0] ? a[0] : ''; };
   const doors = g('Doors open'), start = g('Gig starts'), entry = g('Entry');
+  /* the event's own blurb: the Gig information text, else the page description */
+  let desc = ''; { const gi = after(L, 'Gig information', ['tags', 'share', 'links', 'comments', 'when', 'where', 'doors', 'entry']); if (gi && gi.length) desc = gi.join(' ').replace(/\s+/g, ' ').trim(); if (!desc) { const od = /property="og:description"\s+content="([^"]*)"/i.exec(html) || /name="description"\s+content="([^"]*)"/i.exec(html); if (od) desc = od[1].replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').trim(); } if (desc.length > 600) desc = desc.slice(0, 597).replace(/\s+\S*$/, '') + '...'; if (/^(see|find) .*under the radar/i.test(desc) || desc.length < 25) desc = ''; }
   let price = g('Cover charge*') || g('Cover charge'); if (!price) { const f = L.find((x) => /^FREE!?$/i.test(x)); if (f) price = 'Free'; }
   /* Tags: on the real page each tag is often its own line (alternative / punk / S.H.E / Marichiweu ...), so read every line until the footer, not just the first. */
   const ti = L.findIndex((x) => /^Tags$/i.test(x)); let tags = [];
@@ -53,7 +55,7 @@ export const parseGig = (html, url) => {
   const links = linksOf(html).map((u) => [classify(u), u]).filter((x) => x[0]);
   const pick = (k) => { const f = links.find((x) => x[0] === k); return f ? f[1] : ''; };
   const idm = /\/gig\/(\d+)\//.exec(url || ''); 
-  return { id: idm ? idm[1] : '', title, date, venue, city, doors, start, entry, price, genres, acts, ticket: pick('ticket') || textTicket(L, html), ig: pick('ig'), fb: pick('fb'), spotify: pick('spotify'), bandcamp: pick('bandcamp'), apple: pick('apple'), web: pick('web'), youtube: pick('youtube'), poster: ((/property="og:image"\s+content="([^"]+)"/i.exec(html) || [])[1] || '').replace(/&amp;/g, '&'), page: url };
+  return { id: idm ? idm[1] : '', title, desc, date, venue, city, doors, start, entry, price, genres, acts, ticket: pick('ticket') || textTicket(L, html), ig: pick('ig'), fb: pick('fb'), spotify: pick('spotify'), bandcamp: pick('bandcamp'), apple: pick('apple'), web: pick('web'), youtube: pick('youtube'), poster: ((/property="og:image"\s+content="([^"]+)"/i.exec(html) || [])[1] || '').replace(/&amp;/g, '&'), page: url };
 };
 export const actFromTitle = (title) => String(title || '').split(/\s+[-–—]\s+|\s*:\s+|\s+\(/)[0].replace(/^["'‘’“”]|["'‘’“”]$/g, '').trim();
 export const norm = (s) => String(s || '').toLowerCase().replace(/&/g, 'and').replace(/^the\s+/, '').replace(/[^a-z0-9]+/g, '');

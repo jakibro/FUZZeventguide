@@ -87,7 +87,7 @@ for (const site of SITES) {
         if (dup) { rep.dropped.duplicate++; if (!dup.utr && e.url) { dup.utr = e.url; rep.linked++; linked++; } if (!dup.img && e.image && /^https:/.test(e.image)) dup.img = e.image; continue; }
         if (!vf.known) guide.venues[vf.key] = vf.v;
         const rec = { id: 'tx' + site.id.slice(0, 3) + norm(act).slice(0, 12) + np.date.replace(/-/g, '') + vf.key.slice(0, 6), date: np.date, venue: vf.key, act, with: e.performers.length > 1 ? 'w/ ' + e.performers.slice(1, 5).join(', ') : sb.with, kind, genre: '', time: np.time, start: np.time, utr: e.url, src: site.id };
-        if (e.free) rec.entry = 'free'; else if (e.price) rec.price = '$' + e.price; if (e.image && /^https:/.test(e.image)) rec.img = e.image;
+        { const en = String(e.name || '').replace(/\s+/g, ' ').trim(); if (en && norm(en) !== norm(act)) rec.ev = en; if (e.desc && e.desc.length >= 25) rec.desc = e.desc; if (e.performers.length > 1) rec.lineup = e.performers.slice(0, 12); } if (e.free) rec.entry = 'free'; else if (e.price) rec.price = '$' + e.price; if (e.image && /^https:/.test(e.image)) rec.img = e.image;
         guide.gigs.push(rec); rep.free = (rep.free || 0) + (e.free ? 1 : 0); rep.kept++; rep.kinds[kind]++; added++;
       }
     }

@@ -61,6 +61,7 @@ for (let p = 0; p < MAX_PAGES && seen < total; p++) {
     const vk = 'ef-' + (e.location && e.location.id ? e.location.id : slug(vname));
     guide.venues[vk] = { name: vname, street: String(e.address || e.location_summary || '').trim(), lat: +la.toFixed(6), lon: +lo.toFixed(6) };
     const rec = { id: 'ef' + e.id, date: m[1], venue: vk, act, with: sb.with, kind: isFest ? 'festival' : /\b(dj|club night|party)\b/i.test(e.name) ? 'dj' : 'band', genre: '', time: m[2], start: m[2], src: 'eventfinda' };
+    { const en = String(e.name || '').replace(/\s+/g, ' ').trim(); if (en && norm(en) !== norm(act)) rec.ev = en; const d = String(e.description || '').replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&#?\w+;/g, ' ').replace(/\s+/g, ' ').trim(); if (d.length >= 25) rec.desc = d.length > 600 ? d.slice(0, 597).replace(/\s+\S*$/, '') + '...' : d; }
     if (e.url) rec.utr = String(e.url); if (e.is_free) rec.entry = 'free'; const img = bestImg(e); if (img) rec.img = img;
     if (isFest && guide.gigs.some((g) => g.kind === 'festival' && norm(g.act) === norm(act) && g.venue === vk)) continue;
     guide.gigs.push(rec);
