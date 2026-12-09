@@ -56,6 +56,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;p
 <script src="guides/sociallinks2.js" onerror="void 0"></script>
 <script src="guides/artistlinks.js" onerror="void 0"></script>
 <script src="guides/spotifyimages.js" onerror="void 0"></script>
+<script src="backstage-manifesto.js"></script>
 <script>
 const REPO = 'jakibro/FUZZeventguide', BRANCH = 'main';
 (() => { const a = window.__FUZZ_SOC2 || {}, b = (window.__FUZZ_SOC = window.__FUZZ_SOC || {}); Object.keys(a).forEach((k) => { b[k] = { ...a[k], ...(b[k] || {}) }; }); })();
@@ -269,6 +270,32 @@ function renderOutreachMail(m) {
   $('#omd').onclick = () => { const csv = [['Email', 'Name', 'Source', 'Added'].map(csvCell).join(',')].concat(d.mail.map((x) => [x.email, x.name, x.src, x.at].map(csvCell).join(','))).join('\r\n'); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv' })); a.download = 'fuzz-email-list-' + today + '.csv'; document.body.appendChild(a); a.click(); a.remove(); };
   m.onclick = (e) => { const b = e.target.closest('button[data-i]'); if (!b) return; const o = vpGet(); o.mail.splice(+b.dataset.i, 1); vpSave(o); renderOutreachMail(m); };
 }
+const MN_KEY = 'fuzz_bs_mani';
+const mnGet = () => { try { const o = JSON.parse(localStorage.getItem(MN_KEY) || '{}'); return { done: o.done || {}, custom: o.custom || [], pe: o.pe || {} }; } catch (e) { return { done: {}, custom: [], pe: {} }; } };
+const mnSave = (o) => { try { localStorage.setItem(MN_KEY, JSON.stringify(o)); } catch (e) { toast('Could not save in this browser'); } };
+const mnId = (t, x) => t + '-' + String(x).slice(0, 40).toLowerCase().replace(/[^a-z0-9]+/g, '-');
+function renderManifesto(m) {
+  const M = window.MANI; if (!M) { m.innerHTML = '<div class="empty">The manifesto data did not load.</div>'; return; }
+  const sub = S.msub || 'next', o = mnGet();
+  const items = (t) => [...M.ITEMS.map(([tab, group, text, note]) => ({ id: mnId(tab, text), tab, group, text, note })), ...o.custom.map((c) => ({ ...c, custom: true }))].filter((i) => i.tab === t);
+  const nav = M.TABS.map((t) => { const its = items(t.id); return '<button class="b' + (sub === t.id ? ' go' : '') + '" data-ms="' + t.id + '">' + esc(t.name) + ' ' + its.filter((i) => o.done[i.id]).length + '/' + its.length + '</button>'; }).join('') + '<button class="b' + (sub === 'people' ? ' go' : '') + '" data-ms="people">Contacts</button>';
+  let body = '';
+  if (sub === 'people') {
+    const base = M.SEED.map((r, i) => ({ ...r, id: 'p' + i, contact: '', web: '', last: '', ...(o.pe['p' + i] || {}) })), extra = Object.keys(o.pe).filter((k) => o.pe[k] && o.pe[k]._c && !o.pe[k]._x).map((k) => ({ name: '', org: '', type: 'Added by me', country: '', status: 'Not contacted', priority: 'Medium', want: '', next: '', contact: '', web: '', last: '', notes: '', ...o.pe[k], id: k }));
+    const rows = [...base, ...extra].filter((p) => !p._x), ord = { High: 0, Medium: 1, Low: 2 }; rows.sort((a, b) => (ord[a.priority] ?? 1) - (ord[b.priority] ?? 1));
+    const sel = (f, list, v) => '<select data-f="' + f + '">' + list.map((x) => '<option' + (x === v ? ' selected' : '') + '>' + esc(x) + '</option>').join('') + '</select>';
+    body = '<p class="meta">Everyone you know and everyone you plan to reach. Venues, promoters and your email list are on the Outreach tab. Saved in this browser only.</p><form class="row" id="mpf"><input type="text" id="mpn" placeholder="Add a person or business" aria-label="Name"><button class="b go">Add</button></form><div class="card" style="overflow-x:auto"><table><tr><th>Name</th><th>Status</th><th>Priority</th><th>Website</th><th>Contact</th><th>Next step</th><th>Notes</th><th></th></tr>' + rows.map((p) => '<tr data-id="' + esc(p.id) + '"><td><b>' + esc(p.name) + '</b><div class="meta">' + esc([p.org, p.type, p.country].filter(Boolean).join(' · ')) + '</div><div class="meta">' + esc(p.want || '') + '</div></td><td>' + sel('status', M.STAT, p.status) + '</td><td>' + sel('priority', ['High', 'Medium', 'Low'], p.priority) + '</td><td><input type="text" data-f="web" value="' + esc(p.web || '') + '" placeholder="https://">' + openLink(p.web) + '</td><td><input type="text" data-f="contact" value="' + esc(p.contact || '') + '" placeholder="email or phone"></td><td><input type="text" data-f="next" value="' + esc(p.next || '') + '"></td><td><input type="text" data-f="notes" value="' + esc(p.notes || '') + '"></td><td><button class="b no" data-rm="1" aria-label="Remove">×</button></td></tr>').join('') + '</table></div>';
+  } else {
+    const T = M.TABS.find((t) => t.id === sub) || M.TABS[0], its = items(T.id); let g = '';
+    body = (T.note ? '<p class="meta">' + esc(T.note) + '</p>' : '') + its.map((i) => { const h = i.group !== g ? '<h3>' + esc(g = i.group) + '</h3>' : ''; return h + '<label class="card" style="display:flex;gap:10px;align-items:flex-start' + (o.done[i.id] ? ';opacity:.55' : '') + '"><input type="checkbox" data-d="' + esc(i.id) + '"' + (o.done[i.id] ? ' checked' : '') + ' style="margin-top:3px"><div style="flex:1;min-width:0"><b' + (o.done[i.id] ? ' style="text-decoration:line-through"' : '') + '>' + esc(i.text) + '</b>' + (i.note ? '<div class="meta">' + esc(i.note) + '</div>' : '') + '</div>' + (i.custom ? '<button class="b no" data-rc="' + esc(i.id) + '" aria-label="Remove">×</button>' : '') + '</label>'; }).join('') + '<form class="row" id="mcf"><input type="text" id="mct" placeholder="Add your own item to this tab" aria-label="New item"><button class="b go">Add</button></form>';
+  }
+  m.innerHTML = '<div class="row" id="msubs">' + nav + '</div>' + body;
+  $('#msubs').onclick = (e) => { const b = e.target.closest('button[data-ms]'); if (b) { S.msub = b.dataset.ms; renderManifesto(m); } };
+  m.onchange = (e) => { const t = e.target, o2 = mnGet(); if (t.dataset.d) { if (t.checked) o2.done[t.dataset.d] = 1; else delete o2.done[t.dataset.d]; mnSave(o2); renderManifesto(m); return; } const tr = t.closest('tr[data-id]'), f = t.dataset.f; if (tr && f) { const id = tr.dataset.id; o2.pe[id] = o2.pe[id] || {}; o2.pe[id][f] = t.value.trim(); mnSave(o2); if (f === 'web') renderManifesto(m); } };
+  m.onclick = (e) => { const t = e.target.closest('button[data-rm],button[data-rc],button[data-ms]'); if (!t || t.dataset.ms) return; const o2 = mnGet(); if (t.dataset.rm) { const id = t.closest('tr').dataset.id; o2.pe[id] = { ...(o2.pe[id] || {}), _x: 1 }; } else { o2.custom = o2.custom.filter((c) => c.id !== t.dataset.rc); delete o2.done[t.dataset.rc]; } mnSave(o2); renderManifesto(m); };
+  const mpf = $('#mpf'); if (mpf) mpf.onsubmit = (e) => { e.preventDefault(); const n = $('#mpn').value.trim(); if (!n) return; const o2 = mnGet(); o2.pe['pc' + Date.now().toString(36)] = { _c: 1, name: n, org: '', type: 'Added by me', country: '', status: 'Not contacted', priority: 'Medium', want: '', next: '', contact: '', web: '', last: '', notes: '' }; mnSave(o2); renderManifesto(m); };
+  const mcf = $('#mcf'); if (mcf) mcf.onsubmit = (e) => { e.preventDefault(); const v = $('#mct').value.trim(); if (!v) return; const o2 = mnGet(); o2.custom.push({ id: 'c' + Date.now().toString(36), tab: sub, group: 'My items', text: v, note: '' }); mnSave(o2); renderManifesto(m); };
+}
 function allTime() {
   const v = Object.values(S.ledger || {}); if (!v.length) return '<h3>All time</h3><div class="empty">The all-time count starts after the next scan.</div>';
   const u = v.filter((x) => x[1] === 'u').length, e = v.filter((x) => x[1] === 'e').length, past = v.filter((x) => x[2] && x[2] < today).length;
@@ -288,7 +315,7 @@ const otherRow = (v) => '<div class="row ar"><input type="text" class="oa" value
 const gk = (i) => { const g = S.gigs.find((x) => String(x.id) === String(i.id)) || {}; const ev = i.ev || g.ev || ''; const desc = i.desc || g.desc || ''; let others = (g.lineup && g.lineup.length ? g.lineup.filter((n) => String(n).toLowerCase() !== String(i.shows).toLowerCase()) : String(i.with || g.with || '').replace(/^w\/\s*/i, '').split(/\s*,\s*/)).map((x) => String(x).trim()).filter(Boolean); if (!others.length) others = ['']; return { ev, desc, others }; };
 function render() {
   const gp = gaps(), dp = dupes(), open = S.queue.filter((i) => !S.dec[i.id] && !S.done.has(i.id));
-  const tabs = [['review', 'Review', open.length], ['dupes', 'Duplicates', dp.length], ['gaps', 'Gaps', gp.noHero.length + gp.noLinks.length], ['stats', 'Stats'], ['greenroom', 'Greenroom'], ['outreach', 'Outreach'], ['activity', 'Activity'], ['setup', 'Setup']];
+  const tabs = [['review', 'Review', open.length], ['dupes', 'Duplicates', dp.length], ['gaps', 'Gaps', gp.noHero.length + gp.noLinks.length], ['stats', 'Stats'], ['greenroom', 'Greenroom'], ['outreach', 'Outreach'], ['manifesto', 'Manifesto'], ['activity', 'Activity'], ['setup', 'Setup']];
   $('#nav').innerHTML = tabs.map(([k, l, n]) => '<button data-t="' + k + '" class="' + (S.tab === k ? 'on' : '') + '">' + l + (n != null ? '<span class="n">' + n + '</span>' : '') + '</button>').join('');
   $('#nav').onclick = (e) => { const b = e.target.closest('button'); if (b) { S.tab = b.dataset.t; render(); } };
   const m = $('#main');
@@ -321,6 +348,8 @@ function render() {
     m.innerHTML = '<div class="stats">' + st('Gigs scraped automatically', S.gigs.length) + st('… from UnderTheRadar', S.gigs.filter((g) => /under|utr/i.test(g.src)).length) + st('… from Eventfinda', S.gigs.filter((g) => /eventfinda/i.test(g.src)).length) + st('Gigs uploaded by hand', 'not tracked yet') + st('Acts', gp.acts.length) + st('Audio previews', pc(gp.noPrev.length) + '%', pc(gp.noPrev.length)) + st('Genres', pc(gp.noGenre.length) + '%', pc(gp.noGenre.length)) + st('Artist photos', pc(gp.noHero.length) + '%', pc(gp.noHero.length)) + st('Facebook links', pc(gp.noFb.length) + '%', pc(gp.noFb.length)) + st('Instagram links', pc(gp.noIg.length) + '%', pc(gp.noIg.length)) + st('Apple Music links', pc(gp.noApple.length) + '%', pc(gp.noApple.length)) + st('Spotify links', pc(gp.noSpotify.length) + '%', pc(gp.noSpotify.length)) + st('Any of the four', pc(gp.noLinks.length) + '%', pc(gp.noLinks.length)) + st('Bandcamp links', gp.bc) + st('Gigs with a ticket link or free', Math.round((100 * withT) / (tix.length || 1)) + '%', Math.round((100 * withT) / (tix.length || 1))) + '</div>' + allTime() + '<p class="meta" style="margin-top:14px">Gigs uploaded by hand through the app\u2019s Submit a gig feature are saved only on the phone that submitted them, so they can\u2019t be counted here until submissions are sent to a shared place. Tap counts and visitors need analytics switched on too.</p>';
   } else if (S.tab === 'greenroom') {
     m.onclick = null; renderGreenroom(m);
+  } else if (S.tab === 'manifesto') {
+    m.onclick = null; renderManifesto(m);
   } else if (S.tab === 'outreach') {
     m.onclick = null; renderOutreach(m);
   } else if (S.tab === 'activity') {
