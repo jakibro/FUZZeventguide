@@ -26,6 +26,14 @@ export const linksOf = (html) => {
   const out = []; for (const m of seg.matchAll(/href="(https?:\/\/[^"]+)"/gi)) { const u = m[1].replace(/&amp;/g, '&'); if (!out.includes(u)) out.push(u); } return out;
 };
 const GENRES = new Set(['alternative', 'rock', 'pop', 'punk', 'metal', 'hardcore', 'indie', 'hip hop', 'hip-hop', 'electronic', 'dance', 'jazz', 'blues', 'folk', 'country', 'reggae', 'dub', 'ska', 'soul', 'funk', 'rnb', 'r&b', 'classical', 'experimental', 'ambient', 'techno', 'house', 'drum and bass', 'dnb', 'singer-songwriter', 'world', 'roots', 'covers', 'tribute', 'comedy', 'kids', 'festival', 'noise', 'psych', 'garage', 'goth', 'emo', 'shoegaze', 'lo-fi', 'acoustic', 'dj', 'electro', 'trance', 'latin', 'gospel', 'hard rock', 'heavy metal', 'death metal', 'black metal', 'post-punk', 'grunge']);
+/* UTR prints the ticket link as plain text ("Tickets: https://...") with no anchor, so look through the page text for a ticketing URL too */
+const textTicket = (L, html) => {
+  const cands = [];
+  for (const x of L) { if (/^tickets?\b|buy tickets|tickets?:/i.test(x)) for (const m of x.matchAll(/https?:\/\/[^\s"'<>)]+/g)) cands.push(m[0]); }
+  for (const m of String(html).matchAll(/https?:\/\/[^\s"'<>)]+/g)) cands.push(m[0]);
+  for (const u0 of cands) { const u = u0.replace(/&amp;/g, '&').replace(/[.,;]+$/, ''); if (TICKET_HOSTS.test(u) && !/undertheradar\.co\.nz(?!\/ticket)/i.test(u)) return u; }
+  return '';
+};
 export const parseGig = (html, url) => {
   const L = textLines(html);
   const t = /<title>([^<]*)<\/title>/i.exec(html); const og = /property="og:title"\s+content="([^"]*)"/i.exec(html);
@@ -45,7 +53,7 @@ export const parseGig = (html, url) => {
   const links = linksOf(html).map((u) => [classify(u), u]).filter((x) => x[0]);
   const pick = (k) => { const f = links.find((x) => x[0] === k); return f ? f[1] : ''; };
   const idm = /\/gig\/(\d+)\//.exec(url || ''); 
-  return { id: idm ? idm[1] : '', title, date, venue, city, doors, start, entry, price, genres, acts, ticket: pick('ticket'), ig: pick('ig'), fb: pick('fb'), spotify: pick('spotify'), bandcamp: pick('bandcamp'), apple: pick('apple'), web: pick('web'), youtube: pick('youtube'), poster: ((/property="og:image"\s+content="([^"]+)"/i.exec(html) || [])[1] || '').replace(/&amp;/g, '&'), page: url };
+  return { id: idm ? idm[1] : '', title, date, venue, city, doors, start, entry, price, genres, acts, ticket: pick('ticket') || textTicket(L, html), ig: pick('ig'), fb: pick('fb'), spotify: pick('spotify'), bandcamp: pick('bandcamp'), apple: pick('apple'), web: pick('web'), youtube: pick('youtube'), poster: ((/property="og:image"\s+content="([^"]+)"/i.exec(html) || [])[1] || '').replace(/&amp;/g, '&'), page: url };
 };
 export const actFromTitle = (title) => String(title || '').split(/\s+[-–—]\s+|\s*:\s+|\s+\(/)[0].replace(/^["'‘’“”]|["'‘’“”]$/g, '').trim();
 export const norm = (s) => String(s || '').toLowerCase().replace(/&/g, 'and').replace(/^the\s+/, '').replace(/[^a-z0-9]+/g, '');

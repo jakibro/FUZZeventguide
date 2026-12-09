@@ -1991,8 +1991,15 @@ function DirBtn({ v }) {
 function TicketBtn({ v, say, compact }) {
   const cls = `cta w-full ${compact ? "h-11 text-[15px]" : "h-[54px] text-[18px]"} rounded-full font-bold inline-flex items-center justify-center gap-2 no-underline`;
   if (v.osm) return /* @__PURE__ */ React.createElement("a", { className: cls, href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.name + " " + v.street + " " + cityName(v))}`, target: "_blank", rel: "noopener noreferrer" }, "Directions");
+  if (v.guide && !v.utr && v.entry !== "free" && v.url) return /* @__PURE__ */ React.createElement("a", { className: cls, href: v.url, target: "_blank", rel: "noopener noreferrer" }, "Tickets & info");
   if (v.guide && !v.utr) return /* @__PURE__ */ React.createElement("a", { className: cls, href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.name + " " + v.street + " " + cityName(v))}`, target: "_blank", rel: "noopener noreferrer" }, v.entry === "free" ? "Free entry \xB7 Directions" : "Directions");
-  if (v.utr) return /* @__PURE__ */ React.createElement("a", { className: cls, href: v.utr, target: "_blank", rel: "noopener noreferrer" }, "Buy Tickets");
+  if (v.utr) return /* @__PURE__ */ React.createElement("a", { className: cls, href: v.utr, target: "_blank", rel: "noopener noreferrer" }, (() => {
+    try {
+      return "Buy Tickets \xB7 " + new URL(v.utr).hostname.replace(/^www\./, "").split(".")[0];
+    } catch (e) {
+      return "Buy Tickets";
+    }
+  })());
   if (v.entry === "free" && !v.diy) return /* @__PURE__ */ React.createElement("a", { className: cls, href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.name + " " + v.street + " " + cityName(v))}`, target: "_blank", rel: "noopener noreferrer" }, "Free entry \xB7 Directions");
   if (v.diy) return /* @__PURE__ */ React.createElement("button", { type: "button", className: cls, onClick: () => say("The organiser shares the address") }, "Free \xB7 Ask for the address");
   return null;

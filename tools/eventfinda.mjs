@@ -61,7 +61,7 @@ for (let p = 0; p < MAX_PAGES && seen < total; p++) {
     const vk = 'ef-' + (e.location && e.location.id ? e.location.id : slug(vname));
     guide.venues[vk] = { name: vname, street: String(e.address || e.location_summary || '').trim(), lat: +la.toFixed(6), lon: +lo.toFixed(6) };
     const rec = { id: 'ef' + e.id, date: m[1], venue: vk, act, with: sb.with, kind: isFest ? 'festival' : /\b(dj|club night|party)\b/i.test(e.name) ? 'dj' : 'band', genre: '', time: m[2], start: m[2], src: 'eventfinda' };
-    if (e.is_free) rec.entry = 'free'; const img = bestImg(e); if (img) rec.img = img;
+    if (e.url) rec.utr = String(e.url); if (e.is_free) rec.entry = 'free'; const img = bestImg(e); if (img) rec.img = img;
     if (isFest && guide.gigs.some((g) => g.kind === 'festival' && norm(g.act) === norm(act) && g.venue === vk)) continue;
     guide.gigs.push(rec);
   }
