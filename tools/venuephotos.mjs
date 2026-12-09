@@ -11,7 +11,7 @@ const cache = readJSON('data/vphoto-cache.json', {});
 /* Stay inside Google's free monthly allowance (1,000 text searches and 1,000 photo fetches a month): we stop at 900 of each. */
 const month = new Date().toISOString().slice(0, 7);
 let budget = readJSON('data/vphoto-budget.json', {}); if (budget.month !== month) budget = { month, searches: 0, photos: 0 };
-const CAP = 900, PHOTOS_PER_VENUE = 3;
+const CAP = 900, PHOTOS_PER_VENUE = 2;
 let sharp = null; try { sharp = (await import('sharp')).default; } catch (e) { console.log('sharp not installed: taking the first photo Google lists'); }
 const MAX_NEW = +process.env.VP_MAX || 250, RETRY_DAYS = 14;
 
