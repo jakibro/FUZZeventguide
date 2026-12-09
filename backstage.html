@@ -28,6 +28,12 @@ a{color:#9ec5ff}
 .empty{color:var(--mut);padding:30px 0;text-align:center}
 .setup{border-color:var(--acc)}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#000;border:1px solid var(--line);padding:10px 16px;border-radius:10px;display:none;z-index:9}
+.al{background:none;border:0;color:#9ec5ff;font:inherit;cursor:pointer;padding:0;text-decoration:underline dotted}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;z-index:20;overflow-y:auto}
+.modal .box{background:var(--card);border:1px solid var(--line);border-radius:14px;max-width:560px;margin:30px auto;padding:14px}
+.modal img.h{width:100%;max-height:260px;object-fit:cover;border-radius:10px;display:block}
+.ok{color:var(--ok)}.bad{color:#ff8a8a}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mut);font-weight:600}
 .pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mut);margin-right:4px}
 </style></head>
 <body>
@@ -35,6 +41,7 @@ a{color:#9ec5ff}
 <nav id="nav"></nav>
 <main id="main"></main>
 <div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="box" id="mbox"></div></div>
 
 <script src="guides/previews.js" onerror="void 0"></script>
 <script src="guides/genres.js" onerror="void 0"></script>
@@ -100,6 +107,39 @@ function gaps() {
     bc: A.filter((g) => B[k(g)]).length
   };
 }
+const actBtn = (g) => '<button class="al" data-act="' + esc(String(g.act).toLowerCase()) + '">' + esc(g.act) + '</button>';
+function showAct(k) {
+  const gs = S.gigs.filter((g) => String(g.act).toLowerCase() === k); if (!gs.length) return;
+  const P = (window.__FUZZ_PREV || {})[k], G = (window.__FUZZ_GENRE || {})[k], B = (window.__FUZZ_BC || {})[k], SP = (window.FUZZ_SPIMG || {})[k], W = (window.__FUZZ_WIKI || {})[k], SO = (window.__FUZZ_SOC || {})[k] || {}, AL = (window.__FUZZ_ALINK || {})[k] || {};
+  const g0 = gs[0], hero = (W && W.i) || (SP && SP.i) || g0.img;
+  const lk = (l, u) => u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + l + '</a>' : '<span class="bad">no ' + l + '</span>';
+  const pv = Array.isArray(P) ? P[0] : P;
+  $('#mbox').innerHTML = (hero ? '<img class="h" src="' + esc(hero) + '" alt="">' + '<div class="meta">' + (W && W.i ? 'Wikimedia Commons, ' + esc(W.l) : SP && SP.i ? 'Spotify (replace before launch)' : 'scanned cover') + '</div>' : '<div class="card bad">No artist photo yet</div>') +
+    '<h2 style="margin:8px 0 2px">' + esc(g0.act) + '</h2><div class="meta">Genre: ' + (esc(G || g0.genre) || '<span class="bad">none</span>') + '</div>' +
+    '<div class="row" style="margin-top:6px">' + lk('Spotify', g0.spotify || AL.spotify || SO.spotify || (SP && SP.u)) + lk('Apple Music', g0.apple || AL.apple || SO.apple) + lk('Instagram', g0.ig || SO.ig) + lk('Facebook', g0.fb || SO.fb) + lk('Bandcamp', B) + lk('Wikipedia', W && W.p) + '</div>' +
+    '<div class="meta" style="margin-top:6px">Audio preview: ' + (pv && pv.u ? '<span class="ok">yes</span> <audio controls preload="none" src="' + esc(pv.u) + '" style="width:100%;height:34px;margin-top:4px"></audio>' : '<span class="bad">none</span>') + '</div>' +
+    (W && W.x ? '<p class="meta">' + esc(W.x) + '</p>' : '') +
+    '<h3 style="margin:12px 0 4px">Gigs (' + gs.length + ')</h3><table>' + gs.map((g) => '<tr><td>' + esc(g.date) + '</td><td>' + esc(g.vname) + '</td><td>' + (g.utr ? '<a href="' + esc(g.utr) + '" target="_blank" rel="noopener">tickets</a>' : g.entry === 'free' ? 'free' : '<span class="bad">no ticket link</span>') + '</td><td>' + (g.url ? '<a href="' + esc(g.url) + '" target="_blank" rel="noopener">page</a>' : '') + '</td></tr>').join('') + '</table>' +
+    '<div class="row"><button class="b" id="mx">Close</button></div>';
+  $('#modal').style.display = 'block'; $('#mx').onclick = closeAct;
+}
+const closeAct = () => { $('#modal').style.display = 'none'; const a = document.querySelector('#mbox audio'); if (a) a.pause(); };
+document.addEventListener('click', (e) => { const b = e.target.closest('.al'); if (b) showAct(b.dataset.act); else if (e.target.id === 'modal') closeAct(); });
+const ago = (t) => { const m = Math.round((Date.now() - new Date(t)) / 6e4); return m < 90 ? m + ' min ago' : m < 2880 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' days ago'; };
+const LAB = { gigs_utr: 'UTR gigs', gigs_eventfinda: 'Eventfinda gigs', with_ticket_link: 'gigs with a ticket link', previews: 'audio previews', genres: 'genres', bandcamp: 'Bandcamp links', social_links: 'social links', artist_links: 'Apple/Spotify links', spotify_photos: 'Spotify photos', wikipedia: 'Wikipedia pages', venue_photos: 'venue photos' };
+async function renderActivity(m) {
+  m.innerHTML = '<div class="empty">Loading…</div>';
+  const [log, runs] = await Promise.all([getJSON('data/activity-log.json'), fetch('https://api.github.com/repos/' + REPO + '/actions/runs?per_page=60').then((r) => r.ok ? r.json() : null).catch(() => null)]);
+  const L = log || [], now = L.length ? L[L.length - 1].c : null;
+  let h = '<h3>Right now</h3>' + (now ? '<div class="stats">' + Object.keys(LAB).map((k) => '<div class="stat"><div class="v">' + (now[k] || 0) + '</div><div class="l">' + LAB[k] + '</div></div>').join('') + '</div>' : '<p class="meta">Totals appear after the next action finishes (each action now records a snapshot).</p>');
+  h += '<h3>What each action changed</h3>';
+  const rows = L.map((e, i) => { const prev = i ? L[i - 1].c : null; const d = Object.keys(LAB).filter((k) => prev && (e.c[k] || 0) !== (prev[k] || 0)).map((k) => { const x = (e.c[k] || 0) - (prev[k] || 0); return '<span class="' + (x > 0 ? 'ok' : 'bad') + '">' + (x > 0 ? '+' : '') + x + ' ' + LAB[k] + '</span>'; }); return '<tr><td>' + ago(e.at) + '</td><td>' + esc(e.name) + '</td><td>' + (prev ? (d.join(', ') || 'no change') : 'first snapshot') + '</td></tr>'; }).reverse();
+  h += rows.length ? '<div class="card"><table>' + rows.slice(0, 40).join('') + '</table></div>' : '<div class="empty">Nothing recorded yet.</div>';
+  h += '<h3>Recent runs</h3>';
+  const R = runs && runs.workflow_runs ? runs.workflow_runs.filter((r) => !/pages build/i.test(r.name)).slice(0, 25) : null;
+  h += R ? '<div class="card"><table>' + R.map((r) => { const dur = r.status === 'completed' ? Math.round((new Date(r.updated_at) - new Date(r.run_started_at)) / 60000) + ' min' : r.status.replace('_', ' '); const cls = r.conclusion === 'success' ? 'ok' : r.conclusion === 'failure' ? 'bad' : ''; return '<tr><td>' + ago(r.run_started_at) + '</td><td><a href="' + esc(r.html_url) + '" target="_blank" rel="noopener">' + esc(r.name) + '</a></td><td class="' + cls + '">' + esc(r.conclusion || r.status) + '</td><td>' + dur + '</td><td>' + (r.event === 'schedule' ? 'scheduled' : r.event === 'workflow_run' ? 'after another run' : 'by hand') + '</td></tr>'; }).join('') + '</table></div>' : '<div class="empty">Could not reach GitHub (too many requests, try again in a few minutes).</div>';
+  m.innerHTML = h;
+}
 const gigLink = (g) => g.url ? '<a href="' + esc(g.url) + '" target="_blank" rel="noopener">gig page</a>' : '';
 const dupes = () => {
   const by = new Map(); S.gigs.filter((g) => g.kind !== 'festival').forEach((g) => { const k = g.date + '|' + nk(g.act); if (!k.endsWith('|')) (by.get(k) || by.set(k, []).get(k)).push(g); });
@@ -107,7 +147,7 @@ const dupes = () => {
 };
 function render() {
   const gp = gaps(), dp = dupes(), open = S.queue.filter((i) => !S.dec[i.id] && !S.done.has(i.id));
-  const tabs = [['review', 'Review', open.length], ['dupes', 'Duplicates', dp.length], ['gaps', 'Gaps', gp.noHero.length + gp.noLinks.length], ['stats', 'Stats'], ['setup', 'Setup']];
+  const tabs = [['review', 'Review', open.length], ['dupes', 'Duplicates', dp.length], ['gaps', 'Gaps', gp.noHero.length + gp.noLinks.length], ['stats', 'Stats'], ['activity', 'Activity'], ['setup', 'Setup']];
   $('#nav').innerHTML = tabs.map(([k, l, n]) => '<button data-t="' + k + '" class="' + (S.tab === k ? 'on' : '') + '">' + l + (n != null ? '<span class="n">' + n + '</span>' : '') + '</button>').join('');
   $('#nav').onclick = (e) => { const b = e.target.closest('button'); if (b) { S.tab = b.dataset.t; render(); } };
   const m = $('#main');
@@ -126,13 +166,15 @@ function render() {
     m.onclick = null; m.innerHTML = dp.length ? '<p class="meta">Same act, same night, different venue. Probably one gig listed twice.</p>' + dp.map((a) => '<div class="card"><h3>' + esc(a[0].act) + ' · ' + esc(a[0].date) + '</h3>' + a.map((g) => '<div class="meta">' + esc(g.vname) + ' <span class="pill">' + esc(g.src) + '</span> ' + gigLink(g) + '</div>').join('') + '</div>').join('') : '<div class="empty">No possible duplicates.</div>';
   } else if (S.tab === 'gaps') {
     m.onclick = null;
-    const sec = (t, arr, n) => '<h3>' + t + ' <span class="meta">(' + arr.length + ')</span></h3>' + (arr.length ? '<div class="card">' + arr.slice(0, n || 60).map((g) => esc(g.act)).join(' · ') + (arr.length > (n || 60) ? ' …' : '') + '</div>' : '<div class="empty">None</div>');
-    m.innerHTML = sec('Acts with no artist photo', gp.noHero) + sec('Acts with no social links at all', gp.noLinks) + sec('Acts with no genre', gp.noGenre) + sec('Acts with no audio preview', gp.noPrev, 40) + '<h3>Paid gigs with no ticket link <span class="meta">(' + gp.noTix.length + ')</span></h3>' + (gp.noTix.length ? '<div class="card">' + gp.noTix.slice(0, 40).map((g) => esc(g.act) + ' <span class="meta">' + esc(g.date) + '</span>').join(' · ') + '</div>' : '<div class="empty">None</div>');
+    const sec = (t, arr, n) => '<h3>' + t + ' <span class="meta">(' + arr.length + ')</span></h3>' + (arr.length ? '<div class="card">' + arr.slice(0, n || 60).map((g) => actBtn(g)).join(' · ') + (arr.length > (n || 60) ? ' …' : '') + '</div>' : '<div class="empty">None</div>');
+    m.innerHTML = sec('Acts with no artist photo', gp.noHero) + sec('Acts with no social links at all', gp.noLinks) + sec('Acts with no genre', gp.noGenre) + sec('Acts with no audio preview', gp.noPrev, 40) + '<h3>Paid gigs with no ticket link <span class="meta">(' + gp.noTix.length + ')</span></h3>' + (gp.noTix.length ? '<div class="card">' + gp.noTix.slice(0, 40).map((g) => actBtn(g) + ' <span class="meta">' + esc(g.date) + '</span>').join(' · ') + '</div>' : '<div class="empty">None</div>');
   } else if (S.tab === 'stats') {
     m.onclick = null; const n = gp.acts.length || 1, pc = (x) => Math.round((100 * (n - x)) / n);
     const st = (l, v, p) => '<div class="stat"><div class="v">' + v + '</div><div class="l">' + l + '</div>' + (p != null ? '<div class="bar"><i style="width:' + p + '%"></i></div>' : '') + '</div>';
     const tix = S.gigs.filter((g) => g.kind !== 'other'), withT = tix.filter((g) => g.utr || g.entry === 'free').length;
     m.innerHTML = '<div class="stats">' + st('Upcoming gigs', S.gigs.length) + st('Acts', gp.acts.length) + st('Audio previews', pc(gp.noPrev.length) + '%', pc(gp.noPrev.length)) + st('Genres', pc(gp.noGenre.length) + '%', pc(gp.noGenre.length)) + st('Artist photos', pc(gp.noHero.length) + '%', pc(gp.noHero.length)) + st('Any social link', pc(gp.noLinks.length) + '%', pc(gp.noLinks.length)) + st('Bandcamp links', gp.bc) + st('Gigs with a ticket link or free', Math.round((100 * withT) / (tix.length || 1)) + '%', Math.round((100 * withT) / (tix.length || 1))) + '</div><p class="meta" style="margin-top:14px">Tap counts and visitors will show here once analytics is switched on.</p>';
+  } else if (S.tab === 'activity') {
+    m.onclick = null; renderActivity(m);
   } else {
     m.onclick = null; m.innerHTML = '<div class="card setup"><h3>GitHub token</h3><p class="meta">Needed only to save review decisions. Create a fine-grained token at GitHub, Settings, Developer settings, Fine-grained tokens. Repository access: only <b>' + REPO + '</b>. Permission: <b>Contents: Read and write</b>. Paste it here. It stays in this browser only.</p><div class="row"><input type="password" id="tk" placeholder="github_pat_…" value="' + esc(tok) + '" autocomplete="off"><button class="b go" id="sv">Save</button><button class="b" id="cl">Remove</button></div></div>';
     $('#sv').onclick = () => { tok = $('#tk').value.trim(); try { localStorage.setItem('fuzz_bs_token', tok); } catch (e) {} toast('Token saved in this browser'); };

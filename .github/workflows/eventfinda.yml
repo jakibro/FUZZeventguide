@@ -23,7 +23,8 @@ jobs:
         run: |
           git config user.name "FUZZ scanner"
           git config user.email "actions@users.noreply.github.com"
-          git add guides/eventfinda.js
+          node tools/snapshot.mjs "Eventfinda scan" || true
+          git add guides/eventfinda.js data/activity-log.json
           git diff --cached --quiet && exit 0
           git commit -m "Eventfinda scan"
           for i in 1 2 3 4; do git pull --rebase -X theirs origin main && git push && exit 0; sleep 5; done

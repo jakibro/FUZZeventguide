@@ -21,7 +21,8 @@ jobs:
         run: |
           git config user.name "FUZZ scanner"
           git config user.email "actions@users.noreply.github.com"
-          git add guides/wikimedia.js data/wiki-cache.json
+          node tools/snapshot.mjs "Wikipedia and Commons" || true
+          git add guides/wikimedia.js data/wiki-cache.json data/activity-log.json
           git diff --cached --quiet && exit 0
           git commit -m "Wikipedia and Commons photos"
           for i in 1 2 3 4; do git pull --rebase -X theirs origin main && git push && exit 0; sleep 5; done

@@ -36,6 +36,7 @@ jobs:
         run: |
           git config user.name "FUZZ scanner"
           git config user.email "actions@users.noreply.github.com"
+          node tools/snapshot.mjs "Previews, Bandcamp, genres, links" || true
           git add -A guides data
           git diff --cached --quiet && exit 0
           git commit -m "Apple Music previews"

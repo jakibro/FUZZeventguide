@@ -30,6 +30,7 @@ jobs:
         run: |
           git config user.name "FUZZ scanner"
           git config user.email "actions@users.noreply.github.com"
+          node tools/snapshot.mjs "UTR gig scan" || true
           git add guides/auto.js data
           git diff --cached --quiet && exit 0
           git commit -m "Nightly gig scan"
