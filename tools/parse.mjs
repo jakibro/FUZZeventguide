@@ -57,7 +57,7 @@ export const parseGig = (html, url) => {
   const idm = /\/gig\/(\d+)\//.exec(url || ''); 
   return { id: idm ? idm[1] : '', title, desc, date, venue, city, doors, start, entry, price, genres, acts, ticket: pick('ticket') || textTicket(L, html), ig: pick('ig'), fb: pick('fb'), spotify: pick('spotify'), bandcamp: pick('bandcamp'), apple: pick('apple'), web: pick('web'), youtube: pick('youtube'), poster: ((/property="og:image"\s+content="([^"]+)"/i.exec(html) || [])[1] || '').replace(/&amp;/g, '&'), page: url };
 };
-export const actFromTitle = (title) => String(title || '').split(/\s+[-–—]\s+|\s*:\s+|\s+\(/)[0].replace(/^["'‘’“”]|["'‘’“”]$/g, '').trim();
+export const actFromTitle = (title) => String(title || '').split(/\s+[-–—]\s+|\s*:\s+|\s+\(/)[0].replace(/^["'‘’“”]|["'‘’“”]$/g, '').replace(/\s*[(\[]?\s*(?:(?:live\s+)?dj\s*sets?|club\s+set|extended\s+set)\s*[)\]]?\s*$/i, '').trim();
 export const norm = (s) => String(s || '').toLowerCase().replace(/&/g, 'and').replace(/^the\s+/, '').replace(/[^a-z0-9]+/g, '');
 
 /* A listing title often names several bands ("Alien Eye with Crying Practice"). The act is the headliner and the rest go in "with".
