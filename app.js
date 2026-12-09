@@ -1459,13 +1459,45 @@ const isTicketUrl = (u) => {
     return false;
   }
 };
-const SEED = (FEST ? [...CUBA] : [SAMPLE_RAW[0], ...REAL, ...GUIDE, ...GUIDE2, ...GUIDE3, ...GUIDE4, ...GUIDE5, ...GUIDE6, ...EVENTS, EA_GIG, ...OSM_VENUES, ...KEBAB_SHOPS, ...DUN_GIGS, ...DUN_BARS, ...AK_BARS, ...AK_GIGS]).map((v) => BIOS[v.id] && !v.blurb ? { ...v, blurb: BIOS[v.id] } : v).map((v) => MAP.pos[v.id] ? { ...v, x: MAP.pos[v.id][0], y: MAP.pos[v.id][1] } : v).map((v) => REEL_FOR[v.id] != null ? { ...v, reel: REELS[REEL_FOR[v.id]] } : v).map((v) => REELS_BY[v.id] ? { ...v, reels: REELS_BY[v.id].map((n) => REELS[n]) } : v).map((v) => FEST && v.id.startsWith("g-cd-") && REAL_ACTS[actKey(v.act)] && REAL_ACTS[actKey(v.act)].genre ? { ...v, genre: REAL_ACTS[actKey(v.act)].genre } : v).map((v) => {
+const SEED0 = (FEST ? [...CUBA] : [SAMPLE_RAW[0], ...REAL, ...GUIDE, ...GUIDE2, ...GUIDE3, ...GUIDE4, ...GUIDE5, ...GUIDE6, ...EVENTS, EA_GIG, ...OSM_VENUES, ...KEBAB_SHOPS, ...DUN_GIGS, ...DUN_BARS, ...AK_BARS, ...AK_GIGS]).map((v) => BIOS[v.id] && !v.blurb ? { ...v, blurb: BIOS[v.id] } : v).map((v) => MAP.pos[v.id] ? { ...v, x: MAP.pos[v.id][0], y: MAP.pos[v.id][1] } : v).map((v) => REEL_FOR[v.id] != null ? { ...v, reel: REELS[REEL_FOR[v.id]] } : v).map((v) => REELS_BY[v.id] ? { ...v, reels: REELS_BY[v.id].map((n) => REELS[n]) } : v).map((v) => FEST && v.id.startsWith("g-cd-") && REAL_ACTS[actKey(v.act)] && REAL_ACTS[actKey(v.act)].genre ? { ...v, genre: REAL_ACTS[actKey(v.act)].genre } : v).map((v) => {
   if (!v.utr && !v.url) return v;
   const r = { ...v };
   if (r.utr && !isTicketUrl(r.utr)) delete r.utr;
   if (r.url && !isTicketUrl(r.url)) delete r.url;
   return r;
 });
+const dedupeGigs = (list) => {
+  const vn = (n) => String(n || "").toLowerCase().replace(/&/g, "and").replace(/\b(the|eatery|bar|cafe|caf\u00e9|hotel|tavern|pub|club|restaurant|and)\b/g, "").replace(/[^a-z0-9]/g, "");
+  const score = (g) => (g.utr || g.url ? 4 : 0) + (g.time && g.time !== "Evening" ? 2 : 0) + (g.start && g.start !== "Time not listed" ? 2 : 0) + (g.img || g.cover ? 1 : 0) + (g.blurb ? 1 : 0) + (g.genre ? 1 : 0);
+  const byKey = /* @__PURE__ */ new Map(), drop = /* @__PURE__ */ new Set();
+  list.forEach((g, i) => {
+    if (!g || !g.guide || !g.act || !g.date) return;
+    const k = g.date + "|" + actKey(g.act);
+    if (!actKey(g.act)) return;
+    const arr = byKey.get(k) || [];
+    for (const j of arr) {
+      const o = list[j], a = vn(g.name), b = vn(o.name);
+      const near = g.x != null && o.x != null && Math.hypot(g.x - o.x, g.y - o.y) < 250;
+      const sameName = a.length >= 4 && b.length >= 4 && (a.includes(b) || b.includes(a));
+      if (near || sameName) {
+        if (score(g) > score(o)) {
+          drop.add(j);
+        } else {
+          drop.add(i);
+        }
+        break;
+      }
+    }
+    arr.push(i);
+    byKey.set(k, arr);
+  });
+  try {
+    window.__FUZZ_DUPES = [...drop].map((i) => list[i].date + " " + list[i].act + " @ " + list[i].name);
+  } catch (e) {
+  }
+  return drop.size ? list.filter((_, i) => !drop.has(i)) : list;
+};
+const SEED = dedupeGigs(SEED0);
 const TASTES = [
   { id: "indie", label: "Indie & Alt-Rock" },
   { id: "punk", label: "Punk & Hardcore" },
