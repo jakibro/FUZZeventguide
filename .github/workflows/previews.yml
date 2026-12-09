@@ -12,7 +12,7 @@ concurrency: { group: previews, cancel-in-progress: false }
 jobs:
   previews:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -25,12 +25,18 @@ jobs:
       - name: Find Bandcamp pages (MusicBrainz, exact name match only)
         continue-on-error: true
         run: node tools/bandcamp.mjs
+      - name: Find genres (Apple Music, plus Spotify while it is a prototype)
+        continue-on-error: true
+        env:
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+        run: node tools/genres.mjs
       - name: Save results
         if: always()
         run: |
           git config user.name "FUZZ scanner"
           git config user.email "actions@users.noreply.github.com"
-          git add guides/previews.js data/preview-cache.json guides/billfixes.js guides/bandcamp.js data/bandcamp-cache.json data/bill-cache.json data/bill-fixes.json
+          git add guides/previews.js data/preview-cache.json guides/billfixes.js guides/bandcamp.js data/bandcamp-cache.json guides/genres.js data/genre-cache.json data/bill-cache.json data/bill-fixes.json
           git diff --cached --quiet && exit 0
           git commit -m "Apple Music previews"
           for i in 1 2 3 4; do git pull --rebase -X theirs origin main && git push && exit 0; sleep 5; done

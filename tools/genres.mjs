@@ -1,0 +1,75 @@
+/* Genres for acts whose gig listing has none. Sources (exact artist-name match only, never a guess):
+   1. Apple Music / iTunes Search (primaryGenreName), free, same polite pace as the previews job.
+   2. Spotify artist genres, only when SPOTIFY_CLIENT_ID / SPOTIFY_CLIENT_SECRET are set (prototype only: Spotify bans commercial use).
+   Output: guides/genres.js (window.__FUZZ_GENRE = { "act lowercase": "Rock · Indie" }) and data/genre-cache.json. */
+import fs from 'node:fs';
+const UA = 'FUZZ-prototype/1.0 (https://jakibro.github.io/FUZZeventguide/)';
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const readJSON = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { return d; } };
+const pnorm = (x) => String(x || '').toLowerCase().replace(/&/g, 'and').replace(/^the\s+/, '').replace(/[^a-z0-9]+/g, '');
+const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Pacific/Auckland' });
+const MAX = +process.env.GENRE_MAX || 400, HIT_DAYS = 90, MISS_DAYS = 21;
+const cache = readJSON('data/genre-cache.json', {});
+const BF = readJSON('data/bill-fixes.json', {});
+const acts = new Map(); /* lowercase act -> soonest date, only acts with no genre of their own */
+const GENERIC = /^(live music|live show|dj|djs|dj night|dj set|club night|gig|music|band|bands|live)$/i;
+const add = (name, date, genre) => { if (BF[name] && BF[name].a) name = BF[name].a; const k = String(name || '').trim().toLowerCase(); if (k.length < 2 || k.length > 80 || /^(tba|tbc)$/.test(k)) return; if (genre && !GENERIC.test(String(genre).trim())) return; const d = date || '9999'; if (!acts.has(k) || acts.get(k) > d) acts.set(k, d); };
+for (const f of ['guides/auto.js', 'guides/eventfinda.js']) {
+  try { const s = fs.readFileSync(f, 'utf8'); for (const gd of JSON.parse(s.slice(s.indexOf('.concat(') + 8, s.lastIndexOf(')'))))
+    for (const g of gd.gigs || []) if (g.kind !== 'festival' && g.kind !== 'other' && (!g.date || g.date >= today)) add(g.act, g.date, g.genre); } catch (e) { /* missing file */ }
+}
+console.log('acts without a genre:', acts.size);
+
+const MAP = { 'singer/songwriter': 'Singer-songwriter', 'hip-hop/rap': 'Hip hop', 'r&b/soul': 'Soul/Funk', 'alternative': 'Alternative', 'electronic': 'Electronic', 'dance': 'Electronic · Dance', 'country': 'Country/Folk', 'folk': 'Country/Folk', 'metal': 'Metal', 'reggae': 'Reggae/Dub', 'punk': 'Punk/Hardcore', 'indie rock': 'Alternative · Indie', 'indie pop': 'Pop · Indie', 'k-pop': 'Pop', 'christian & gospel': 'Gospel', 'children\'s music': '', 'soundtrack': '', 'holiday': '' };
+const tidy = (g) => { const k = String(g || '').trim().toLowerCase(); if (!k) return ''; if (k in MAP) return MAP[k]; return k.replace(/\b\w/g, (c) => c.toUpperCase()); };
+
+async function itunes(act) {
+  const r = await fetch('https://itunes.apple.com/search?media=music&entity=musicArtist&attribute=artistTerm&limit=10&country=NZ&term=' + encodeURIComponent(act), { headers: { 'User-Agent': UA } });
+  if (r.status === 403 || r.status === 429) throw new Error('Apple said slow down (HTTP ' + r.status + ')');
+  if (!r.ok) return undefined;
+  const m = ((await r.json()).results || []).find((x) => pnorm(x.artistName) === pnorm(act) && x.primaryGenreName);
+  return m ? tidy(m.primaryGenreName) : null;
+}
+let tok = null, tokAt = 0;
+async function spToken() {
+  if (!process.env.SPOTIFY_CLIENT_ID || !process.env.SPOTIFY_CLIENT_SECRET) return null;
+  if (tok && Date.now() - tokAt < 3000e3) return tok;
+  const r = await fetch('https://accounts.spotify.com/api/token', { method: 'POST', headers: { Authorization: 'Basic ' + Buffer.from(process.env.SPOTIFY_CLIENT_ID + ':' + process.env.SPOTIFY_CLIENT_SECRET).toString('base64'), 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'grant_type=client_credentials' });
+  if (!r.ok) return null; tok = (await r.json()).access_token; tokAt = Date.now(); return tok;
+}
+async function spotify(act) {
+  const t = await spToken(); if (!t) return null;
+  const r = await fetch('https://api.spotify.com/v1/search?type=artist&limit=10&q=' + encodeURIComponent('artist:"' + act + '"'), { headers: { Authorization: 'Bearer ' + t } });
+  if (r.status === 429) throw new Error('Spotify said slow down');
+  if (!r.ok) return null;
+  const hits = ((await r.json()).artists || {}).items || []; const ex = hits.filter((x) => pnorm(x.name) === pnorm(act));
+  if (ex.length !== 1) return null; /* two artists with that exact name: do not guess */
+  return (ex[0].genres || []).slice(0, 2).map(tidy).filter(Boolean);
+}
+async function find(act) {
+  const a = await itunes(act); if (a === undefined) return undefined;
+  await sleep(3300);
+  const sp = (await spotify(act).catch((e) => { if (/slow down/.test(e.message)) throw e; return null; })) || [];
+  const all = [...new Set([a, ...sp].filter(Boolean).flatMap((g) => g.split(' · ')))].slice(0, 3);
+  return all.length ? all.join(' · ') : null;
+}
+
+const due = [...acts.entries()].sort((a, b) => a[1].localeCompare(b[1])).map(([k]) => k).filter((k) => {
+  const c = cache[pnorm(k)]; if (!c) return true; const age = (Date.now() - c.at) / 864e5; return age > (c.g ? HIT_DAYS : MISS_DAYS);
+});
+console.log('to look up this run:', Math.min(due.length, MAX), 'of', due.length, 'due');
+function writeAll() {
+  fs.mkdirSync('data', { recursive: true }); fs.mkdirSync('guides', { recursive: true });
+  fs.writeFileSync('data/genre-cache.json', JSON.stringify(cache));
+  const out = {}; for (const k of acts.keys()) { const c = cache[pnorm(k)]; if (c && c.g) out[k] = c.g; }
+  fs.writeFileSync('guides/genres.js', '/* Written by tools/genres.mjs. Genres from Apple Music (and Spotify in the prototype), exact artist name only. */\nwindow.__FUZZ_GENRE = Object.assign(window.__FUZZ_GENRE || {}, ' + JSON.stringify(out) + ');\n');
+  return Object.keys(out).length;
+}
+let n = 0, hit = 0;
+for (const k of due) {
+  if (n >= MAX) break; n++; await sleep(3300);
+  try { const g = await find(k); if (g === undefined) continue; cache[pnorm(k)] = { g, at: Date.now() }; if (g) hit++; }
+  catch (e) { console.log('stopping:', e.message); break; }
+  if (n % 50 === 0) writeAll();
+}
+console.log('genres: looked up', n, 'new', hit, 'acts with a genre', writeAll(), 'of', acts.size);
