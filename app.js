@@ -3004,7 +3004,7 @@ const vecStyle = () => {
       { id: "park", type: "fill", source: SRC, "source-layer": "park", paint: { "fill-color": GREEN_COL } },
       { id: "water", type: "fill", source: SRC, "source-layer": "water", paint: { "fill-color": "#000000" } },
       /* one crisp white coast line, no glow */
-      { id: "coast", type: "line", source: SRC, "source-layer": "water", layout: { "line-join": "round" }, paint: { "line-color": "#FFFFFF", "line-width": ["interpolate", ["linear"], ["zoom"], 4, 2, 12, 3, 17, 3.4] } },
+      { id: "coast", type: "line", source: SRC, "source-layer": "water", layout: { "line-join": "round" }, paint: { "line-color": "#FFFFFF", "line-width": ["interpolate", ["linear"], ["zoom"], 4, 1.2, 12, 1.8, 17, 2.04] } },
       { id: "river", type: "line", source: SRC, "source-layer": "waterway", minzoom: 6.5, paint: { "line-color": "#0B1830", "line-opacity": fade(8), "line-width": ["interpolate", ["linear"], ["zoom"], 8, 0.5, 16, 3.5] } },
       { id: "aero", type: "fill", source: SRC, "source-layer": "aeroway", minzoom: 9, filter: ["==", ["geometry-type"], "Polygon"], paint: { "fill-color": "#22222A" } },
       { id: "runway", type: "line", source: SRC, "source-layer": "aeroway", minzoom: 9, filter: ["==", ["geometry-type"], "LineString"], paint: { "line-color": "#B8BCC8", "line-width": ["interpolate", ["linear"], ["zoom"], 9, 1, 16, 14] } },
