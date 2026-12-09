@@ -82,7 +82,7 @@ for (const site of SITES) {
         const kind = isFest ? 'festival' : musicish && !notMus ? (isDj ? 'dj' : 'band') : 'other';
         const act0 = kind === 'other' || kind === 'festival' ? String(e.name || '').replace(/\s+/g, ' ').trim() : cleanAct((e.performers[0] || actFromTitle(e.name) || e.name || '').replace(/\s+/g, ' ').trim()); if (!act0 || act0.length > 80) { rep.dropped.noName++; continue; }
         const sb = kind === 'other' || kind === 'festival' ? { act: act0, with: '' } : splitBill(act0), act = sb.act;
-        const vf = await venueFor(e); if (!vf) { rep.dropped.noVenue++; if (!e.venue) rep.dropped.noVenueName = (rep.dropped.noVenueName || 0) + 1; else { rep.dropped.geocodeFail = (rep.dropped.geocodeFail || 0) + 1; (rep.failedVenues = rep.failedVenues || []).length < 25 && rep.failedVenues.push(e.venue + ' | ' + (e.city || '')); } continue; }
+        const vf = await venueFor(e); if (!vf) { rep.dropped.noVenue++; if (!e.venue) rep.dropped.noVenueName = (rep.dropped.noVenueName || 0) + 1; else { rep.dropped.geocodeFail = (rep.dropped.geocodeFail || 0) + 1; { const fv = (rep.failedVenues = rep.failedVenues || {}), fk = e.venue + ' | ' + (e.city || '') + ' | ' + (e.region || e.state || e.country || ''); fv[fk] = (fv[fk] || 0) + 1; } } continue; }
         const dup = guide.gigs.find((g) => g.date === np.date && g.venue === vf.key && (norm(g.act).includes(norm(act)) || norm(act).includes(norm(g.act))));
         if (dup) { rep.dropped.duplicate++; if (!dup.utr && e.url) { dup.utr = e.url; rep.linked++; linked++; } if (!dup.img && e.image && /^https:/.test(e.image)) dup.img = e.image; continue; }
         if (!vf.known) guide.venues[vf.key] = vf.v;
