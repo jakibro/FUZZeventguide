@@ -15,13 +15,15 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - name: Find venue websites and the emails printed on them
+        env:
+          GOOGLE_PLACES_KEY: ${{ secrets.GOOGLE_PLACES_KEY }}
         run: node tools/venuesites.mjs
       - name: Save results
         if: always()
         run: |
           git config user.name "FUZZ scanner"
           git config user.email "actions@users.noreply.github.com"
-          git add data/venue-sites.json
+          git add data/venue-sites.json data/venue-sites-google.json
           git diff --cached --quiet && exit 0
           git commit -m "Venue websites and emails"
           for i in 1 2 3 4; do git pull --rebase -X theirs origin main && git push && exit 0; sleep 5; done

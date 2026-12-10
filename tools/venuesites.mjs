@@ -10,6 +10,8 @@ const UA = 'FUZZ-prototype/1.0 (https://jakibro.github.io/FUZZeventguide/; jakib
 const MAX = +process.env.VS_MAX || 400, MINUTES = +process.env.VS_MINUTES || 40, HIT_DAYS = 60, MISS_DAYS = 14;
 const t0 = Date.now(), today = new Date().toLocaleDateString('en-CA', { timeZone: 'Pacific/Auckland' });
 const cache = readJSON('data/venue-sites.json', {});
+const G = readJSON('data/venue-sites-google.json', {}); /* Google Places websites: kept in their own file so they can be removed before launch */
+const GKEY = process.env.GOOGLE_PLACES_KEY || '';
 const CITIES = [['Wellington',-41.29,174.78],['Auckland',-36.85,174.76],['Christchurch',-43.53,172.64],['Dunedin',-45.87,170.50],['Hamilton',-37.79,175.28],['Tauranga',-37.69,176.17],['Napier',-39.49,176.91],['Nelson',-41.27,173.28],['Queenstown',-45.03,168.66],['Palmerston North',-40.35,175.61],['Rotorua',-38.14,176.25],['New Plymouth',-39.06,174.08],['Whanganui',-39.93,175.05],['Raglan',-37.80,174.87],['Lyttelton',-43.60,172.72],['Invercargill',-46.41,168.35],['Whangarei',-35.73,174.32],['Taupo',-38.69,176.07],['Gisborne',-38.66,178.02],['Masterton',-40.95,175.66],['Blenheim',-41.51,173.96],['Timaru',-44.40,171.25],['Kerikeri',-35.23,173.95],['Greymouth',-42.45,171.21],['Whitianga',-36.83,175.70]];
 const cityNear = (la, lo) => { if (la == null || lo == null) return ''; let b = '', d = 1e9; CITIES.forEach(([n, a, o]) => { const x = Math.hypot(la - a, (lo - o) * 0.8); if (x < d) { d = x; b = n; } }); return d < 0.6 ? b : ''; };
 const ven0 = new Map();
@@ -35,7 +37,30 @@ async function fromSite(web) {
   if (!found.length) { const m = [...home.matchAll(/href=["']([^"'#]+)["']/gi)].map((x) => x[1]).find((h) => /contact|about|info|hire|book/i.test(h) && !/^(mailto|tel):/i.test(h)); if (m) { try { const u = new URL(m, web); if (u.origin === base.origin) await grab(u.href); } catch (e) { /* skip */ } } }
   const dom = base.hostname.replace(/^www\./, ''); found.sort((a, b) => (b.e.endsWith('@' + dom) ? 1 : 0) - (a.e.endsWith('@' + dom) ? 1 : 0) || (/^(info|hello|bookings?|events?|enquir|contact|admin|manager)/.test(b.e) ? 1 : 0) - (/^(info|hello|bookings?|events?|enquir|contact|admin|manager)/.test(a.e) ? 1 : 0)); return found.slice(0, 3);
 }
-const todo = [...ven.entries()].filter(([k]) => { const c = cache[k]; return !c || ageDays(c.at) > ((c.web || (c.emails || []).length) ? HIT_DAYS : MISS_DAYS); }).sort((a, b) => b[1].gigs - a[1].gigs).slice(0, MAX);
+const nrm = (x) => String(x || '').toLowerCase().replace(/&/g, 'and').replace(/^the\s+/, '').replace(/[^a-z0-9]+/g, '');
+async function googleSite(v) {
+  try {
+    const body = { textQuery: v.name + (v.city ? ', ' + v.city : '') + ', New Zealand', regionCode: 'NZ', maxResultCount: 3 };
+    if (v.lat != null) body.locationBias = { circle: { center: { latitude: v.lat, longitude: v.lon }, radius: 500 } };
+    const r = await fetch('https://places.googleapis.com/v1/places:searchText', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': GKEY, 'X-Goog-FieldMask': 'places.displayName,places.location,places.websiteUri' }, body: JSON.stringify(body) });
+    if (r.status === 403 || r.status === 429) { console.log('Google refused (' + r.status + '), stopping the Google pass'); return 'stop'; }
+    if (!r.ok) return null; const j = await r.json();
+    const hit = (j.places || []).find((x) => x.websiteUri && (v.lat == null || !x.location || hav(x.location.latitude, x.location.longitude, v.lat, v.lon) < 400) && (nrm((x.displayName || {}).text).includes(nrm(v.name)) || nrm(v.name).includes(nrm((x.displayName || {}).text))));
+    return hit ? clean(hit.websiteUri) : '';
+  } catch (e) { return null; }
+}
+if (GKEY) {
+  /* only venues with no website from OpenStreetMap; the free allowance is 1,000 lookups a month, so cap each run */
+  let gn = 0, gfound = 0; const GMAX = +process.env.GOOGLE_MAX || 450;
+  for (const [k, v] of [...ven.entries()].sort((a, b) => b[1].gigs - a[1].gigs)) {
+    if (gn >= GMAX) break; const c = cache[k] || {}; if (c.web || (G[k] && ageDays(G[k].at) < 90)) continue;
+    const w = await googleSite(v); if (w === 'stop') break; if (w === null) continue; gn++;
+    G[k] = { name: v.name, city: v.city || '', web: w && !BAD_HOST.test(w) ? w : '', src: 'Google Places', at: today }; if (G[k].web) gfound++;
+    await sleep(150);
+  }
+  fs.writeFileSync('data/venue-sites-google.json', JSON.stringify(G, null, 1)); console.log('Google lookups', gn, '· websites found', gfound);
+} else console.log('No GOOGLE_PLACES_KEY: skipping the Google pass');
+const todo = [...ven.entries()].filter(([k]) => { const c = cache[k]; if (c && G[k] && G[k].web && !c.web && !c.viaGoogle) return true; return !c || ageDays(c.at) > ((c.web || (c.emails || []).length) ? HIT_DAYS : MISS_DAYS); }).sort((a, b) => b[1].gigs - a[1].gigs).slice(0, MAX);
 console.log('venues', ven.size, 'to look up', todo.length);
 let n = 0, withWeb = 0, withEmail = 0;
 for (const [k, v] of todo) {
@@ -45,7 +70,8 @@ for (const [k, v] of todo) {
     const res = await nom(v.name + (v.city ? ', ' + v.city : '') + (v.lat != null ? '' : ', New Zealand'));
     const hit = res.find((x) => x.extratags && (v.lat == null || hav(+x.lat, +x.lon, v.lat, v.lon) < 400) && (x.extratags.website || x.extratags['contact:website'] || x.extratags.url || x.extratags.email || x.extratags['contact:email']));
     if (hit) { const x = hit.extratags, w = clean(x.website || x['contact:website'] || x.url || ''); if (w && !BAD_HOST.test(w)) { rec.web = w; rec.webSrc = 'OpenStreetMap'; } const oe = String(x.email || x['contact:email'] || '').split(/[;,]/)[0].trim().toLowerCase(); if (oe && !JUNK.test(oe)) rec.emails.push({ e: oe, page: 'OpenStreetMap' }); }
-    if (rec.web) { const f = await fromSite(rec.web); for (const e of f) if (!rec.emails.some((y) => y.e === e.e)) rec.emails.push(e); rec.emails = rec.emails.slice(0, 3); }
+    let siteWeb = rec.web; if (!siteWeb && G[k] && G[k].web) { siteWeb = G[k].web; rec.viaGoogle = true; }
+    if (siteWeb) { const f = await fromSite(siteWeb); for (const e of f) if (!rec.emails.some((y) => y.e === e.e)) rec.emails.push(e); rec.emails = rec.emails.slice(0, 3); }
   } catch (e) { console.log('skip', v.name, e.message); }
   cache[k] = rec; n++; if (rec.web) withWeb++; if (rec.emails.length) withEmail++;
   if (n % 20 === 0) fs.writeFileSync('data/venue-sites.json', JSON.stringify(cache, null, 1));
