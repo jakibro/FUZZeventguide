@@ -1,5 +1,5 @@
 {
- "made": "2026-12-10T00:21:46.308Z",
+ "made": "2026-12-10T16:06:10.397Z",
  "items": [
   {
    "id": "106142",
@@ -266,6 +266,22 @@
    "with": "",
    "tags": [],
    "kind": "dj"
+  },
+  {
+   "id": "106198",
+   "url": "https://www.undertheradar.co.nz/gig/106198/Finley-Passmore-And-The-Fireballs.utr",
+   "date": "2027-01-29",
+   "venue": "darkroom",
+   "title": "Finley Passmore And The Fireballs - darkroom, Christchurch",
+   "reason": "The title does not name the one act that is tagged",
+   "ev": "Finley Passmore And The Fireballs",
+   "desc": "Following the resounding success of their debut show in September '26, Finley Passmore and The Fireballs are bringing their unmistakable bluegrass sound to Darkroom. To be expected again is the gratifying combination of blistering banjo, melodic string solos and endless vocal harmonies; a singalong or two is also on the menu! Finley has an outstanding lineup of musicians with him for this show; his own band contains a full collection of local legends, along with Frankie and The Teardrops opening the night as a sensational trio.",
+   "shows": "Frankie and The Teardrops",
+   "with": "",
+   "tags": [
+    "Frankie and The Teardrops"
+   ],
+   "kind": "band"
   },
   {
    "id": "105924",
