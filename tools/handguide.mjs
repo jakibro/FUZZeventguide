@@ -21,7 +21,7 @@ for (const f of fs.readdirSync('data/hand-guides').filter((x) => x.endsWith('.js
   for (const [name, h] of Object.entries(G.venues || {})) {
     const kv = known.get(norm(name)); if (kv) { pin[name] = { name: kv.name, street: kv.street, lat: kv.lat, lon: kv.lon }; continue; }
     const ck = 'hand|' + norm(name) + '|' + norm(city); if (vc[ck]) { pin[name] = vc[ck]; continue; }
-    for (const q of [h.street ? `${name}, ${h.street}, ${city}, New Zealand` : '', `${name}, ${city}, New Zealand`, `${name} ${city}`].filter(Boolean)) {
+    for (const q of [h.street ? `${name}, ${h.street}, ${city}, New Zealand` : '', `${name}, ${city}, New Zealand`, `${name} ${city}`, h.street ? `${h.street}, ${city}, New Zealand` : ''].filter(Boolean)) {
       const j = await nom(q), ok = j.find((x) => !cc || hav(cc[0], cc[1], +x.lat, +x.lon) < 30);
       if (ok) { const a = ok.address || {}; vc[ck] = { name, street: h.street || a.road || a.suburb || city, lat: +(+ok.lat).toFixed(6), lon: +(+ok.lon).toFixed(6) }; pin[name] = vc[ck]; break; }
     }
