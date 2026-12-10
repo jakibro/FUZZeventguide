@@ -215,7 +215,7 @@ function outreachRows() {
   const P = window.__FUZZ_PREV || {}, G = window.__FUZZ_GENRE || {}, B = window.__FUZZ_BC || {}, SP = window.FUZZ_SPIMG || {}, SO = window.__FUZZ_SOC || {}, AL = window.__FUZZ_ALINK || {}, W = window.__FUZZ_WIKI || {};
   const by = new Map(); S.gigs.filter((g) => g.kind !== 'festival' && g.kind !== 'other').forEach((g) => { const k = String(g.act).toLowerCase(); (by.get(k) || by.set(k, []).get(k)).push(g); });
   return [...by.entries()].map(([k, gs]) => { gs.sort((a, b) => a.date.localeCompare(b.date)); const g = gs[0];
-    return { key: k, act: g.act, genre: G[k] || g.genre || '', gigs: gs.length, next: g.date, venue: g.vname, ig: g.ig || (SO[k] || {}).ig || '', fb: g.fb || (SO[k] || {}).fb || '', spotify: g.spotify || (AL[k] || {}).spotify || (SO[k] || {}).spotify || (SP[k] || {}).u || '', apple: g.apple || (AL[k] || {}).apple || (SO[k] || {}).apple || '', bandcamp: B[k] || '', wikipedia: (W[k] || {}).p || '', gigPage: g.url || '', status: 'Unclaimed' };
+    return { key: k, act: g.act, genre: G[k] || g.genre || '', gigs: gs.length, next: g.date, venue: g.vname, ig: g.ig || (SO[k] || {}).ig || '', fb: g.fb || (SO[k] || {}).fb || '', spotify: g.spotify || (AL[k] || {}).spotify || (SO[k] || {}).spotify || (SP[k] || {}).u || '', apple: g.apple || (AL[k] || {}).apple || (SO[k] || {}).apple || '', bandcamp: B[k] || '', wikipedia: (W[k] || {}).p || '', gigPage: g.url || '', gid: g.id, vcity: g.vcity || '', status: 'Unclaimed' };
   }).sort((a, b) => a.next.localeCompare(b.next));
 }
 const contacted = () => { try { return JSON.parse(localStorage.getItem('fuzz_bs_contacted') || '{}'); } catch (e) { return {}; } };
@@ -248,7 +248,7 @@ const webHref = (w) => /^https?:\/\//i.test(w) ? w : 'https://' + w;
 const openLink = (w) => w ? ' <a href="' + esc(webHref(w)) + '" target="_blank" rel="noopener noreferrer">Open site ↗</a>' : '';
 function renderOutreach(m) {
   const sub = S.osub || 'acts';
-  const tabs = [['acts', 'Artists'], ['venues', 'Venues'], ['promoters', 'Promoters'], ['drafts', 'Email drafts'], ['mail', 'Email list']];
+  const tabs = [['acts', 'Artists'], ['venues', 'Venues'], ['promoters', 'Promoters'], ['drafts', 'Email drafts'], ['dms', 'Artist DMs'], ['mail', 'Email list']];
   m.innerHTML = '<div class="row" id="osubs">' + tabs.map(([k, l]) => '<button class="b' + (sub === k ? ' go' : '') + '" data-os="' + k + '">' + l + '</button>').join('') + '</div><div id="osub"></div>';
   $('#osubs').onclick = (e) => { const b = e.target.closest('button[data-os]'); if (b) { S.osub = b.dataset.os; renderOutreach(m); } };
   const box = $('#osub'); m.onchange = null;
@@ -256,6 +256,7 @@ function renderOutreach(m) {
   else if (sub === 'venues') renderOutreachVenues(box);
   else if (sub === 'promoters') renderOutreachPromoters(box);
   else if (sub === 'drafts') renderOutreachDrafts(box);
+  else if (sub === 'dms') renderOutreachDMs(box);
   else renderOutreachMail(box);
 }
 const vDup = () => { if (S._vd) return S._vd; const m = new Map(); S.gigs.forEach((g) => { if (!g.vname) return; const n = g.vname.toLowerCase(); (m.get(n) || m.set(n, new Set()).get(n)).add(g.vcity || ''); }); S._vd = new Set([...m.entries()].filter(([, c]) => c.size > 1).map(([n]) => n)); return S._vd; };
@@ -280,6 +281,7 @@ function renderOutreachPromoters(m) {
   m.onchange = (e) => { const f = e.target.dataset && e.target.dataset.f, tr = e.target.closest('tr[data-id]'); if (!f || !tr) return; const o = vpGet(), p = o.promoters.find((x) => x.id === tr.dataset.id); if (!p) return; p[f] = f === 'done' ? e.target.checked : e.target.value.trim(); vpSave(o); if (f === 'web') renderOutreachPromoters(m); };
   m.onclick = (e) => { const b = e.target.closest('button[data-rm]'); if (!b) return; const o = vpGet(); o.promoters = o.promoters.filter((x) => x.id !== b.closest('tr').dataset.id); vpSave(o); renderOutreachPromoters(m); };
 }
+const APP_URL = 'https://jakibro.github.io/FUZZeventguide/';
 const DR_KEY = 'fuzz_bs_drafts';
 const drGet = () => { try { return JSON.parse(localStorage.getItem(DR_KEY) || '{}'); } catch (e) { return {}; } };
 const drSave = (o) => { try { localStorage.setItem(DR_KEY, JSON.stringify(o)); } catch (e) { toast('Could not save in this browser'); } };
@@ -292,9 +294,10 @@ function venueDrafts() {
     const sc = (S.vs || {})[k] || {}, v0 = d.venues[k] || {}, email = (v0.email || (sc.emails || []).map((x) => x.e)[0] || '').split(/[,;]/)[0].trim();
     if (!email) return; const s = st[k] || {}; if (s.stop) return;
     gs.sort((a, b) => a.date.localeCompare(b.date) || String(a.time).localeCompare(String(b.time)));
-    const name = gs[0].vname + (gs[0].vcity && vDup().has(gs[0].vname.toLowerCase()) ? ' (' + gs[0].vcity + ')' : ''), list = gs.slice(0, 15).map((g) => '- ' + fmtDay(g.date) + ': ' + (g.ev || g.act) + (g.ev && g.act && g.ev !== g.act ? ' (headliner ' + g.act + ')' : '') + (g.with ? ' ' + g.with : '')).join('\n') + (gs.length > 15 ? '\n...and ' + (gs.length - 15) + ' more' : '');
+    const link = (g) => '   ' + APP_URL + '#g=x-' + g.id;
+    const name = gs[0].vname + (gs[0].vcity && vDup().has(gs[0].vname.toLowerCase()) ? ' (' + gs[0].vcity + ')' : ''), list = gs.slice(0, 10).map((g) => '- ' + fmtDay(g.date) + ': ' + (g.ev || g.act) + (g.ev && g.act && g.ev !== g.act ? ' (headliner ' + g.act + ')' : '') + (g.with ? ' ' + g.with : '') + '\n' + link(g)).join('\n') + (gs.length > 10 ? '\n...and ' + (gs.length - 10) + ' more on the map' : '');
     const subject = 'Your upcoming gigs on FUZZ, please check the details';
-    const body = 'Kia ora,\n\nFUZZ is a free map of live music in Aotearoa. ' + name + ' has ' + gs.length + ' upcoming gig' + (gs.length === 1 ? '' : 's') + ' on it, found from public listings:\n\n' + list + '\n\nCould you check the details? Reply with any corrections, or tell us if anything should come down. We would also love a good photo of the venue (or a poster): if you send one, please say it is OK for FUZZ to show it, and that you own it or have the right to share it. Nothing goes on without your OK.\n\nFind the map at https://jakibro.github.io/FUZZeventguide/\n\nNgā mihi,\nJaks\nFUZZ\n\nWe will email about once a week while there are gigs listed. If you would rather not hear from us, reply "stop" and we will not email again.';
+    const body = 'Kia ora,\n\nFUZZ is a free map of live music in Aotearoa. ' + name + ' has ' + gs.length + ' upcoming gig' + (gs.length === 1 ? '' : 's') + ' on it, found from public listings:\n\n' + list + '\n\nEach link below opens that gig on FUZZ so you can see how it looks. Could you check the details? Reply with any corrections, or tell us if anything should come down. We would also love a good photo of the venue (or a poster): if you send one, please say it is OK for FUZZ to show it, and that you own it or have the right to share it. Nothing goes on without your OK.\n\nFind the map at https://jakibro.github.io/FUZZeventguide/\n\nNgā mihi,\nJaks\nFUZZ\n\nWe will email about once a week while there are gigs listed. If you would rather not hear from us, reply "stop" and we will not email again.';
     const due = !s.sent || (Date.parse(today) - Date.parse(s.sent)) / 864e5 >= 7;
     out.push({ k, name, email, n: gs.length, subject, body, sent: s.sent || '', due, skipped: s.skip === today });
   });
@@ -313,6 +316,21 @@ function renderOutreachDrafts(m) {
     else if (a === 'skip') { st[x.k].skip = today; drSave(st); renderOutreachDrafts(m); }
     else if (a === 'stop') { st[x.k].stop = true; drSave(st); renderOutreachDrafts(m); }
   };
+}
+const DM_KEY = 'fuzz_bs_dms';
+const dmGet = () => { try { return JSON.parse(localStorage.getItem(DM_KEY) || '{}'); } catch (e) { return {}; } };
+const igHref = (u) => /^https?:\/\//i.test(u) ? u : 'https://instagram.com/' + String(u).replace(/^@/, '');
+function renderOutreachDMs(m) {
+  const all = outreachRows(), st = dmGet(), f = S.dmf || 'todo';
+  const withIg = all.filter((r) => r.ig), noIg = all.length - withIg.length, sent = withIg.filter((r) => st[r.key] && st[r.key].sent).length;
+  const rows = withIg.filter((r) => f === 'all' || (f === 'todo' ? !(st[r.key] && (st[r.key].sent || st[r.key].skip)) : !!(st[r.key] && st[r.key].sent)));
+  const msg = (r) => 'Kia ora ' + r.act + '! You are playing ' + (r.venue || 'a gig') + (r.vcity && S.gigs.length ? ' (' + r.vcity + ')' : '') + ' on ' + fmtDay(r.next) + ' and the gig is now on FUZZ, a free map of live music in Aotearoa: ' + APP_URL + '#g=x-' + r.gid + '\n\nCould you check the details are right? Message us back with any changes. If you would rather not be listed, say so and we will take it down. Ngā mihi, Jaks';
+  m.innerHTML = '<p class="meta">For launch day. Every act that has an Instagram link gets a ready-to-send DM with a link straight to its gig. Send them yourself, one at a time: Instagram does not allow automated or bulk messaging, and a script could get your account blocked. Open Instagram, paste, send, then tick Sent. Saved in this browser only.</p>' +
+    '<div class="row"><span class="meta">' + withIg.length + ' acts with Instagram · ' + noIg + ' without an Instagram link yet · ' + sent + ' sent</span><select id="dmf" class="b"><option value="todo"' + (f === 'todo' ? ' selected' : '') + '>To send</option><option value="sent"' + (f === 'sent' ? ' selected' : '') + '>Sent</option><option value="all"' + (f === 'all' ? ' selected' : '') + '>All</option></select></div>' +
+    '<div class="card" style="overflow-x:auto"><table><tr><th></th><th>Act</th><th>Next gig</th><th>Instagram</th><th>Message</th></tr>' + rows.slice(0, 120).map((r, i) => '<tr data-k="' + esc(r.key) + '"><td><input type="checkbox" data-sent="1"' + (st[r.key] && st[r.key].sent ? ' checked' : '') + ' title="Sent"></td><td><b>' + esc(r.act) + '</b></td><td>' + esc(fmtDay(r.next)) + ' <span class="meta">' + esc(r.venue || '') + '</span></td><td><a href="' + esc(igHref(r.ig)) + '" target="_blank" rel="noopener noreferrer">Open Instagram ↗</a>' + cpBtn(igHref(r.ig)) + '</td><td><button type="button" class="b" data-dm="' + esc(r.key) + '">Copy message</button></td></tr>').join('') + '</table></div>' + (rows.length > 120 ? '<p class="meta">Showing the first 120.</p>' : '');
+  $('#dmf').onchange = () => { S.dmf = $('#dmf').value; renderOutreachDMs(m); };
+  m.onchange = (e) => { const t = e.target; if (!t.dataset.sent) return; const k = t.closest('tr').dataset.k, o = dmGet(); o[k] = { ...(o[k] || {}), sent: t.checked ? today : '' }; if (!t.checked) delete o[k].sent; localStorage.setItem(DM_KEY, JSON.stringify(o)); renderOutreachDMs(m); };
+  m.onclick = async (e) => { const b = e.target.closest('button[data-dm]'); if (!b) return; const r = all.find((x) => x.key === b.dataset.dm); try { await navigator.clipboard.writeText(msg(r)); toast('Message copied for ' + r.act); } catch (err) { toast('Copy failed'); } };
 }
 function renderOutreachMail(m) {
   const d = vpGet();

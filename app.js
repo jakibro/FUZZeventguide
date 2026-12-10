@@ -8227,6 +8227,24 @@ function App() {
     setSelId(id);
     setTab("map");
   };
+  const deepDone = useRef(false);
+  useEffect(() => {
+    if (deepDone.current) return;
+    try {
+      const m = /[#&]g=([\w.-]+)/.exec(location.hash);
+      if (!m) {
+        deepDone.current = true;
+        return;
+      }
+      const id = [m[1], "g-" + m[1]].find((x) => allVenues.some((v) => v.id === x));
+      if (id) {
+        deepDone.current = true;
+        openOnMap(id);
+      }
+    } catch (e) {
+      deepDone.current = true;
+    }
+  }, [allVenues]);
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => {
     let off = false;
