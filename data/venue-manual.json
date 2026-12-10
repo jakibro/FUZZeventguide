@@ -1,0 +1,66 @@
+{
+ "golden bear brewing company": {
+  "name": "Golden Bear Brewing Company",
+  "city": "Nelson",
+  "web": "https://www.goldenbearbrewing.com"
+ },
+ "totara st": {
+  "name": "Totara St",
+  "city": "Tauranga",
+  "web": "https://totarastreet.co.nz",
+  "email": "jay@totarastreet.co.nz"
+ },
+ "holy grail": {
+  "name": "Holy Grail",
+  "city": "Palmerston North",
+  "web": "https://www.holygrail.nz",
+  "email": "holygrail@georgegroup.co.nz"
+ },
+ "plough & feather tap room & kitchen": {
+  "name": "Plough & Feather Tap Room & Kitchen",
+  "city": "Kerikeri",
+  "web": "https://ploughandfeather.co.nz",
+  "email": "info@ploughandfeather.co.nz"
+ },
+ "porridge watson": {
+  "name": "Porridge Watson",
+  "city": "Whanganui",
+  "web": "https://www.facebook.com/porridgewatson/"
+ },
+ "rsc grey lynn": {
+  "name": "RSC Grey Lynn",
+  "city": "Auckland",
+  "web": "www.greylynnrsc.org.nz",
+  "email": "kris@greylynnrsc.org.nz"
+ },
+ "hibiscus coast rsa": {
+  "name": "Hibiscus Coast RSA",
+  "city": "Auckland",
+  "web": "https://www.hbcrsa.org.nz",
+  "email": "reception@hbcrsa.org.nz"
+ },
+ "dunollie hotel 2023": {
+  "name": "Dunollie Hotel 2023",
+  "city": "Greymouth",
+  "web": "https://www.facebook.com/p/Dunollie-Hotel-2023-100090949950559/",
+  "email": "dunolliehotel2023@gmail.com"
+ },
+ "tahamoana angora goat farm": {
+  "name": "Tahamoana Angora Goat Farm",
+  "city": "Whangarei",
+  "web": "https://www.facebook.com/tahamoana/",
+  "email": "creativelynx@eznet.co.nz"
+ },
+ "rhododendron lawn": {
+  "name": "Rhododendron Lawn",
+  "city": "Hamilton",
+  "web": "https://hamiltongardens.co.nz",
+  "email": "hamilton.gardens@hcc.govt.nz."
+ },
+ "pearl diver": {
+  "name": "Pearl Diver",
+  "city": "Dunedin",
+  "web": "https://www.pearldiver.nz",
+  "email": "pearldivernz@gmail.com"
+ }
+}
