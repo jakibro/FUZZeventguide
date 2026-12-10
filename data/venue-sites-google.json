@@ -1,0 +1,1892 @@
+{
+ "golden bear brewing company": {
+  "name": "Golden Bear Brewing Company",
+  "city": "Nelson",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "totara st": {
+  "name": "Totara St",
+  "city": "Tauranga",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "holy grail": {
+  "name": "Holy Grail",
+  "city": "Palmerston North",
+  "web": "https://www.holygrail.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "mussel inn": {
+  "name": "Mussel Inn",
+  "city": "",
+  "web": "http://www.musselinn.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "plough & feather tap room & kitchen": {
+  "name": "Plough & Feather Tap Room & Kitchen",
+  "city": "Kerikeri",
+  "web": "https://ploughandfeather.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "globe theatre": {
+  "name": "Globe Theatre",
+  "city": "Palmerston North",
+  "web": "https://www.globetheatre.co.nz/content/whats-0",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "whammy bar / double whammy / public bar": {
+  "name": "Whammy Bar / Double Whammy / Public Bar",
+  "city": "Auckland",
+  "web": "http://whammy.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "the playhouse cafe and theatre": {
+  "name": "The Playhouse Cafe and Theatre",
+  "city": "Nelson",
+  "web": "http://www.playhousecafe.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "a rolling stone": {
+  "name": "A Rolling Stone",
+  "city": "Christchurch",
+  "web": "https://www.arollingstone.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "the honest lawyer": {
+  "name": "The Honest Lawyer",
+  "city": "Nelson",
+  "web": "http://www.honestlawyer.co.nz/about.html",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "coroglen tavern": {
+  "name": "Coroglen Tavern",
+  "city": "Whitianga",
+  "web": "http://coroglentavern.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "oneonesix": {
+  "name": "ONEONESIX",
+  "city": "Whangarei",
+  "web": "https://www.oneonesix.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "the mothership": {
+  "name": "The Mothership",
+  "city": "Auckland",
+  "web": "https://www.themothership.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "the dog's bone": {
+  "name": "The Dog's Bone",
+  "city": "Nelson",
+  "web": "http://www.thedogsbone.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "4th wall theatre": {
+  "name": "4th Wall Theatre",
+  "city": "New Plymouth",
+  "web": "http://www.4thwalltheatre.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "the kingslander": {
+  "name": "The Kingslander",
+  "city": "Auckland",
+  "web": "https://www.thekingslander.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "the crown hotel": {
+  "name": "The Crown Hotel",
+  "city": "Dunedin",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "porridge watson": {
+  "name": "Porridge Watson",
+  "city": "Whanganui",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "the boat house": {
+  "name": "The Boat House",
+  "city": "Auckland",
+  "web": "https://www.theriverhead.co.nz/boat-house-info",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "studio": {
+  "name": "Studio",
+  "city": "Auckland",
+  "web": "https://studiovenue.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "turner centre auditorium": {
+  "name": "Turner Centre Auditorium",
+  "city": "Kerikeri",
+  "web": "http://www.turnercentre.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "raglan old school arts centre": {
+  "name": "Raglan Old School Arts Centre",
+  "city": "Raglan",
+  "web": "https://www.raglanartscentre.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "unitarian church": {
+  "name": "Unitarian Church",
+  "city": "Auckland",
+  "web": "https://aucklandunitarian.org.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "the button factory": {
+  "name": "The Button Factory",
+  "city": "Auckland",
+  "web": "https://thebuttonfactory.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "smash palace": {
+  "name": "Smash Palace",
+  "city": "Gisborne",
+  "web": "http://www.smashpalacebar.com",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "the boathouse": {
+  "name": "The Boathouse",
+  "city": "Nelson",
+  "web": "http://www.theboathousenelson.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "brewtown": {
+  "name": "Brewtown",
+  "city": "Wellington",
+  "web": "https://www.brewtown.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "fairfield house": {
+  "name": "Fairfield House",
+  "city": "Nelson",
+  "web": "http://www.fairfieldnelson.org.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "tsb theatre - tsb showplace": {
+  "name": "TSB Theatre - TSB Showplace",
+  "city": "New Plymouth",
+  "web": "http://www.tsbshowplace.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "big fan": {
+  "name": "Big Fan",
+  "city": "Auckland",
+  "web": "https://www.bigfan.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "rsc grey lynn": {
+  "name": "RSC Grey Lynn",
+  "city": "Auckland",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "the jam factory - music platform": {
+  "name": "The Jam Factory - Music Platform",
+  "city": "Tauranga",
+  "web": "http://www.theincubator.co.nz/the-jam-factory-music",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "the yard music cafe & bar": {
+  "name": "The Yard Music Cafe & Bar",
+  "city": "Raglan",
+  "web": "https://www.theyardraglan.com",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "the rogue and vagabond": {
+  "name": "The Rogue and Vagabond",
+  "city": "Wellington",
+  "web": "https://rogueandvagabond.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "sydenham underpass": {
+  "name": "Sydenham Underpass",
+  "city": "Christchurch",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "hibiscus coast rsa": {
+  "name": "Hibiscus Coast RSA",
+  "city": "Auckland",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "admirals arms": {
+  "name": "Admirals Arms",
+  "city": "Whitianga",
+  "web": "https://admiralsarms.pub",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "the stables": {
+  "name": "The Stables",
+  "city": "Auckland",
+  "web": "http://www.stablesmatakana.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "dunollie hotel 2023": {
+  "name": "Dunollie Hotel 2023",
+  "city": "Greymouth",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "nikau cafe & bar": {
+  "name": "Nikau Cafe & Bar",
+  "city": "Nelson",
+  "web": "https://www.nikaucafenbar.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "tahamoana angora goat farm": {
+  "name": "Tahamoana Angora Goat Farm",
+  "city": "Whangarei",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "rhododendron lawn": {
+  "name": "Rhododendron Lawn",
+  "city": "Hamilton",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "auckland domain": {
+  "name": "Auckland Domain",
+  "city": "Auckland",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "rimu wine bar": {
+  "name": "Rimu Wine Bar",
+  "city": "Nelson",
+  "web": "http://www.rimugrove.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "pearl diver": {
+  "name": "Pearl Diver",
+  "city": "Dunedin",
+  "web": "https://www.pearldiver.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "bowl of brooklands": {
+  "name": "Bowl of Brooklands",
+  "city": "New Plymouth",
+  "web": "http://npeventvenues.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "redcliff cafe": {
+  "name": "Redcliff Cafe",
+  "city": "",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "totara st.": {
+  "name": "Totara St.",
+  "city": "Tauranga",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "bnz theatre": {
+  "name": "BNZ Theatre",
+  "city": "Hamilton",
+  "web": "https://www.bnztheatre.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "regent theatre|dunedin": {
+  "name": "Regent Theatre",
+  "city": "Dunedin",
+  "web": "http://www.regenttheatre.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "the clare inn": {
+  "name": "The Clare Inn",
+  "city": "Auckland",
+  "web": "https://www.theclareinn.com",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "grey lynn returned services club": {
+  "name": "Grey Lynn Returned Services Club",
+  "city": "Auckland",
+  "web": "http://www.greylynnrsc.org.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "club wairarapa": {
+  "name": "Club Wairarapa",
+  "city": "Masterton",
+  "web": "https://clubwairarapa.com",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "the rose irish pub": {
+  "name": "The Rose Irish Pub",
+  "city": "Napier",
+  "web": "https://therose.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "john barleycorns taphouse": {
+  "name": "John Barleycorns Taphouse",
+  "city": "Auckland",
+  "web": "http://johnbarleycorns.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "caroline bay soundshell": {
+  "name": "Caroline Bay Soundshell",
+  "city": "Timaru",
+  "web": "https://www.timaru.govt.nz/community/facilities/community-centres-and-halls/caroline-bay-soundshell",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "rosemary’s": {
+  "name": "Rosemary’s",
+  "city": "Taupo",
+  "web": "https://www.rosemarys.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "founders heritage park": {
+  "name": "Founders Heritage Park",
+  "city": "Nelson",
+  "web": "http://www.founderspark.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "nelson cathedral": {
+  "name": "Nelson Cathedral",
+  "city": "Nelson",
+  "web": "https://nelsoncathedral.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "abandoned taproom petone": {
+  "name": "Abandoned Taproom Petone",
+  "city": "Wellington",
+  "web": "https://abandonedbrewery.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "mr illingsworth": {
+  "name": "Mr Illingsworth",
+  "city": "Auckland",
+  "web": "http://www.mrillingsworth.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "moon": {
+  "name": "Moon",
+  "city": "Wellington",
+  "web": "https://www.newtownmoon.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "his cafe & takeaways": {
+  "name": "His Cafe & Takeaways",
+  "city": "Hamilton",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "butlers reef": {
+  "name": "Butlers Reef",
+  "city": "New Plymouth",
+  "web": "http://www.butlersreef.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "woodbourne tavern & motels": {
+  "name": "Woodbourne Tavern & Motels",
+  "city": "Blenheim",
+  "web": "http://woodbournetavern.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "the cow shed restaurant": {
+  "name": "The Cow Shed Restaurant",
+  "city": "",
+  "web": "http://lazycow.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "bay oval": {
+  "name": "Bay Oval",
+  "city": "Tauranga",
+  "web": "http://www.bayoval.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "st peters village hall": {
+  "name": "St Peters Village Hall",
+  "city": "Wellington",
+  "web": "https://paekakariki.nz/st-peters-village-hall",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "te huinga tāngata - wairarapa events centre": {
+  "name": "Te Huinga Tāngata - Wairarapa Events Centre",
+  "city": "Masterton",
+  "web": "http://www.wairarapaec.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "regent on broadway": {
+  "name": "Regent on Broadway",
+  "city": "Palmerston North",
+  "web": "http://www.regent.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "commoners bar": {
+  "name": "Commoners Bar",
+  "city": "Lyttelton",
+  "web": "https://thecommoners.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "auckland old folks ass.": {
+  "name": "Auckland Old Folks Ass.",
+  "city": "Auckland",
+  "web": "http://www.ofa.org.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "cuba street": {
+  "name": "Cuba Street",
+  "city": "Wellington",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "moon bar": {
+  "name": "Moon Bar",
+  "city": "Wellington",
+  "web": "https://www.newtownmoon.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "city gallery wellington": {
+  "name": "City Gallery Wellington",
+  "city": "Wellington",
+  "web": "http://citygallery.org.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "606 great north road": {
+  "name": "606 Great North Road",
+  "city": "Auckland",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "hive cafe": {
+  "name": "Hive Cafe",
+  "city": "Wellington",
+  "web": "http://hivecafe.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "cupid bar": {
+  "name": "Cupid Bar",
+  "city": "Auckland",
+  "web": "http://www.cupidbar.net",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "union chapel": {
+  "name": "Union Chapel",
+  "city": "Lyttelton",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "otg arthouse": {
+  "name": "oTg aRthOuse",
+  "city": "Auckland",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "the church": {
+  "name": "The Church",
+  "city": "Christchurch",
+  "web": "https://www.churchpub.co.nz/bookings",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "t.b.a.": {
+  "name": "T.B.A.",
+  "city": "Wellington",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "leigh sawmill cafe": {
+  "name": "Leigh Sawmill Cafe",
+  "city": "Auckland",
+  "web": "https://www.leighsawmillcafe.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "cobb valley": {
+  "name": "Cobb Valley",
+  "city": "Nelson",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "hanover hall": {
+  "name": "Hanover Hall",
+  "city": "Dunedin",
+  "web": "https://www.dso.org.nz/hanover-hall",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "hotel motueka": {
+  "name": "Hotel Motueka",
+  "city": "Nelson",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "palace tavern": {
+  "name": "Palace Tavern",
+  "city": "Tauranga",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "grainstore gallery": {
+  "name": "Grainstore Gallery",
+  "city": "",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "black barn vineyards": {
+  "name": "Black Barn Vineyards",
+  "city": "Napier",
+  "web": "https://blackbarn.com",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "the island": {
+  "name": "The Island",
+  "city": "Tauranga",
+  "web": "https://www.theisland.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "orton bradley park": {
+  "name": "Orton Bradley Park",
+  "city": "Lyttelton",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "town hall": {
+  "name": "Town Hall",
+  "city": "Christchurch",
+  "web": "https://www.venuesotautahi.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "donegal house": {
+  "name": "Donegal House",
+  "city": "",
+  "web": "https://www.donegalhouse.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "cook saddle cafe": {
+  "name": "Cook Saddle Cafe",
+  "city": "",
+  "web": "http://www.cooksaddle.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "cork bar": {
+  "name": "Cork Bar",
+  "city": "Queenstown",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "slow cuts": {
+  "name": "Slow Cuts",
+  "city": "Queenstown",
+  "web": "http://www.slowcuts.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "tui base camp": {
+  "name": "Tui Base Camp",
+  "city": "Invercargill",
+  "web": "http://www.tuibasecamp.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "hnry stadium": {
+  "name": "Hnry Stadium",
+  "city": "Wellington",
+  "web": "https://www.hnrystadium.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "the apartment": {
+  "name": "THE APARTMENT",
+  "city": "Auckland",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "mesoverse": {
+  "name": "Mesoverse",
+  "city": "Hamilton",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "st peters hall paekakariki": {
+  "name": "St Peters Hall Paekakariki",
+  "city": "Wellington",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "western springs": {
+  "name": "Western Springs",
+  "city": "Auckland",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "turner centre": {
+  "name": "Turner Centre",
+  "city": "Kerikeri",
+  "web": "http://www.turnercentre.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "slam club": {
+  "name": "Slam Club",
+  "city": "",
+  "web": "https://www.slamclub.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "surrealist garden": {
+  "name": "Surrealist Garden",
+  "city": "Hamilton",
+  "web": "http://www.hamiltongardens.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "rotorua citizens club": {
+  "name": "Rotorua Citizens Club",
+  "city": "Rotorua",
+  "web": "https://rotoruacitizensclub.com",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "newtown": {
+  "name": "Newtown",
+  "city": "Wellington",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "ayrburn": {
+  "name": "Ayrburn",
+  "city": "Queenstown",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "glenroy auditorium": {
+  "name": "Glenroy Auditorium",
+  "city": "Dunedin",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "loons": {
+  "name": "LOONS",
+  "city": "Lyttelton",
+  "web": "https://www.theloons.org.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "regent theatre|greymouth": {
+  "name": "Regent Theatre",
+  "city": "Greymouth",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "galatos": {
+  "name": "Galatos",
+  "city": "Auckland",
+  "web": "https://www.galatos.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "cameron st mall": {
+  "name": "Cameron St Mall",
+  "city": "Whangarei",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "the sound temple": {
+  "name": "The Sound Temple",
+  "city": "Tauranga",
+  "web": "https://www.thesoundtemple.co",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "lynott's irish bar": {
+  "name": "Lynott's Irish Bar",
+  "city": "Wellington",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "howick little theatre": {
+  "name": "Howick Little Theatre",
+  "city": "Auckland",
+  "web": "https://hlt.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "thames buddist temple": {
+  "name": "Thames Buddist Temple",
+  "city": "Whitianga",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "galaxy arcade": {
+  "name": "Galaxy Arcade",
+  "city": "Christchurch",
+  "web": "http://galaxyarcade.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "ngaio marsh theatre": {
+  "name": "Ngaio Marsh Theatre",
+  "city": "Christchurch",
+  "web": "https://haereroa.org.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "the cashmere club": {
+  "name": "The Cashmere Club",
+  "city": "Christchurch",
+  "web": "http://www.cashmereclub.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "te puni tiaki - whanganui regional museum": {
+  "name": "Te Puni Tiaki - Whanganui Regional Museum",
+  "city": "Whanganui",
+  "web": "https://www.wrm.org.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "majestic on durham": {
+  "name": "Majestic on Durham",
+  "city": "Christchurch",
+  "web": "http://majesticondurham.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "lopdell house theatre - lopdell house": {
+  "name": "Lopdell House Theatre - Lopdell House",
+  "city": "Auckland",
+  "web": "https://www.lopdellprecinct.org.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "tauranga waterfront": {
+  "name": "Tauranga Waterfront",
+  "city": "Tauranga",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "boulevard of dreams": {
+  "name": "Boulevard of Dreams",
+  "city": "Auckland",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "elwood function centre": {
+  "name": "Elwood Function Centre",
+  "city": "Napier",
+  "web": "http://www.elwoodfunctioncentre.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "le gra vineyard": {
+  "name": "Le Gra Vineyard",
+  "city": "Masterton",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "ōkahukura": {
+  "name": "Ōkahukura",
+  "city": "Tauranga",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "new brew bar and restaurant": {
+  "name": "New Brew Bar and Restaurant",
+  "city": "Auckland",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "barewood garden": {
+  "name": "Barewood Garden",
+  "city": "Blenheim",
+  "web": "https://www.barewoodgarden.com",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "pollard park": {
+  "name": "Pollard Park",
+  "city": "Blenheim",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "st peters in the city": {
+  "name": "St Peters in the City",
+  "city": "Tauranga",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "holy trinity church": {
+  "name": "Holy Trinity Church",
+  "city": "Tauranga",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "st george's anglican church": {
+  "name": "St George's Anglican Church",
+  "city": "Tauranga",
+  "web": "http://www.stgeorgesgatepa.com",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "scotts brewing co": {
+  "name": "Scotts Brewing Co",
+  "city": "",
+  "web": "http://www.scottsbrewing.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "erskine chapel": {
+  "name": "Erskine Chapel",
+  "city": "Wellington",
+  "web": "https://www.erskinechapel.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "willowpark tavern": {
+  "name": "Willowpark Tavern",
+  "city": "Palmerston North",
+  "web": "http://www.willowparktavern.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "vogelmorn bowling club": {
+  "name": "Vogelmorn Bowling Club",
+  "city": "Wellington",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "st peter's cathedral": {
+  "name": "St Peter's Cathedral",
+  "city": "Hamilton",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "dawn oakura": {
+  "name": "Dawn Oakura",
+  "city": "New Plymouth",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "evolution theatre": {
+  "name": "Evolution Theatre",
+  "city": "Gisborne",
+  "web": "https://www.evolutiontheatre.org.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "biddy mulligans": {
+  "name": "Biddy Mulligans",
+  "city": "Hamilton",
+  "web": "https://biddymulligans.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "wellington airport main lounge": {
+  "name": "Wellington Airport Main Lounge",
+  "city": "Wellington",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "sunset bar": {
+  "name": "Sunset Bar",
+  "city": "Auckland",
+  "web": "https://sunsetbar.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "warkworth rsa": {
+  "name": "Warkworth RSA",
+  "city": "Auckland",
+  "web": "http://www.warkworthrsa.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "taylor’s mistake": {
+  "name": "Taylor’s Mistake",
+  "city": "Whitianga",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "el origen": {
+  "name": "El Origen",
+  "city": "Auckland",
+  "web": "http://www.elorigen.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "rangiriri hotel": {
+  "name": "Rangiriri Hotel",
+  "city": "Hamilton",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "the church of jesus christ of latter-day saints": {
+  "name": "The Church of Jesus Christ of Latter-day Saints",
+  "city": "New Plymouth",
+  "web": "https://local.churchofjesuschrist.org/en/nz/new-plymouth/322-mangorei-road",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "takaka memorial library": {
+  "name": "Takaka Memorial Library",
+  "city": "Nelson",
+  "web": "http://www.tasmanlibraries.govt.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "opunake players": {
+  "name": "Opunake Players",
+  "city": "New Plymouth",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "thetahi bar + kitchen": {
+  "name": "TheTahi Bar + Kitchen",
+  "city": "Auckland",
+  "web": "http://www.thetahibar.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "st peter's anglican church": {
+  "name": "St Peter's Anglican Church",
+  "city": "Christchurch",
+  "web": "http://stpeterschurch.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "o.b.e - ocean beach eatery": {
+  "name": "O.B.E - Ocean Beach Eatery",
+  "city": "Palmerston North",
+  "web": "https://www.oceanbeacheatery.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "napier botanical gardens": {
+  "name": "Napier Botanical Gardens",
+  "city": "Napier",
+  "web": "http://www.napier.govt.nz/napier/parks/gardens/botanical-gardens",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "the salvation army, christchurch city": {
+  "name": "The Salvation Army, Christchurch City",
+  "city": "Christchurch",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "st johns bar & eatery": {
+  "name": "St Johns Bar & Eatery",
+  "city": "Wellington",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "dos donkeys": {
+  "name": "Dos Donkeys",
+  "city": "Auckland",
+  "web": "http://www.dosdonkeys.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "riverside park & unison amphitheatre": {
+  "name": "Riverside Park & Unison Amphitheatre",
+  "city": "Taupo",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "ohope beach tavern": {
+  "name": "Ohope Beach Tavern",
+  "city": "",
+  "web": "https://www.ohopeclub.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "hagley park north": {
+  "name": "Hagley Park North",
+  "city": "Christchurch",
+  "web": "https://ccc.govt.nz/parks-and-gardens/hagley-park",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "wilsons hotel": {
+  "name": "Wilsons Hotel",
+  "city": "",
+  "web": "https://www.nourishreefton.com",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "peak house": {
+  "name": "Peak House",
+  "city": "Napier",
+  "web": "http://www.thepeakhouse.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "courtenay place park": {
+  "name": "Courtenay Place Park",
+  "city": "Wellington",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "kismet cocktail & whisky bar": {
+  "name": "Kismet Cocktail & Whisky Bar",
+  "city": "Nelson",
+  "web": "http://www.kismet.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "aum wonderland": {
+  "name": "AUM Wonderland",
+  "city": "Auckland",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "the cellar bar": {
+  "name": "The Cellar Bar",
+  "city": "Auckland",
+  "web": "https://thecellarbar.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "club wairarapa, masterton": {
+  "name": "Club Wairarapa, Masterton",
+  "city": "Masterton",
+  "web": "https://clubwairarapa.com",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "the grand": {
+  "name": "The Grand",
+  "city": "Wellington",
+  "web": "http://www.thegrandwellington.com",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "monsoon bar": {
+  "name": "Monsoon Bar",
+  "city": "",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "the octagon": {
+  "name": "The Octagon",
+  "city": "Dunedin",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "the mangawhai tavern": {
+  "name": "The Mangawhai Tavern",
+  "city": "Whangarei",
+  "web": "http://www.themangawhaitavern.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "the waterfront bar and kitchen": {
+  "name": "The Waterfront Bar and Kitchen",
+  "city": "Wellington",
+  "web": "http://waterfrontbar.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "kiwi spirit distillery": {
+  "name": "Kiwi Spirit Distillery",
+  "city": "Nelson",
+  "web": "https://www.kiwispiritdistillery.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "picton foreshore": {
+  "name": "Picton Foreshore",
+  "city": "Blenheim",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "north hagley park events village": {
+  "name": "North Hagley Park Events Village",
+  "city": "Christchurch",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "top of trafalgar street, nelson": {
+  "name": "Top of Trafalgar Street, Nelson",
+  "city": "Nelson",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "fox & ferret - the palms": {
+  "name": "Fox & Ferret - The Palms",
+  "city": "Christchurch",
+  "web": "https://www.foxandferret.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "the strawberry tree": {
+  "name": "The Strawberry Tree",
+  "city": "",
+  "web": "https://www.strawberrytreekaikoura.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "nauti penguin": {
+  "name": "Nauti Penguin",
+  "city": "Kerikeri",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "the coghill theatre": {
+  "name": "The Coghill Theatre",
+  "city": "Whitianga",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "collingwood tavern": {
+  "name": "Collingwood Tavern",
+  "city": "",
+  "web": "http://www.tinkystavern.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "milford reserve": {
+  "name": "Milford Reserve",
+  "city": "Auckland",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "the assembly": {
+  "name": "The Assembly",
+  "city": "Christchurch",
+  "web": "https://www.theassemblychch.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "tauherenikau racecourse": {
+  "name": "Tauherenikau Racecourse",
+  "city": "Masterton",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "the gateway tavern": {
+  "name": "The Gateway Tavern",
+  "city": "",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "silvan steps amphitheatre": {
+  "name": "Silvan Steps Amphitheatre",
+  "city": "Nelson",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "tauranga harbour bridge": {
+  "name": "Tauranga Harbour Bridge",
+  "city": "Tauranga",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "cornwall park": {
+  "name": "Cornwall Park",
+  "city": "Auckland",
+  "web": "https://cornwallpark.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "wine + food experience marlborough": {
+  "name": "Wine + Food Experience Marlborough",
+  "city": "Blenheim",
+  "web": "http://www.winefoodmarlborough.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "pakawau memorial hall": {
+  "name": "Pakawau Memorial Hall",
+  "city": "",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "macleans park": {
+  "name": "Macleans Park",
+  "city": "Auckland",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "havana eatery and nightlife": {
+  "name": "Havana Eatery And Nightlife",
+  "city": "Tauranga",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "'the chamber' at the piano": {
+  "name": "'The Chamber' at The Piano",
+  "city": "Christchurch",
+  "web": "http://www.thepiano.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "deville cafe & bar": {
+  "name": "DeVille Cafe & Bar",
+  "city": "Nelson",
+  "web": "http://www.devillecafe.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "windmill park": {
+  "name": "Windmill Park",
+  "city": "Auckland",
+  "web": "https://www.aucklandcouncil.govt.nz/parks-recreation/Pages/default.aspx",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "glen eden bowling club": {
+  "name": "Glen Eden Bowling Club",
+  "city": "Auckland",
+  "web": "https://glenedenbowlingclub.org.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "twin pines manor": {
+  "name": "Twin Pines Manor",
+  "city": "Kerikeri",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "adventure park": {
+  "name": "Adventure Park",
+  "city": "Wellington",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "the new plymouth club": {
+  "name": "The New Plymouth Club",
+  "city": "New Plymouth",
+  "web": "https://www.newplymouthclub.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "the woodshed": {
+  "name": "The Woodshed",
+  "city": "Whangarei",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "sawmill cafe": {
+  "name": "Sawmill Cafe",
+  "city": "Auckland",
+  "web": "https://www.leighsawmillcafe.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "scott statue": {
+  "name": "Scott Statue",
+  "city": "Christchurch",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "village green rotorua": {
+  "name": "Village Green Rotorua",
+  "city": "Rotorua",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "whanganui war memorial centre": {
+  "name": "Whanganui War Memorial Centre",
+  "city": "Whanganui",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "cooks saddle cafe": {
+  "name": "Cooks Saddle Cafe",
+  "city": "",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "howick club": {
+  "name": "Howick Club",
+  "city": "Auckland",
+  "web": "http://www.howickclub.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "crab farm winery": {
+  "name": "Crab Farm Winery",
+  "city": "Napier",
+  "web": "http://crabfarmwinery.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "waiheke island resort": {
+  "name": "Waiheke Island Resort",
+  "city": "Auckland",
+  "web": "https://www.waihekeresort.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "the arts centre te matatiki toi ora": {
+  "name": "The Arts Centre Te Matatiki Toi Ora",
+  "city": "Christchurch",
+  "web": "https://www.artscentre.org.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "three parks outdoor arena": {
+  "name": "Three Parks Outdoor Arena",
+  "city": "Queenstown",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "taupo amphitheatre": {
+  "name": "Taupo Amphitheatre",
+  "city": "Taupo",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "western park": {
+  "name": "Western Park",
+  "city": "Auckland",
+  "web": "https://www.aucklandcouncil.govt.nz/en/parks-recreation/find-park-beach/park-detail/151.html",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "boathouse theatre": {
+  "name": "Boathouse Theatre",
+  "city": "Blenheim",
+  "web": "https://boathousetheatre.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "lilyworld cafe, go media stadium": {
+  "name": "Lilyworld Cafe, Go Media Stadium",
+  "city": "Auckland",
+  "web": "https://lilyworld.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "phoenix cabaret": {
+  "name": "Phoenix Cabaret",
+  "city": "Auckland",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "auckland domain band rotunda": {
+  "name": "Auckland Domain Band Rotunda",
+  "city": "Auckland",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "colac bay tavern": {
+  "name": "Colac Bay Tavern",
+  "city": "Invercargill",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "space studio and gallery": {
+  "name": "Space Studio and Gallery",
+  "city": "Whanganui",
+  "web": "https://spacestudiogallery.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "gallagher academy - concert chamber": {
+  "name": "Gallagher Academy - Concert Chamber",
+  "city": "Hamilton",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "stellar restaurant and bar": {
+  "name": "Stellar Restaurant and Bar",
+  "city": "Whanganui",
+  "web": "http://www.stellarbar.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "richmond club, the borough": {
+  "name": "Richmond Club, The Borough",
+  "city": "Christchurch",
+  "web": "http://theborough.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "asgard": {
+  "name": "Asgard",
+  "city": "New Plymouth",
+  "web": "http://taranakimusicsociety.org",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "kowhai park": {
+  "name": "Kowhai Park",
+  "city": "Palmerston North",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "nelson centre of musical arts": {
+  "name": "Nelson Centre of Musical Arts",
+  "city": "Nelson",
+  "web": "http://www.ncma.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "the arts junction": {
+  "name": "The Arts Junction",
+  "city": "Tauranga",
+  "web": "https://www.theartsjunction.org.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "amdram musical theatre": {
+  "name": "Amdram Musical Theatre",
+  "city": "Whanganui",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "clarence st theatre": {
+  "name": "Clarence St Theatre",
+  "city": "Hamilton",
+  "web": "http://www.clarencesttheatre.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "waitara war memorial hall": {
+  "name": "Waitara War Memorial Hall",
+  "city": "New Plymouth",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "matakana country park": {
+  "name": "Matakana Country Park",
+  "city": "Auckland",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "the runholder": {
+  "name": "The Runholder",
+  "city": "Masterton",
+  "web": "https://www.therunholder.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "century theatre": {
+  "name": "Century Theatre",
+  "city": "Napier",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "raumati south memorial hall": {
+  "name": "Raumati South Memorial Hall",
+  "city": "Wellington",
+  "web": "https://www.kapiticoast.govt.nz/services/council-facilities-for-hire/community-venues-for-hire",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "movespace": {
+  "name": "MoveSpace",
+  "city": "Auckland",
+  "web": "http://www.movespace.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "christchurch folk music club": {
+  "name": "Christchurch Folk Music Club",
+  "city": "Christchurch",
+  "web": "http://folkmusic.org.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "waipara hills winery": {
+  "name": "Waipara Hills Winery",
+  "city": "Christchurch",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "indian char bagh garden": {
+  "name": "Indian Char Bagh Garden",
+  "city": "Hamilton",
+  "web": "http://www.hamiltongardens.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "te parapara garden, hamilton gardens": {
+  "name": "Te Parapara Garden, Hamilton Gardens",
+  "city": "Hamilton",
+  "web": "http://www.hamiltongardens.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "te ahu centre": {
+  "name": "Te Ahu Centre",
+  "city": "Kerikeri",
+  "web": "http://www.teahu.org.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "city of wellington pipe band hall": {
+  "name": "City of Wellington Pipe Band Hall",
+  "city": "Wellington",
+  "web": "http://www.cwpipeband.com",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "room twenty5": {
+  "name": "Room TWENTY5",
+  "city": "Nelson",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "queen elizabeth park": {
+  "name": "Queen Elizabeth Park",
+  "city": "Masterton",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "warkworth showgrounds": {
+  "name": "Warkworth Showgrounds",
+  "city": "Auckland",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "whakaipo lodge": {
+  "name": "Whakaipo Lodge",
+  "city": "Taupo",
+  "web": "https://www.whakaipolodge.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "paeroa hotel": {
+  "name": "Paeroa Hotel",
+  "city": "Tauranga",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "ashley reserve": {
+  "name": "Ashley Reserve",
+  "city": "Auckland",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "addison theatre, baycourt": {
+  "name": "Addison Theatre, Baycourt",
+  "city": "Tauranga",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "sherwood": {
+  "name": "Sherwood",
+  "city": "Queenstown",
+  "web": "http://sherwoodqueenstown.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "tauhara retreat centre": {
+  "name": "Tauhara Retreat Centre",
+  "city": "Taupo",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "sharda centre": {
+  "name": "Sharda Centre",
+  "city": "Auckland",
+  "web": "https://shardacentre.com",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "the trafalgar centre": {
+  "name": "The Trafalgar Centre",
+  "city": "Nelson",
+  "web": "https://venues.nelson.govt.nz/our-venues/the-trafalgar-centre",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "three's and seven's records": {
+  "name": "Three's and Seven's Records",
+  "city": "Invercargill",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "civic theatre": {
+  "name": "Civic Theatre",
+  "city": "Invercargill",
+  "web": "https://www.icc.govt.nz/community/community-facilities/civic-theatre",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "toitoi - opera house": {
+  "name": "Toitoi - Opera House",
+  "city": "Napier",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "mayfair theatre": {
+  "name": "Mayfair Theatre",
+  "city": "Dunedin",
+  "web": "http://www.mayfairtheatre.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "warkworth town hall": {
+  "name": "Warkworth Town Hall",
+  "city": "Auckland",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "the fancy cow restaurant & bar": {
+  "name": "The Fancy Cow Restaurant & Bar",
+  "city": "Blenheim",
+  "web": "https://www.thefancycow.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "1903 square": {
+  "name": "1903 Square",
+  "city": "Nelson",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "escape coffee roasters": {
+  "name": "Escape Coffee Roasters",
+  "city": "New Plymouth",
+  "web": "http://www.escapecoffee.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "spiegeltent": {
+  "name": "Spiegeltent",
+  "city": "Auckland",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "gallagher academy - playhouse theatre": {
+  "name": "Gallagher Academy - Playhouse Theatre",
+  "city": "Hamilton",
+  "web": "http://www.waikato.ac.nz/academy",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "x space, baycourt": {
+  "name": "X Space, Baycourt",
+  "city": "Tauranga",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "henderson rsa": {
+  "name": "Henderson RSA",
+  "city": "Auckland",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "the secret garden": {
+  "name": "The Secret Garden",
+  "city": "Tauranga",
+  "web": "http://thesecretgardenwaihibeach.com",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "the original kaipara tavern": {
+  "name": "The Original Kaipara Tavern",
+  "city": "Auckland",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "dome cinema": {
+  "name": "Dome Cinema",
+  "city": "Gisborne",
+  "web": "http://www.domecinema.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "moonwillow manor": {
+  "name": "MoonWillow Manor",
+  "city": "Auckland",
+  "web": "https://www.quietmage.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "molly b's restaurant & bar": {
+  "name": "Molly B's Restaurant & Bar",
+  "city": "Nelson",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "prince albert hotel": {
+  "name": "Prince Albert Hotel",
+  "city": "Nelson",
+  "web": "https://www.theprincealbert.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "whitehaven theatre marlborough": {
+  "name": "Whitehaven Theatre Marlborough",
+  "city": "Blenheim",
+  "web": "https://www.whitehaventheatre.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ }
+}
