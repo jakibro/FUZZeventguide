@@ -18,8 +18,31 @@ function robotsAllows(txt, path) { if (txt == null) return true; let on = false,
 const LISTING = /(whats?-?on|events?|gigs?|shows?|calendar|live-?music|tickets?|programme|program|schedule|upcoming)/i;
 const walk = (n, out) => { if (!n || typeof n !== 'object') return; if (Array.isArray(n)) { n.forEach((x) => walk(x, out)); return; } const t = [].concat(n['@type'] || []); if (t.some((x) => /Event$/.test(String(x)))) out.push(n); for (const k of Object.keys(n)) if (k !== '@type') walk(n[k], out); };
 const txt = (x) => String(Array.isArray(x) ? x[0] : x || '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#0?39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
-const abs = (u, base) => { try { return new URL(u, base).href; } catch (e) { return ''; } };
+const abs = (u, base) => { if (!u) return ''; try { return new URL(u, base).href; } catch (e) { return ''; } };
 const isTicket = (u) => { try { return TICKET.test(new URL(u).hostname); } catch (e) { return false; } };
+
+const mkEv = (name, sd, url, ticket, perf, desc, page) => {
+  const date = /^\d{4}-\d{2}-\d{2}/.test(sd) ? sd.slice(0, 10) : ''; name = txt(name); if (!date || date < today || date > horizon || !name || name.length < 3) return null;
+  const tm = /[T ](\d{2}):(\d{2})/.exec(sd); let time = ''; if (tm && !(tm[1] === '00' && tm[2] === '00')) { let h = +tm[1]; const ap = h >= 12 ? 'pm' : 'am'; h = h % 12 || 12; time = h + (tm[2] !== '00' ? ':' + tm[2] : '') + ap; }
+  const u = url ? abs(url, page) : '', t = ticket ? abs(ticket, page) : '';
+  return { name, date, time, url: u || page, ticket: t && isTicket(t) ? t : (u && isTicket(u) ? u : t), perf: perf || [], desc: txt(desc).slice(0, 600) };
+};
+const nzDate = (ms) => new Date(+ms).toLocaleDateString('en-CA', { timeZone: 'Pacific/Auckland' }) + 'T' + new Date(+ms).toLocaleTimeString('en-GB', { timeZone: 'Pacific/Auckland', hour12: false }).slice(0, 5);
+/* Squarespace: the page's own events collection also comes as JSON when you add ?format=json (only if robots.txt allows it) */
+function sqsEvents(j, page) { const arr = [...(j.upcoming || []), ...(j.items || [])]; return arr.map((i) => { const body = String(i.body || '') + String(i.excerpt || ''); const tk = [...body.matchAll(/href=["']([^"']+)["']/gi)].map((m) => abs(m[1], page)).find((u) => u && isTicket(u)) || ''; return mkEv(i.title, i.startDate ? nzDate(i.startDate) : '', i.fullUrl, tk, [], body, page); }).filter(Boolean); }
+/* Squarespace / generic server-rendered lists: each <article> holding a heading and a <time datetime> */
+function blockEvents(html, page) {
+  const out = []; for (const m of html.matchAll(/<(article|li|div)\b[^>]*class=["'][^"']*(event|gig|show)[^"']*["'][^>]*>([\s\S]*?)<\/\1>/gi)) {
+    const b = m[3]; if (b.length > 6000) continue; const t = /<time[^>]*datetime=["']([^"']+)["']/i.exec(b); if (!t) continue; const h = /<h[1-4][^>]*>([\s\S]*?)<\/h[1-4]>/i.exec(b); if (!h) continue;
+    const a = /<a[^>]+href=["']([^"']+)["']/i.exec(h[1]) || /<a[^>]+href=["']([^"']+)["']/i.exec(b), tk = [...b.matchAll(/href=["']([^"']+)["']/gi)].map((x) => abs(x[1], page)).find((u) => u && isTicket(u)) || '';
+    const e = mkEv(h[1], t[1], a ? a[1] : '', tk, [], '', page); if (e) out.push(e);
+  } return out;
+}
+/* iCal feeds some sites publish for their calendar */
+function icsEvents(txtI, page) { const out = []; for (const b of txtI.split('BEGIN:VEVENT').slice(1)) { const f = (k) => { const m = new RegExp('^' + k + '[^:\\r\\n]*:(.*(?:\\r?\\n[ \\t].*)*)', 'mi').exec(b); return m ? m[1].replace(/\r?\n[ \t]/g, '').replace(/\\n/g, ' ').replace(/\\,/g, ',').trim() : ''; }; const d = /^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2}))?/.exec(f('DTSTART')); if (!d) continue; const e = mkEv(f('SUMMARY'), d[1] + '-' + d[2] + '-' + d[3] + (d[4] ? 'T' + d[4] + ':' + d[5] : ''), f('URL'), '', [], f('DESCRIPTION'), page); if (e) out.push(e); } return out; }
+/* WordPress "The Events Calendar" plugin REST feed */
+function tribeEvents(j, page) { return (j.events || []).map((e) => mkEv(e.title, String(e.start_date || '').replace(' ', 'T'), e.url, e.website, [], e.description, page)).filter(Boolean); }
+const platformOf = (h) => /static1\.squarespace|squarespace\.com|sqs-/i.test(h) ? 'Squarespace' : /wp-content|wp-json/i.test(h) ? 'WordPress' : /wixstatic|wix\.com/i.test(h) ? 'Wix' : /shopify/i.test(h) ? 'Shopify' : /webflow/i.test(h) ? 'Webflow' : /weebly/i.test(h) ? 'Weebly' : '';
 function eventsOf(html, page) {
   const out = [];
   for (const m of html.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) { let j; try { j = JSON.parse(m[1].trim()); } catch (e) { continue; } walk(j, out); }
@@ -35,16 +58,28 @@ function eventsOf(html, page) {
   }).filter(Boolean);
 }
 async function readVenue(web) {
-  const base = new URL(web), res = { pages: [], events: [], ticketHosts: [] }, seen = new Set();
-  const rob = await fetchText(base.origin + '/robots.txt', 8000), ok = (u) => robotsAllows(rob, new URL(u).pathname || '/');
+  const base = new URL(web), res = { pages: [], events: [], ticketHosts: [], platform: '', how: [] }, seen = new Set();
+  const rob = await fetchText(base.origin + '/robots.txt', 8000), ok = (u) => { const x = new URL(u); return robotsAllows(rob, x.pathname + x.search); };
   const get = async (u) => { if (seen.has(u) || !ok(u)) return null; seen.add(u); await sleep(1500); const h = await fetchText(u); if (!h) return null; res.pages.push(u); return h; };
-  const home = await get(web); if (!home) return res;
+  const home = await get(web); if (!home) { res.how.push('homepage blocked or unreachable'); return res; }
+  res.platform = platformOf(home);
   const pageHtml = [[web, home]];
   const links = [...new Set([...home.matchAll(/href=["']([^"'#]+)["']/gi)].map((x) => abs(x[1], web)).filter((u) => u && new URL(u).origin === base.origin && LISTING.test(new URL(u).pathname) && !/\.(jpe?g|png|pdf|gif|webp)$/i.test(u)))].slice(0, 4);
   for (const u of links) { const h = await get(u); if (h) pageHtml.push([u, h]); }
-  const th = new Set(); for (const [u, h] of pageHtml) { for (const e of eventsOf(h, u)) res.events.push(e); for (const m of h.matchAll(/href=["']([^"']+)["']/gi)) { const a = abs(m[1], u); if (a && isTicket(a)) th.add(new URL(a).hostname.replace(/^www\./, '')); } }
-  res.ticketHosts = [...th].slice(0, 6);
-  const seenE = new Set(); res.events = res.events.filter((e) => { const k = e.date + norm(e.name); if (seenE.has(k)) return false; seenE.add(k); return true; }).slice(0, 80);
+  const ev = []; const th = new Set();
+  for (const [u, h] of pageHtml) {
+    const a = eventsOf(h, u); if (a.length) res.how.push('structured data'); ev.push(...a);
+    const b = blockEvents(h, u); if (b.length) res.how.push('event list on page'); ev.push(...b);
+    for (const m of h.matchAll(/href=["']([^"']+)["']/gi)) { const x = abs(m[1], u); if (x && isTicket(x)) th.add(new URL(x).hostname.replace(/^www\./, '')); }
+    for (const m of h.matchAll(/href=["']([^"']+\.ics[^"']*|webcal:[^"']+)["']/gi)) { const x = abs(m[1].replace(/^webcal:/i, 'https:'), u); if (x && !seen.has(x) && ok(x)) { seen.add(x); await sleep(1500); const t = await fetchText(x); if (t && /BEGIN:VEVENT/.test(t)) { const c = icsEvents(t, u); if (c.length) res.how.push('calendar feed'); ev.push(...c); } } }
+  }
+  if (!ev.length && (res.platform === 'Squarespace' || links.length)) for (const u of links.filter((x) => !/\?/.test(x)).slice(0, 3)) {
+    const ju = u + '?format=json'; if (!ok(ju)) { res.how.push('json feed not allowed by robots.txt'); continue; } await sleep(1500); const t = await fetchText(ju); if (!t || t[0] !== '{') continue; try { const c = sqsEvents(JSON.parse(t), u); if (c.length) { res.how.push('Squarespace feed'); ev.push(...c); break; } } catch (e) { /* skip */ }
+  }
+  if (!ev.length && (res.platform === 'WordPress' || /tribe-events/i.test(home))) { const tu = base.origin + '/wp-json/tribe/events/v1/events?per_page=50&start_date=' + today; if (ok(tu)) { await sleep(1500); const t = await fetchText(tu); try { const c = tribeEvents(JSON.parse(t), web); if (c.length) { res.how.push('WordPress events feed'); ev.push(...c); } } catch (e) { /* skip */ } } }
+  if (!ev.length) res.how.push(links.length ? 'listing page has no readable events (probably loaded by script, an image, or a Facebook embed)' : 'no events page found from the homepage');
+  res.ticketHosts = [...th].slice(0, 6); res.how = [...new Set(res.how)];
+  const seenE = new Set(); res.events = ev.filter((e) => { const k = e.date + norm(e.name); if (seenE.has(k)) return false; seenE.add(k); return true; }).slice(0, 80);
   return res;
 }
 /* venues + their coordinates from the existing guides (needed to put a pin down) */
@@ -57,7 +92,7 @@ sites.sort((a, b) => (b.manual - a.manual));
 console.log('venue websites to read:', sites.length);
 const out = readJSON('data/venue-gigs.json', { venues: {} }); out.venues = out.venues || {};
 let idx = 0, done = 0, found = 0, ticketed = 0;
-async function worker() { while (idx < sites.length) { if ((Date.now() - t0) / 6e4 > MINUTES) return; const s = sites[idx++]; try { const r = await readVenue(s.web); out.venues[s.k] = { name: s.name, city: s.city, web: s.web, at: today, pages: r.pages.length, ticketHosts: r.ticketHosts, events: r.events }; found += r.events.length; ticketed += r.events.filter((e) => e.ticket).length; } catch (e) { out.venues[s.k] = { name: s.name, city: s.city, web: s.web, at: today, error: String(e.message).slice(0, 80), events: [] }; } done++; if (done % 20 === 0) fs.writeFileSync('data/venue-gigs.json', JSON.stringify(out)); } }
+async function worker() { while (idx < sites.length) { if ((Date.now() - t0) / 6e4 > MINUTES) return; const s = sites[idx++]; try { const r = await readVenue(s.web); out.venues[s.k] = { name: s.name, city: s.city, web: s.web, at: today, pages: r.pages.length, platform: r.platform, how: r.how, ticketHosts: r.ticketHosts, events: r.events }; found += r.events.length; ticketed += r.events.filter((e) => e.ticket).length; } catch (e) { out.venues[s.k] = { name: s.name, city: s.city, web: s.web, at: today, error: String(e.message).slice(0, 80), events: [] }; } done++; if (done % 20 === 0) fs.writeFileSync('data/venue-gigs.json', JSON.stringify(out)); } }
 await Promise.all(Array.from({ length: POOL }, worker));
 out.at = today; fs.writeFileSync('data/venue-gigs.json', JSON.stringify(out));
 /* new gigs for the map: only structured events not already in the other guides */
