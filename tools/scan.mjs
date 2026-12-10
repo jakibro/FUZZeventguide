@@ -74,7 +74,10 @@ async function cityCentre(city) {
   const k = 'city|' + norm(city); if (vcache[k]) return vcache[k];
   const j = await nom(city + ', New Zealand', 1); if (!j[0]) return null; vcache[k] = [+j[0].lat, +j[0].lon]; return vcache[k];
 }
+/* the guide lists Cuba St Tavern gigs as just "Cuba Street" (the street, not a venue) */
+const VENUE_ALIAS = { 'cubastreet|wellington': 'Cuba St Tavern' };
 async function venueFor(name, city) {
+  name = VENUE_ALIAS[norm(name) + '|' + norm(city)] || name;
   const k = knownKey(name); if (k) return { key: k, known: true };
   const ck = norm(name) + '|' + norm(city); const key = 'u-' + slug(name) + slug(city).slice(0, 4);
   if (vcache[ck]) return { key, v: vcache[ck] };
