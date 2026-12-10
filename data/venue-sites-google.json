@@ -1888,5 +1888,82 @@
   "web": "https://www.whitehaventheatre.co.nz",
   "src": "Google Places",
   "at": "2026-12-10"
+ },
+ "brew moon": {
+  "name": "Brew Moon",
+  "city": "Christchurch",
+  "web": "http://www.brewmoon.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "roots bar": {
+  "name": "Roots Bar",
+  "city": "Nelson",
+  "web": "https://www.rootsbar.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "hygge at clifton bay": {
+  "name": "Hygge at Clifton Bay",
+  "city": "Napier",
+  "web": "http://hyggeatcliftonbay.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "dairy flat community hall": {
+  "name": "Dairy Flat Community Hall",
+  "city": "Auckland",
+  "web": "http://www.dairyflatlive.com",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "club waimea": {
+  "name": "Club Waimea",
+  "city": "Nelson",
+  "web": "https://www.clubwaimea.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "woodstock hotel": {
+  "name": "Woodstock Hotel",
+  "city": "Greymouth",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "formerly the blackball hilton": {
+  "name": "Formerly the Blackball Hilton",
+  "city": "Greymouth",
+  "web": "http://www.blackballhilton.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "evil genius bar": {
+  "name": "Evil Genius Bar",
+  "city": "Lyttelton",
+  "web": "https://www.evilgenius.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "everybody's theatre": {
+  "name": "Everybody's Theatre",
+  "city": "New Plymouth",
+  "web": "http://www.everybodystheatre.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "park cafe": {
+  "name": "Park Cafe",
+  "city": "Nelson",
+  "web": "http://parkcafe.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-10"
+ },
+ "picton little theatre": {
+  "name": "Picton Little Theatre",
+  "city": "Blenheim",
+  "web": "http://pictonlittletheatre.com",
+  "src": "Google Places",
+  "at": "2026-12-10"
  }
 }

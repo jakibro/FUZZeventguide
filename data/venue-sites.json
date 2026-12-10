@@ -395,8 +395,14 @@
   "city": "Auckland",
   "web": "",
   "webSrc": "",
-  "emails": [],
-  "at": "2026-12-10"
+  "emails": [
+   {
+    "e": "info@dairyflatlive.com",
+    "page": "http://www.dairyflatlive.com"
+   }
+  ],
+  "at": "2026-12-10",
+  "viaGoogle": true
  },
  "studio": {
   "v": 2,
@@ -837,8 +843,14 @@
   "city": "Greymouth",
   "web": "",
   "webSrc": "",
-  "emails": [],
-  "at": "2026-12-10"
+  "emails": [
+   {
+    "e": "bbhilton@xtra.co.nz",
+    "page": "http://www.blackballhilton.co.nz"
+   }
+  ],
+  "at": "2026-12-10",
+  "viaGoogle": true
  },
  "artworks theatre": {
   "v": 2,
@@ -1023,7 +1035,8 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-10",
+  "viaGoogle": true
  },
  "mr illingsworth": {
   "v": 2,
@@ -3739,6 +3752,250 @@
     "page": "OpenStreetMap"
    }
   ],
+  "at": "2026-12-10"
+ },
+ "brew moon": {
+  "v": 2,
+  "name": "Brew Moon",
+  "city": "Christchurch",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-10",
+  "viaGoogle": true
+ },
+ "the crown hotel": {
+  "v": 2,
+  "name": "The Crown Hotel",
+  "city": "Dunedin",
+  "web": "https://crownhotel.co.nz",
+  "webSrc": "Guessed domain, name checked on the page",
+  "emails": [
+   {
+    "e": "jonesatthecrown@gmail.com",
+    "page": "OpenStreetMap"
+   }
+  ],
+  "at": "2026-12-10"
+ },
+ "roots bar": {
+  "v": 2,
+  "name": "Roots Bar",
+  "city": "Nelson",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-10",
+  "viaGoogle": true
+ },
+ "hygge at clifton bay": {
+  "v": 2,
+  "name": "Hygge at Clifton Bay",
+  "city": "Napier",
+  "web": "",
+  "webSrc": "",
+  "emails": [
+   {
+    "e": "infohygge@cliftonbaycafe.co.nz",
+    "page": "http://hyggeatcliftonbay.nz"
+   }
+  ],
+  "at": "2026-12-10",
+  "viaGoogle": true
+ },
+ "sydenham underpass": {
+  "v": 2,
+  "name": "Sydenham Underpass",
+  "city": "Christchurch",
+  "web": "https://sydenhamunderpass.com",
+  "webSrc": "Guessed domain, name checked on the page",
+  "emails": [],
+  "at": "2026-12-10"
+ },
+ "club waimea": {
+  "v": 2,
+  "name": "Club Waimea",
+  "city": "Nelson",
+  "web": "",
+  "webSrc": "",
+  "emails": [
+   {
+    "e": "reception@clubwaimea.co.nz",
+    "page": "https://www.clubwaimea.co.nz"
+   }
+  ],
+  "at": "2026-12-10",
+  "viaGoogle": true
+ },
+ "everybody's theatre": {
+  "v": 2,
+  "name": "Everybody's Theatre",
+  "city": "New Plymouth",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-10",
+  "viaGoogle": true
+ },
+ "park cafe": {
+  "v": 2,
+  "name": "Park Cafe",
+  "city": "Nelson",
+  "web": "",
+  "webSrc": "",
+  "emails": [
+   {
+    "e": "info@parkcafe.co.nz",
+    "page": "http://parkcafe.co.nz"
+   }
+  ],
+  "at": "2026-12-10",
+  "viaGoogle": true
+ },
+ "the apartment": {
+  "v": 2,
+  "name": "THE APARTMENT",
+  "city": "Auckland",
+  "web": "https://apartment.nz",
+  "webSrc": "Guessed domain, name checked on the page",
+  "emails": [
+   {
+    "e": "kerrie@apartments.co.nz",
+    "page": "https://apartment.nz"
+   },
+   {
+    "e": "rob@apartments.co.nz",
+    "page": "https://apartment.nz"
+   }
+  ],
+  "at": "2026-12-10"
+ },
+ "newtown": {
+  "v": 2,
+  "name": "Newtown",
+  "city": "Wellington",
+  "web": "https://newtown.org.nz",
+  "webSrc": "Guessed domain, name checked on the page",
+  "emails": [
+   {
+    "e": "newtownwellington@gmail.com",
+    "page": "https://newtown.org.nz/contact/"
+   }
+  ],
+  "at": "2026-12-10"
+ },
+ "ayrburn": {
+  "v": 2,
+  "name": "Ayrburn",
+  "city": "Queenstown",
+  "web": "https://ayrburn.co.nz",
+  "webSrc": "Guessed domain, name checked on the page",
+  "emails": [],
+  "at": "2026-12-10"
+ },
+ "regent theatre|greymouth": {
+  "v": 2,
+  "name": "Regent Theatre",
+  "city": "Greymouth",
+  "web": "https://regenttheatre.co.nz",
+  "webSrc": "Guessed domain, name checked on the page",
+  "emails": [],
+  "at": "2026-12-10"
+ },
+ "ōkahukura": {
+  "v": 2,
+  "name": "Ōkahukura",
+  "city": "Tauranga",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-10"
+ },
+ "taylor’s mistake": {
+  "v": 2,
+  "name": "Taylor’s Mistake",
+  "city": "Whitianga",
+  "web": "https://taylorsmistake.com",
+  "webSrc": "Guessed domain, name checked on the page",
+  "emails": [],
+  "at": "2026-12-10"
+ },
+ "monsoon bar": {
+  "v": 2,
+  "name": "Monsoon Bar",
+  "city": "",
+  "web": "https://monsoonbar.co.nz",
+  "webSrc": "Guessed domain, name checked on the page",
+  "emails": [
+   {
+    "e": "hello@rainforest.nz",
+    "page": "https://monsoonbar.co.nz"
+   }
+  ],
+  "at": "2026-12-10"
+ },
+ "the octagon": {
+  "v": 2,
+  "name": "The Octagon",
+  "city": "Dunedin",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-10"
+ },
+ "picton little theatre": {
+  "v": 2,
+  "name": "Picton Little Theatre",
+  "city": "Blenheim",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-10",
+  "viaGoogle": true
+ },
+ "twin pines manor": {
+  "v": 2,
+  "name": "Twin Pines Manor",
+  "city": "Kerikeri",
+  "web": "https://twinpinesmanor.co.nz",
+  "webSrc": "Guessed domain, name checked on the page",
+  "emails": [],
+  "at": "2026-12-10"
+ },
+ "the woodshed": {
+  "v": 2,
+  "name": "The Woodshed",
+  "city": "Whangarei",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-10"
+ },
+ "phoenix cabaret": {
+  "v": 2,
+  "name": "Phoenix Cabaret",
+  "city": "Auckland",
+  "web": "https://phoenixcabaret.co.nz",
+  "webSrc": "Guessed domain, name checked on the page",
+  "emails": [],
+  "at": "2026-12-10"
+ },
+ "matakana country park": {
+  "v": 2,
+  "name": "Matakana Country Park",
+  "city": "Auckland",
+  "web": "https://matakanacountrypark.co.nz",
+  "webSrc": "Guessed domain, name checked on the page",
+  "emails": [],
+  "at": "2026-12-10"
+ },
+ "henderson rsa": {
+  "v": 2,
+  "name": "Henderson RSA",
+  "city": "Auckland",
+  "web": "https://hendersonrsa.co.nz",
+  "webSrc": "Guessed domain, name checked on the page",
+  "emails": [],
   "at": "2026-12-10"
  }
 }
