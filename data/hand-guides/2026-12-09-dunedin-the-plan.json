@@ -19,12 +19,16 @@
   "No. 8 Distillery": {
    "street": "90 Bond Street"
   },
-  "Dubplates": {},
+  "Dubplates": {
+   "street": "1 Harvey Street, Waitati"
+  },
   "Toitū Otago Settlers Museum": {},
   "Tūhura Otago Museum": {
    "street": "419 Great King Street"
   },
-  "Waiputai Hub": {},
+  "Waiputai Hub": {
+   "street": "10 Stephenson Street, Warrington"
+  },
   "Albar": {},
   "The Bog": {}
  },
