@@ -7679,16 +7679,7 @@ async function packArtist(a) {
   }
   return packBlobs(c);
 }
-const FRIENDS = (() => {
-  try {
-    const q = new URLSearchParams(location.search).get("friends");
-    if (q === "1") localStorage.setItem("fuzz_friends", "1");
-    if (q === "0") localStorage.removeItem("fuzz_friends");
-    return localStorage.getItem("fuzz_friends") === "1";
-  } catch (e) {
-    return false;
-  }
-})();
+const FRIENDS = !!window.FUZZ_FRIENDS;
 function FlagProblem({ tab, selId, city }) {
   const KEY = "fuzz_proto_flags";
   const [open, setOpen] = useState(false);
