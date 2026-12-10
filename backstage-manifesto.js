@@ -34,6 +34,8 @@ ITEMS: [
 ['build','Later','Server side with Hamish','Accounts, favourites, reports and the Report button need somewhere to live.'],
 ['build','Later','Auckland and Melbourne polish',''],
 ['build','Launch','Set up an email service so the weekly venue emails send themselves','Needs a free-tier sender (Resend or Brevo), a domain with SPF and DKIM set up, and somewhere for the review and claim links to land (a server, with Hamish). Until then the Email drafts tab on Outreach opens each email in your own mail app.'],
+['build','Launch','Venue logins and photo upload (needs the server side)','Each venue gets its own sign-in to check its gigs and upload a photo. Use an emailed one-tap sign-in link, not passwords. Needs somewhere to store accounts and receive uploads (Hamish). Until then venues reply to the email with a photo and say it is OK to use.'],
+['build','Launch','Soft-launch to venues 1 to 2 weeks before the public launch','Send the venue emails first so they can correct gigs and send photos, and word spreads. Venue-supplied photos replace the Google and Spotify images on the launch blocker list.'],
 ['build','Launch','Add a one-click unsubscribe link and an unsubscribe list to the venue emails','Replying "stop" works for now. Automatic sending needs a real unsubscribe link that is honoured at once.'],
 ['data','Free and instant','Ticketmaster Discovery API key (covers Moshtix events too)','5,000 calls a day. developer.ticketmaster.com'],
 ['data','Free and instant','Eventfinda API v2 login','Standard access instantly; email support@eventfinda.co.nz for fuller access.'],
