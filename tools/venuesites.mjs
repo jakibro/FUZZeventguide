@@ -35,7 +35,7 @@ const STOP = new Set(['the', 'bar', 'cafe', 'hotel', 'club', 'and', 'tavern', 't
 async function guessSite(v) {
   const words = v.name.toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(Boolean); if (!words.length) return null;
   const full = words.join(''), noThe = words.filter((w) => w !== 'the').join(''), core = words.filter((w) => !STOP.has(w)).join('');
-  const bases = [...new Set([full, noThe, core].filter((b) => b.length >= 4 && b.length <= 30))], tlds = ['.co.nz', '.nz', '.com', '.org.nz', '.com.au'];
+  const bases = [...new Set([full, noThe, core].filter((b) => b.length >= 4 && b.length <= 30))], tlds = ['.co.nz', '.nz', '.com', '.org.nz'];
   for (const b of bases) for (const t of tlds) {
     const host = b + t; try { await dns.resolve4(host); } catch (e) { continue; }
     for (const u of ['https://' + host, 'https://www.' + host]) {
@@ -43,7 +43,8 @@ async function guessSite(v) {
       const head = ((/<title[^>]*>([^<]*)<\/title>/i.exec(html) || [])[1] || '') + ' ' + ((/property=["']og:site_name["'][^>]*content=["']([^"']*)/i.exec(html) || [])[1] || '') + ' ' + ((/<h1[^>]*>([\s\S]*?)<\/h1>/i.exec(html) || [])[1] || '').replace(/<[^>]+>/g, ' ');
       const hn = nrm(head), want = nrm(v.name.replace(/^the\s+/i, ''));
       const nz = /\.nz$/.test(host) || /new zealand|aotearoa|\bNZ\b/i.test(html.slice(0, 200000)) || (v.city && html.toLowerCase().includes(v.city.toLowerCase()));
-      if (want.length >= 4 && hn.includes(want) && nz) return clean(u);
+      const cityIn = !v.city || html.toLowerCase().includes(v.city.toLowerCase()), oneWord = words.filter((w) => w !== 'the').length < 2;
+      if (want.length >= 4 && hn.includes(want) && nz && (!oneWord || cityIn)) return clean(u);
     }
   }
   return null;

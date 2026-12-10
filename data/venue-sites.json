@@ -26,15 +26,6 @@
   "emails": [],
   "at": "2026-12-10"
  },
- "brew moon": {
-  "v": 2,
-  "name": "Brew Moon",
-  "city": "Christchurch",
-  "web": "https://brewmoon.co.nz",
-  "webSrc": "Guessed domain, name checked on the page",
-  "emails": [],
-  "at": "2026-12-10"
- },
  "space academy": {
   "v": 2,
   "name": "Space Academy",
@@ -339,29 +330,6 @@
   "emails": [],
   "at": "2026-12-10"
  },
- "roots bar": {
-  "v": 2,
-  "name": "Roots Bar",
-  "city": "Nelson",
-  "web": "https://www.rootsbar.co.nz",
-  "webSrc": "Guessed domain, name checked on the page",
-  "emails": [],
-  "at": "2026-12-10"
- },
- "hygge at clifton bay": {
-  "v": 2,
-  "name": "Hygge at Clifton Bay",
-  "city": "Napier",
-  "web": "https://hyggeatcliftonbay.co.nz",
-  "webSrc": "Guessed domain, name checked on the page",
-  "emails": [
-   {
-    "e": "infohygge@cliftonbaycafe.co.nz",
-    "page": "https://hyggeatcliftonbay.co.nz"
-   }
-  ],
-  "at": "2026-12-10"
- },
  "porridge watson": {
   "v": 2,
   "name": "Porridge Watson",
@@ -498,20 +466,6 @@
    {
     "e": "admin@audiofoundation.org.nz",
     "page": "https://www.audiofoundation.org.nz"
-   }
-  ],
-  "at": "2026-12-10"
- },
- "the crown hotel": {
-  "v": 2,
-  "name": "The Crown Hotel",
-  "city": "Dunedin",
-  "web": "https://thecrownhotel.com.au",
-  "webSrc": "Guessed domain, name checked on the page",
-  "emails": [
-   {
-    "e": "jonesatthecrown@gmail.com",
-    "page": "OpenStreetMap"
    }
   ],
   "at": "2026-12-10"
@@ -656,15 +610,6 @@
   ],
   "at": "2026-12-10",
   "viaGoogle": true
- },
- "sydenham underpass": {
-  "v": 2,
-  "name": "Sydenham Underpass",
-  "city": "Christchurch",
-  "web": "https://sydenhamunderpass.com",
-  "webSrc": "Guessed domain, name checked on the page",
-  "emails": [],
-  "at": "2026-12-10"
  },
  "hibiscus coast rsa": {
   "v": 2,
@@ -866,20 +811,6 @@
   "web": "https://waipunahotel.co.nz",
   "webSrc": "OpenStreetMap",
   "emails": [],
-  "at": "2026-12-10"
- },
- "club waimea": {
-  "v": 2,
-  "name": "Club Waimea",
-  "city": "Nelson",
-  "web": "https://clubwaimea.co.nz",
-  "webSrc": "Guessed domain, name checked on the page",
-  "emails": [
-   {
-    "e": "reception@clubwaimea.co.nz",
-    "page": "https://clubwaimea.co.nz"
-   }
-  ],
   "at": "2026-12-10"
  },
  "auckland town hall": {
@@ -1440,15 +1371,6 @@
   "emails": [],
   "at": "2026-12-10"
  },
- "everybody's theatre": {
-  "v": 2,
-  "name": "Everybody's Theatre",
-  "city": "New Plymouth",
-  "web": "https://everybodystheatre.co.nz",
-  "webSrc": "Guessed domain, name checked on the page",
-  "emails": [],
-  "at": "2026-12-10"
- },
  "t.b.a.": {
   "v": 2,
   "name": "T.B.A.",
@@ -1620,20 +1542,6 @@
   ],
   "at": "2026-12-10"
  },
- "park cafe": {
-  "v": 2,
-  "name": "Park Cafe",
-  "city": "Nelson",
-  "web": "https://parkcafe.co.nz",
-  "webSrc": "Guessed domain, name checked on the page",
-  "emails": [
-   {
-    "e": "info@parkcafe.co.nz",
-    "page": "https://parkcafe.co.nz"
-   }
-  ],
-  "at": "2026-12-10"
- },
  "donegal house": {
   "v": 2,
   "name": "Donegal House",
@@ -1724,15 +1632,6 @@
   ],
   "at": "2026-12-10",
   "viaGoogle": true
- },
- "the apartment": {
-  "v": 2,
-  "name": "THE APARTMENT",
-  "city": "Auckland",
-  "web": "https://apartment.co.nz",
-  "webSrc": "Guessed domain, name checked on the page",
-  "emails": [],
-  "at": "2026-12-10"
  },
  "mesoverse": {
   "v": 2,
@@ -1832,20 +1731,6 @@
   ],
   "at": "2026-12-10",
   "viaGoogle": true
- },
- "newtown": {
-  "v": 2,
-  "name": "Newtown",
-  "city": "Wellington",
-  "web": "https://newtown.org.nz",
-  "webSrc": "Guessed domain, name checked on the page",
-  "emails": [
-   {
-    "e": "newtownwellington@gmail.com",
-    "page": "https://newtown.org.nz/contact/"
-   }
-  ],
-  "at": "2026-12-10"
  },
  "wellington town hall": {
   "v": 2,
@@ -2019,20 +1904,6 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
- },
- "ōkahukura": {
-  "v": 2,
-  "name": "Ōkahukura",
-  "city": "Tauranga",
-  "web": "https://kahukura.co.nz",
-  "webSrc": "Guessed domain, name checked on the page",
-  "emails": [
-   {
-    "e": "kairuruku@kahukura.co.nz",
-    "page": "https://kahukura.co.nz"
-   }
-  ],
   "at": "2026-12-10"
  },
  "pitt st methodist church": {
@@ -2255,15 +2126,6 @@
   "emails": [],
   "at": "2026-12-10",
   "viaGoogle": true
- },
- "taylor’s mistake": {
-  "v": 2,
-  "name": "Taylor’s Mistake",
-  "city": "Whitianga",
-  "web": "https://taylorsmistake.com",
-  "webSrc": "Guessed domain, name checked on the page",
-  "emails": [],
-  "at": "2026-12-10"
  },
  "el origen": {
   "v": 2,
@@ -2551,29 +2413,6 @@
   ],
   "at": "2026-12-10",
   "viaGoogle": true
- },
- "monsoon bar": {
-  "v": 2,
-  "name": "Monsoon Bar",
-  "city": "",
-  "web": "https://monsoonbar.co.nz",
-  "webSrc": "Guessed domain, name checked on the page",
-  "emails": [
-   {
-    "e": "hello@rainforest.nz",
-    "page": "https://monsoonbar.co.nz"
-   }
-  ],
-  "at": "2026-12-10"
- },
- "the octagon": {
-  "v": 2,
-  "name": "The Octagon",
-  "city": "Dunedin",
-  "web": "https://octagon.co.nz",
-  "webSrc": "Guessed domain, name checked on the page",
-  "emails": [],
-  "at": "2026-12-10"
  },
  "the mangawhai tavern": {
   "v": 2,
@@ -2876,15 +2715,6 @@
   "emails": [],
   "at": "2026-12-10"
  },
- "picton little theatre": {
-  "v": 2,
-  "name": "Picton Little Theatre",
-  "city": "Blenheim",
-  "web": "https://pictonlittletheatre.com",
-  "webSrc": "Guessed domain, name checked on the page",
-  "emails": [],
-  "at": "2026-12-10"
- },
  "deville cafe & bar": {
   "v": 2,
   "name": "DeVille Cafe & Bar",
@@ -2924,15 +2754,6 @@
   "emails": [],
   "at": "2026-12-10"
  },
- "twin pines manor": {
-  "v": 2,
-  "name": "Twin Pines Manor",
-  "city": "Kerikeri",
-  "web": "https://twinpinesmanor.co.nz",
-  "webSrc": "Guessed domain, name checked on the page",
-  "emails": [],
-  "at": "2026-12-10"
- },
  "adventure park": {
   "v": 2,
   "name": "Adventure Park",
@@ -2951,15 +2772,6 @@
   "emails": [],
   "at": "2026-12-10",
   "viaGoogle": true
- },
- "the woodshed": {
-  "v": 2,
-  "name": "The Woodshed",
-  "city": "Whangarei",
-  "web": "https://thewoodshed.com.au",
-  "webSrc": "Guessed domain, name checked on the page",
-  "emails": [],
-  "at": "2026-12-10"
  },
  "sawmill cafe": {
   "v": 2,
@@ -3169,15 +2981,6 @@
   "at": "2026-12-10",
   "viaGoogle": true
  },
- "phoenix cabaret": {
-  "v": 2,
-  "name": "Phoenix Cabaret",
-  "city": "Auckland",
-  "web": "https://phoenixcabaret.co.nz",
-  "webSrc": "Guessed domain, name checked on the page",
-  "emails": [],
-  "at": "2026-12-10"
- },
  "auckland domain band rotunda": {
   "v": 2,
   "name": "Auckland Domain Band Rotunda",
@@ -3343,15 +3146,6 @@
   "city": "New Plymouth",
   "web": "",
   "webSrc": "",
-  "emails": [],
-  "at": "2026-12-10"
- },
- "matakana country park": {
-  "v": 2,
-  "name": "Matakana Country Park",
-  "city": "Auckland",
-  "web": "https://matakanacountrypark.co.nz",
-  "webSrc": "Guessed domain, name checked on the page",
   "emails": [],
   "at": "2026-12-10"
  },
@@ -3760,15 +3554,6 @@
   "emails": [],
   "at": "2026-12-10"
  },
- "henderson rsa": {
-  "v": 2,
-  "name": "Henderson RSA",
-  "city": "Auckland",
-  "web": "https://hendersonrsa.co.nz",
-  "webSrc": "Guessed domain, name checked on the page",
-  "emails": [],
-  "at": "2026-12-10"
- },
  "the secret garden": {
   "v": 2,
   "name": "The Secret Garden",
@@ -3889,15 +3674,6 @@
   "at": "2026-12-10",
   "viaGoogle": true
  },
- "ayrburn": {
-  "v": 2,
-  "name": "Ayrburn",
-  "city": "Queenstown",
-  "web": "https://ayrburn.co.nz",
-  "webSrc": "Guessed domain, name checked on the page",
-  "emails": [],
-  "at": "2026-12-10"
- },
  "glenroy auditorium": {
   "v": 2,
   "name": "Glenroy Auditorium",
@@ -3919,15 +3695,6 @@
     "page": "OpenStreetMap"
    }
   ],
-  "at": "2026-12-10"
- },
- "regent theatre|greymouth": {
-  "v": 2,
-  "name": "Regent Theatre",
-  "city": "Greymouth",
-  "web": "https://regenttheatre.co.nz",
-  "webSrc": "Guessed domain, name checked on the page",
-  "emails": [],
   "at": "2026-12-10"
  },
  "galatos": {
