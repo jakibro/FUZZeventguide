@@ -57,6 +57,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;p
 <div class="toast" id="toast"></div>
 <div class="modal" id="modal"><div class="box" id="mbox"></div></div>
 
+<script src="feedback-config.js" onerror="void 0"></script>
 <script src="guides/previews.js" onerror="void 0"></script>
 <script src="guides/genres.js" onerror="void 0"></script>
 <script src="guides/bandcamp.js" onerror="void 0"></script>
@@ -374,6 +375,23 @@ const mnGet = () => { try { const o = JSON.parse(localStorage.getItem(MN_KEY) ||
 const mnSave = (o) => { try { localStorage.setItem(MN_KEY, JSON.stringify(o)); } catch (e) { toast('Could not save in this browser'); } };
 const mnId = (t, x) => t + '-' + String(x).slice(0, 40).toLowerCase().replace(/[^a-z0-9]+/g, '-');
 const mnUrg = (g) => /launch blocker|today/i.test(g) ? [0, '#E5253A', 'Urgent'] : /this week|before the zoom|status/i.test(g) ? [1, '#F59E0B', 'This week'] : /^later$/i.test(g) ? [3, '#8A8F98', 'Later'] : [2, '#3B82F6', 'Before launch'];
+
+/* Issues: friends' flags arrive in a Google Sheet (via a Google Form); Backstage reads the sheet's published CSV. Ticking Done is saved in this browser. */
+const isGet = () => { try { return JSON.parse(localStorage.getItem('fuzz_bs_issues') || '{}'); } catch (e) { return {}; } };
+const csvRows = (t) => { const out = []; let r = [], c = '', q = false; for (let i = 0; i < t.length; i++) { const ch = t[i]; if (q) { if (ch === '"') { if (t[i + 1] === '"') { c += '"'; i++; } else q = false; } else c += ch; } else if (ch === '"') q = true; else if (ch === ',') { r.push(c); c = ''; } else if (ch === '\n' || ch === '\r') { if (ch === '\r' && t[i + 1] === '\n') i++; r.push(c); c = ''; if (r.some((x) => x !== '')) out.push(r); r = []; } else c += ch; } r.push(c); if (r.some((x) => x !== '')) out.push(r); return out; };
+async function renderIssues(m) {
+  const cfg = window.FUZZ_FEEDBACK || {};
+  if (!cfg.sheetCsv) { m.innerHTML = '<div class="card"><h3>Issues from friends</h3><p class="meta">Not connected yet. Steps: 1) make a Google Form with short-answer questions Note, Screen, Pin, City, Version, Name. 2) In its Responses tab, link it to a Google Sheet. 3) In the Sheet choose File, Share, Publish to web, pick the responses sheet and CSV, and copy the link. 4) Send the form link, its pre-filled link, and the CSV link, and they get added to feedback-config.js.</p></div>'; return; }
+  m.innerHTML = '<p class="meta">Loading issues…</p>';
+  let rows; try { const r = await fetch(cfg.sheetCsv + (cfg.sheetCsv.includes('?') ? '&' : '?') + 't=' + Date.now()); if (!r.ok) throw new Error(r.status); rows = csvRows(await r.text()); } catch (e) { m.innerHTML = '<div class="card"><p class="meta">Couldn’t read the sheet (' + esc(String(e.message || e)) + '). Check it is published to the web as CSV.</p></div>'; return; }
+  const head = rows.shift() || [], body = rows.map((r) => { const o = {}; head.forEach((h, i) => { o[h] = r[i] || ''; }); o._id = (r[0] || '') + '|' + (r[1] || '').slice(0, 40); return o; }).reverse();
+  const done = isGet(), f = S.isf || 'open', shown = body.filter((r) => f === 'all' || (f === 'done' ? done[r._id] : !done[r._id]));
+  const cols = head.filter((h) => h);
+  m.innerHTML = '<div class="row"><select id="isf" class="b"><option value="open"' + (f === 'open' ? ' selected' : '') + '>Open</option><option value="done"' + (f === 'done' ? ' selected' : '') + '>Done</option><option value="all"' + (f === 'all' ? ' selected' : '') + '>All</option></select><button class="b" id="isr">Refresh</button><button class="b" id="isc">Copy open list</button></div><p class="meta">' + shown.length + ' shown · ' + body.filter((r) => !done[r._id]).length + ' open of ' + body.length + '</p><div class="card" style="overflow-x:auto"><table><tr><th>Done</th>' + cols.map((h) => '<th>' + esc(h) + '</th>').join('') + '</tr>' + shown.map((r) => '<tr data-k="' + esc(r._id) + '"><td><input type="checkbox" data-d="1"' + (done[r._id] ? ' checked' : '') + '></td>' + cols.map((h) => '<td>' + esc(r[h]) + '</td>').join('') + '</tr>').join('') + '</table></div>' + (body.length ? '' : '<div class="empty">No issues yet.</div>');
+  $('#isf').onchange = () => { S.isf = $('#isf').value; renderIssues(m); }; $('#isr').onclick = () => renderIssues(m);
+  $('#isc').onclick = () => { const t = body.filter((r) => !done[r._id]).map((r) => '- ' + (r.Note || r[cols[1]] || '') + ' [' + cols.filter((h) => !/note|timestamp/i.test(h) && r[h]).map((h) => r[h]).join(', ') + ']').join('\n'); navigator.clipboard.writeText(t).then(() => toast('Copied'), () => toast('Copy failed')); };
+  m.onchange = (e) => { if (!e.target.dataset.d) return; const k = e.target.closest('tr').dataset.k, d = isGet(); if (e.target.checked) d[k] = 1; else delete d[k]; try { localStorage.setItem('fuzz_bs_issues', JSON.stringify(d)); } catch (x) {} renderIssues(m); };
+}
 function renderManifesto(m) {
   const M = window.MANI; if (!M) { m.innerHTML = '<div class="empty">The manifesto data did not load.</div>'; return; }
   const sub = S.msub || 'next', o = mnGet();
@@ -415,7 +433,7 @@ const otherRow = (v) => '<div class="row ar"><input type="text" class="oa" value
 const gk = (i) => { const g = S.gigs.find((x) => String(x.id) === String(i.id)) || {}; const ev = i.ev || g.ev || ''; const desc = i.desc || g.desc || ''; let others = (g.lineup && g.lineup.length ? g.lineup.filter((n) => String(n).toLowerCase() !== String(i.shows).toLowerCase()) : String(i.with || g.with || '').replace(/^w\/\s*/i, '').split(/\s*,\s*/)).map((x) => String(x).trim()).filter(Boolean); if (!others.length) others = ['']; return { ev, desc, others }; };
 function render() {
   const gp = gaps(), dp = dupes(), open = S.queue.filter((i) => !S.dec[i.id] && !S.done.has(i.id));
-  const tabs = [['review', 'Review', open.length], ['dupes', 'Duplicates', dp.length], ['gaps', 'Gaps', gp.noHero.length + gp.noLinks.length], ['stats', 'Stats'], ['greenroom', 'Greenroom'], ['outreach', 'Outreach'], ['manifesto', 'Manifesto'], ['activity', 'Activity'], ['setup', 'Setup']];
+  const tabs = [['review', 'Review', open.length], ['dupes', 'Duplicates', dp.length], ['gaps', 'Gaps', gp.noHero.length + gp.noLinks.length], ['stats', 'Stats'], ['greenroom', 'Greenroom'], ['outreach', 'Outreach'], ['issues', 'Issues'], ['manifesto', 'Manifesto'], ['activity', 'Activity'], ['setup', 'Setup']];
   $('#nav').innerHTML = tabs.map(([k, l, n]) => '<button data-t="' + k + '" class="' + (S.tab === k ? 'on' : '') + '">' + l + (n != null ? '<span class="n">' + n + '</span>' : '') + '</button>').join('');
   $('#nav').onclick = (e) => { const b = e.target.closest('button'); if (b) { S.tab = b.dataset.t; render(); } };
   const m = $('#main'); m.classList.toggle('wide', S.tab === 'outreach' || S.tab === 'manifesto');
@@ -448,6 +466,8 @@ function render() {
     m.innerHTML = '<div class="stats">' + st('Gigs scraped automatically', S.gigs.length) + st('… from UnderTheRadar', S.gigs.filter((g) => /under|utr/i.test(g.src)).length) + st('… from Eventfinda', S.gigs.filter((g) => /eventfinda/i.test(g.src)).length) + st('Gigs uploaded by hand', 'not tracked yet') + st('Acts', gp.acts.length) + st('Audio previews', pc(gp.noPrev.length) + '%', pc(gp.noPrev.length)) + st('Genres', pc(gp.noGenre.length) + '%', pc(gp.noGenre.length)) + st('Hero images (artist photos)', pc(gp.noHero.length) + '%', pc(gp.noHero.length)) + st('Posters (gigs with artwork)', Math.round(100 * (S.gigs.length - gp.noPoster.length) / (S.gigs.length || 1)) + '%', Math.round(100 * (S.gigs.length - gp.noPoster.length) / (S.gigs.length || 1))) + st('Facebook links', pc(gp.noFb.length) + '%', pc(gp.noFb.length)) + st('Instagram links', pc(gp.noIg.length) + '%', pc(gp.noIg.length)) + st('Apple Music links', pc(gp.noApple.length) + '%', pc(gp.noApple.length)) + st('Spotify links', pc(gp.noSpotify.length) + '%', pc(gp.noSpotify.length)) + st('Any of the four', pc(gp.noLinks.length) + '%', pc(gp.noLinks.length)) + st('Bandcamp links', gp.bc) + st('Gigs with a ticket link or free', Math.round((100 * withT) / (tix.length || 1)) + '%', Math.round((100 * withT) / (tix.length || 1))) + '</div>' + allTime() + '<p class="meta" style="margin-top:14px">Gigs uploaded by hand through the app\u2019s Submit a gig feature are saved only on the phone that submitted them, so they can\u2019t be counted here until submissions are sent to a shared place. Tap counts and visitors need analytics switched on too.</p>';
   } else if (S.tab === 'greenroom') {
     m.onclick = null; renderGreenroom(m);
+  } else if (S.tab === 'issues') {
+    m.onclick = null; renderIssues(m);
   } else if (S.tab === 'manifesto') {
     m.onclick = null; renderManifesto(m);
   } else if (S.tab === 'outreach') {
