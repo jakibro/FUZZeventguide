@@ -4,6 +4,7 @@
    Never searches Google, Facebook or Instagram, never guesses an address, never emails anyone. Results are for you to contact venues one at a time.
    Writes data/venue-sites.json: { "venue name lowercased": { name, web, webSrc, emails: [{ e, page }], at } } */
 import fs from 'node:fs';
+import dns from 'node:dns/promises';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const readJSON = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { return d; } };
 const UA = 'FUZZ-prototype/1.0 (https://jakibro.github.io/FUZZeventguide/; jakibro on GitHub)';
@@ -29,6 +30,24 @@ const BAD_HOST = /(facebook|instagram|twitter|x\.com|tiktok|youtube|linktr\.ee|e
 const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/g;
 const JUNK = /(^|[._-])(noreply|no-reply|donotreply|sentry|wixpress|example|test|user|name|email|you|your)([._-]|@)|\.(png|jpe?g|gif|webp|svg|css|js)$|@(sentry|wixpress|example|domain|email)\./i;
 function emailsOf(html) { const txt = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' '); const out = new Set(); for (const m of txt.matchAll(/mailto:([^"'?\s>]+)/gi)) { try { out.add(decodeURIComponent(m[1]).trim().toLowerCase()); } catch (e) { /* skip */ } } const plain = txt.replace(/<[^>]+>/g, ' ').replace(/\s*\[\s*at\s*\]\s*/gi, '@').replace(/&#64;|&commat;/g, '@'); for (const m of plain.matchAll(EMAIL)) out.add(m[0].toLowerCase()); return [...out].filter((e) => !JUNK.test(e) && e.length < 70); }
+/* No website from OpenStreetMap or Google: try the obvious domains for the venue's name (thetuningfork.co.nz, tuningfork.nz ...). A guess only counts if the domain exists AND the page itself names the venue in its title, site name or main heading. */
+const STOP = new Set(['the', 'bar', 'cafe', 'hotel', 'club', 'and', 'tavern', 'theatre', 'centre', 'hall', 'pub']);
+async function guessSite(v) {
+  const words = v.name.toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(Boolean); if (!words.length) return null;
+  const full = words.join(''), noThe = words.filter((w) => w !== 'the').join(''), core = words.filter((w) => !STOP.has(w)).join('');
+  const bases = [...new Set([full, noThe, core].filter((b) => b.length >= 4 && b.length <= 30))], tlds = ['.co.nz', '.nz', '.com', '.org.nz', '.com.au'];
+  for (const b of bases) for (const t of tlds) {
+    const host = b + t; try { await dns.resolve4(host); } catch (e) { continue; }
+    for (const u of ['https://' + host, 'https://www.' + host]) {
+      await sleep(1200); const html = await fetchText(u, 9000); if (!html) continue;
+      const head = ((/<title[^>]*>([^<]*)<\/title>/i.exec(html) || [])[1] || '') + ' ' + ((/property=["']og:site_name["'][^>]*content=["']([^"']*)/i.exec(html) || [])[1] || '') + ' ' + ((/<h1[^>]*>([\s\S]*?)<\/h1>/i.exec(html) || [])[1] || '').replace(/<[^>]+>/g, ' ');
+      const hn = nrm(head), want = nrm(v.name.replace(/^the\s+/i, ''));
+      const nz = /\.nz$/.test(host) || /new zealand|aotearoa|\bNZ\b/i.test(html.slice(0, 200000)) || (v.city && html.toLowerCase().includes(v.city.toLowerCase()));
+      if (want.length >= 4 && hn.includes(want) && nz) return clean(u);
+    }
+  }
+  return null;
+}
 async function fromSite(web) {
   const base = new URL(web); const rob = await fetchText(base.origin + '/robots.txt', 8000);
   const ok = (p) => robotsAllows(rob, p); const found = []; const seen = new Set();
@@ -60,17 +79,18 @@ if (GKEY) {
   }
   fs.writeFileSync('data/venue-sites-google.json', JSON.stringify(G, null, 1)); console.log('Google lookups', gn, '· websites found', gfound);
 } else console.log('No GOOGLE_PLACES_KEY: skipping the Google pass');
-const todo = [...ven.entries()].filter(([k]) => { const c = cache[k]; if (c && G[k] && G[k].web && !c.web && !c.viaGoogle) return true; return !c || ageDays(c.at) > ((c.web || (c.emails || []).length) ? HIT_DAYS : MISS_DAYS); }).sort((a, b) => b[1].gigs - a[1].gigs).slice(0, MAX);
+const todo = [...ven.entries()].filter(([k]) => { const c = cache[k]; if (c && c.v !== 2) return true; if (c && G[k] && G[k].web && !c.web && !c.viaGoogle) return true; return !c || ageDays(c.at) > ((c.web || (c.emails || []).length) ? HIT_DAYS : MISS_DAYS); }).sort((a, b) => b[1].gigs - a[1].gigs).slice(0, MAX);
 console.log('venues', ven.size, 'to look up', todo.length);
 let n = 0, withWeb = 0, withEmail = 0;
 for (const [k, v] of todo) {
   if ((Date.now() - t0) / 6e4 > MINUTES) { console.log('time limit reached, the rest next run'); break; }
-  const rec = { name: v.name, city: v.city || '', web: '', webSrc: '', emails: [], at: today };
+  const rec = { v: 2, name: v.name, city: v.city || '', web: '', webSrc: '', emails: [], at: today };
   try {
     const res = await nom(v.name + (v.city ? ', ' + v.city : '') + (v.lat != null ? '' : ', New Zealand'));
     const hit = res.find((x) => x.extratags && (v.lat == null || hav(+x.lat, +x.lon, v.lat, v.lon) < 400) && (x.extratags.website || x.extratags['contact:website'] || x.extratags.url || x.extratags.email || x.extratags['contact:email']));
     if (hit) { const x = hit.extratags, w = clean(x.website || x['contact:website'] || x.url || ''); if (w && !BAD_HOST.test(w)) { rec.web = w; rec.webSrc = 'OpenStreetMap'; } const oe = String(x.email || x['contact:email'] || '').split(/[;,]/)[0].trim().toLowerCase(); if (oe && !JUNK.test(oe)) rec.emails.push({ e: oe, page: 'OpenStreetMap' }); }
     let siteWeb = rec.web; if (!siteWeb && G[k] && G[k].web) { siteWeb = G[k].web; rec.viaGoogle = true; }
+    if (!siteWeb) { const gs = await guessSite(v); if (gs) { rec.web = gs; rec.webSrc = 'Guessed domain, name checked on the page'; siteWeb = gs; } }
     if (siteWeb) { const f = await fromSite(siteWeb); for (const e of f) if (!rec.emails.some((y) => y.e === e.e)) rec.emails.push(e); rec.emails = rec.emails.slice(0, 3); }
   } catch (e) { console.log('skip', v.name, e.message); }
   cache[k] = rec; n++; if (rec.web) withWeb++; if (rec.emails.length) withEmail++;
