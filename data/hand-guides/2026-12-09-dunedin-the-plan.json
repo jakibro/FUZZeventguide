@@ -1,0 +1,32 @@
+{
+  "src": "The Plan gig guide (Ōtepoti, 9-15 Dec 2026)",
+  "city": "Dunedin",
+  "credit": "The Plan, theplanotepoti@gmail.com, theplanotepoti.neocities.org",
+  "venues": {
+    "Pearl Diver": {}, "The Crown Hotel": {}, "Inchbar": {}, "Musicians Club": {}, "Yours": {}, "Social Club": {},
+    "Pequeno": {}, "No. 8 Distillery": {}, "Dubplates": {}, "Toitū Otago Settlers Museum": {},
+    "Tūhura Otago Museum": { "street": "419 Great King Street" }, "Waiputai Hub": {}, "Albar": {}, "The Bog": {}
+  },
+  "gigs": [
+    { "date": "2026-12-10", "venue": "Pearl Diver", "act": "DJ Jah-Red", "kind": "dj" },
+    { "date": "2026-12-10", "venue": "Musicians Club", "act": "Jam Night", "kind": "other" },
+    { "date": "2026-12-10", "venue": "Social Club", "act": "Henry & Morgan (AKA Moshington)", "with": ["Hunky Dory"] },
+    { "date": "2026-12-10", "venue": "Pequeno", "act": "Jazz Night", "kind": "other" },
+    { "date": "2026-12-11", "venue": "The Crown Hotel", "act": "The Pop Tops", "with": ["The Craps"] },
+    { "date": "2026-12-11", "venue": "Pearl Diver", "act": "Wet Specimen", "with": ["Denudes"] },
+    { "date": "2026-12-11", "venue": "Inchbar", "act": "Abby Fleur" },
+    { "date": "2026-12-11", "venue": "Musicians Club", "act": "Klikz", "with": ["Hot Dog", "3AM"] },
+    { "date": "2026-12-11", "venue": "No. 8 Distillery", "act": "The Whirling Eddys" },
+    { "date": "2026-12-12", "venue": "The Crown Hotel", "act": "Cuticles", "with": ["Dog Tucker", "Edband"] },
+    { "date": "2026-12-12", "venue": "Pearl Diver", "act": "The Broken Heartbreakers", "with": ["Emily Esplin", "Hidden Ocean"] },
+    { "date": "2026-12-12", "venue": "Yours", "act": "Birthday Fest!", "kind": "other", "ev": "Birthday Fest!" },
+    { "date": "2026-12-12", "venue": "Dubplates", "act": "The Wild Chitokakas" },
+    { "date": "2026-12-12", "venue": "Toitū Otago Settlers Museum", "act": "Dunedin City Jazz Orchestra", "time": "1pm" },
+    { "date": "2026-12-12", "venue": "Tūhura Otago Museum", "act": "The Stella Singers Christmas Concert", "kind": "other", "ev": "The Stella Singers Christmas Concert" },
+    { "date": "2026-12-13", "venue": "Inchbar", "act": "Big Jazz Apple" },
+    { "date": "2026-12-13", "venue": "Waiputai Hub", "act": "Highway 85", "with": ["Paper Moon", "Okahau-H42", "carols with Blueskin Bay Orchestra"] },
+    { "date": "2026-12-15", "venue": "Inchbar", "act": "Open Mic", "kind": "other" },
+    { "date": "2026-12-15", "venue": "Albar", "act": "Celtic Jam", "kind": "other" },
+    { "date": "2026-12-15", "venue": "The Bog", "act": "Open Mic", "kind": "other", "time": "8pm" }
+  ]
+}

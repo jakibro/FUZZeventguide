@@ -1,0 +1,26 @@
+name: Hand-typed gig guides
+on:
+  push:
+    paths: ['data/hand-guides/**', 'tools/handguide.mjs']
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: { group: handguides, cancel-in-progress: false }
+jobs:
+  hand:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node tools/handguide.mjs
+      - name: Save results
+        run: |
+          git config user.name "FUZZ scanner"
+          git config user.email "actions@users.noreply.github.com"
+          git add guides/hand.js data/venue-cache.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Hand-typed gig guides"
+          for i in 1 2 3 4; do git pull --rebase -X theirs origin main && git push && exit 0; sleep 5; done
+          exit 1
