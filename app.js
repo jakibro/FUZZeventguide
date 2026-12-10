@@ -4713,6 +4713,12 @@ const artPick = (act) => {
   }
   return cdPick(act);
 };
+const realArt = (act) => {
+  const k = String(act || "").trim().toLowerCase();
+  if (!k) return false;
+  const wk = (window.__FUZZ_WIKI || {})[k], sp = (window.FUZZ_SPIMG || {})[k], e = ARTC[k];
+  return !!(wk && wk.i || sp && sp.i || e && e[0]);
+};
 const PREVC = (() => {
   let m = {};
   try {
@@ -4997,7 +5003,7 @@ function MapListView({ items, pool, passFn, onPick, onClose, title }) {
     return top;
   }, [sorted, prefs, follows]);
   const row = (v, big) => {
-    const iso = dateOf(v), d = /* @__PURE__ */ new Date(iso + "T12:00:00Z"), ra = REAL_ACTS[actKey(actOf(v))], th = v.cover || v.reel && v.reel.poster || ra && (ra.cover || ra.reel && ra.reel.poster || ra.reels && ra.reels[0] && ra.reels[0].poster) || (v.act ? artPick(v.act) : cdPick(actOf(v)));
+    const iso = dateOf(v), d = /* @__PURE__ */ new Date(iso + "T12:00:00Z"), ra = REAL_ACTS[actKey(actOf(v))], th = v.cover || v.reel && v.reel.poster || ra && (ra.cover || ra.reel && ra.reel.poster || ra.reels && ra.reels[0] && ra.reels[0].poster) || (v.act && realArt(v.act) ? artPick(v.act) : VPH(v.name) || v.venuePhoto || VENUE_PHOTO[v.name] || v.vphotoAuto || (v.act ? artPick(v.act) : cdPick(actOf(v))));
     const wk = d.toLocaleDateString("en-NZ", { weekday: "short", timeZone: "UTC" }), mo = d.toLocaleDateString("en-NZ", { month: "short", timeZone: "UTC" });
     return /* @__PURE__ */ React.createElement("button", { key: (big ? "b-" : "") + v.id, type: "button", onClick: () => onPick(v.id), "aria-label": actOf(v) + " at " + v.name + ", " + dayLabel(iso), className: "relative flex-none flex items-center gap-3 px-2.5 text-left overflow-hidden", style: { height: big ? 96 : 72, background: gradFor(actOf(v)), color: "#fff", ...big ? { boxShadow: "0 0 0 2.5px #FF2D7A, 0 0 18px rgba(255,45,122,.75), 0 0 34px rgba(181,23,255,.5)" } : {} } }, th && /* @__PURE__ */ React.createElement(FImg, { src: th, alt: "", className: "absolute inset-0 w-full h-full", style: { objectFit: "cover", objectPosition: "center 35%" } }), /* @__PURE__ */ React.createElement("span", { "aria-hidden": "true", className: "absolute inset-0", style: { background: "linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.25))" } }), /* @__PURE__ */ React.createElement("span", { className: "cd-w relative flex-none w-11 text-center leading-tight" }, /* @__PURE__ */ React.createElement("span", { className: "block text-[10.5px] font-bold uppercase", style: { letterSpacing: ".08em", opacity: 0.75 } }, iso === TODAY ? "Today" : wk), /* @__PURE__ */ React.createElement("span", { className: "block text-[20px] font-extrabold font-display" }, d.getUTCDate()), /* @__PURE__ */ React.createElement("span", { className: "block text-[9.5px] uppercase", style: { opacity: 0.6 } }, mo)), /* @__PURE__ */ React.createElement("span", { className: "cd-w relative min-w-0 flex-1" }, big && /* @__PURE__ */ React.createElement("span", { className: "block text-[10px] font-extrabold uppercase truncate", style: { letterSpacing: ".12em", color: "#FFB36B" } }, "Top pick for you \xB7 ", best.why), /* @__PURE__ */ React.createElement("span", { className: "block font-display font-extrabold leading-tight truncate " + (big ? "text-[19px]" : "text-[17px]") }, actOf(v)), /* @__PURE__ */ React.createElement("span", { className: "block text-[11.5px] truncate", style: { opacity: 0.8 } }, v.act ? v.name : v.genre, v.time && v.time !== "Evening" ? " \xB7 " + v.time : "")), !FEST && /* @__PURE__ */ React.createElement("span", { className: "relative flex-none overflow-hidden", style: { width: 38, height: 52, border: "1.5px solid rgba(255,255,255,.85)", boxShadow: "0 2px 8px rgba(0,0,0,.5)" } }, /* @__PURE__ */ React.createElement(Poster, { v, w: 38, h: 52 })));
   };
