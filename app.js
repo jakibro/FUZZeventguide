@@ -3651,6 +3651,39 @@ function StreetMap({ venues, isVisible, selectedId, onSelect, onHeatTap, heatOn,
       mlSync(viewRef.current, false);
     }
   }, [size]);
+  useEffect(() => {
+    let mq = null, gone = false;
+    const re = () => {
+      if (gone) return;
+      try {
+        if (ml.current) {
+          if (ml.current.setPixelRatio) ml.current.setPixelRatio(window.devicePixelRatio || 1);
+          ml.current.resize();
+          mlSync(viewRef.current, false);
+        }
+      } catch (e) {
+      }
+      watch();
+    };
+    const watch = () => {
+      try {
+        if (mq) mq.removeEventListener("change", re);
+        mq = window.matchMedia("(resolution: " + (window.devicePixelRatio || 1) + "dppx)");
+        mq.addEventListener("change", re);
+      } catch (e) {
+      }
+    };
+    watch();
+    window.addEventListener("resize", re);
+    return () => {
+      gone = true;
+      try {
+        if (mq) mq.removeEventListener("change", re);
+      } catch (e) {
+      }
+      window.removeEventListener("resize", re);
+    };
+  }, []);
   const cityRef = React.useRef(city);
   const autoRef = React.useRef(false);
   useEffect(() => {

@@ -65,7 +65,7 @@
   #root { height: 100%; display: flex; align-items: center; justify-content: center; }
   .phone {
     position: relative; display: flex; flex-direction: column; overflow: hidden;
-    width: min(390px, 100%); height: min(844px, 100%); min-height: 560px;
+    width: min(390px, 100%, calc((100vh - 40px) * 0.462)); height: min(844px, 100%, calc(100vh - 40px)); min-height: 560px;
     background: var(--obsidian); border-radius: 46px;
     border: 1px solid rgba(255,255,255,.18);
     box-shadow: 0 0 0 9px #1B1814, 0 0 0 11px #8E8068, 0 50px 120px rgba(0,0,0,.7);
@@ -365,6 +365,6 @@ html[data-brand="event"] .phone [style*="color: rgb(229, 37, 74)"] { color:#fff 
 <script src="guides/artistlinks.js" onerror="void 0"></script>
 <script src="guides/genres.js" onerror="void 0"></script>
 <script src="guides/spotifyimages.js" onerror="void 0"></script>
-<script src="app.js?v=vec65"></script>
+<script src="app.js?v=vec66"></script>
 <script>if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
 </body></html>
