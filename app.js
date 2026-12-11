@@ -163,13 +163,15 @@ const EA_GIG = {
   reel: EA_REELS[0]
 };
 const GD = { wed: "2026-11-11", thu: "2026-11-12", fri: "2026-11-13", sat: "2026-11-14", sun: "2026-11-15", mon: "2026-11-16", tue: "2026-11-17" };
-const FEST = (() => {
+const FESTID = (() => {
   try {
-    return localStorage.getItem("fuzz_festival") === "cubadupa";
+    const v = localStorage.getItem("fuzz_festival");
+    return v === "cubadupa" || v === "lecurrents" ? v : "";
   } catch (e) {
-    return false;
+    return "";
   }
 })();
+const FEST = !!FESTID, LCF = FESTID === "lecurrents";
 const GV = {
   sf: { name: "San Fran", street: "Cuba St", ref: "sf-gn1" },
   val: { name: "Valhalla", street: "Vivian St", ref: "utr-negative" },
@@ -1522,7 +1524,64 @@ const isTicketUrl = (u) => {
     return false;
   }
 };
-const SEED0 = (FEST ? [...CUBA] : [SAMPLE_RAW[0], ...REAL, ...GUIDE, ...GUIDE2, ...GUIDE3, ...GUIDE4, ...GUIDE5, ...GUIDE6, ...EVENTS, EA_GIG, ...OSM_VENUES, ...KEBAB_SHOPS, ...DUN_GIGS, ...DUN_BARS, ...AK_BARS, ...AK_GIGS]).map((v) => BIOS[v.id] && !v.blurb ? { ...v, blurb: BIOS[v.id] } : v).map((v) => MAP.pos[v.id] ? { ...v, x: MAP.pos[v.id][0], y: MAP.pos[v.id][1] } : v).map((v) => REEL_FOR[v.id] != null ? { ...v, reel: REELS[REEL_FOR[v.id]] } : v).map((v) => REELS_BY[v.id] ? { ...v, reels: REELS_BY[v.id].map((n) => REELS[n]) } : v).map((v) => FEST && v.id.startsWith("g-cd-") && REAL_ACTS[actKey(v.act)] && REAL_ACTS[actKey(v.act)].genre ? { ...v, genre: REAL_ACTS[actKey(v.act)].genre } : v).map((v) => {
+const LC_IMG = "img/lecurrents/";
+const LC_DAYS = { d1: "2026-12-27", d2: "2026-12-28" };
+const LC_SETS = [
+  ["d1", "Riva Stage", "Greta Van Den Brink", "12:15", "13:00"],
+  ["d1", "Riva Stage", "Coast Arcade", "13:15", "14:00"],
+  ["d1", "Riva Stage", "Old Mervs", "14:15", "15:00"],
+  ["d1", "Riva Stage", "The Terry's", "15:15", "16:00"],
+  ["d1", "Riva Stage", "Summer Thieves", "16:20", "17:10"],
+  ["d1", "Riva Stage", "No Cigar", "17:35", "18:35"],
+  ["d1", "Riva Stage", "Fat Freddy's Drop", "19:00", "20:30", "1.5 hour set"],
+  ["d1", "Riva Stage", "Hot Dub Time Machine", "20:50", "22:00"],
+  ["d1", "La Danse", "Sexy Kate", "12:00", "12:45"],
+  ["d1", "La Danse", "Zozo", "12:45", "13:30"],
+  ["d1", "La Danse", "Bat Bat Goose", "13:30", "14:30"],
+  ["d1", "La Danse", "Bari", "14:30", "15:30"],
+  ["d1", "La Danse", "Las Iguanas", "15:30", "16:30"],
+  ["d1", "La Danse", "Hutch", "16:30", "17:30"],
+  ["d1", "La Danse", "Toby B2B Tyler B2B Torben", "17:30", "19:00"],
+  ["d1", "La Danse", "Dusky", "19:00", "20:00"],
+  ["d1", "La Danse", "Carl Cox", "20:00", "22:00", "2 hour set"],
+  ["d2", "Riva Stage", "Caitlin", "12:00", "12:40"],
+  ["d2", "Riva Stage", "Cruze Control", "12:55", "13:40"],
+  ["d2", "Riva Stage", "Fine Wine Social Club", "13:55", "14:40"],
+  ["d2", "Riva Stage", "Double Parked", "14:55", "15:40"],
+  ["d2", "Riva Stage", "Vanilla Gorilla", "15:55", "16:40"],
+  ["d2", "Riva Stage", "Borderline", "16:55", "17:45"],
+  ["d2", "Riva Stage", "The Butlers", "18:05", "19:05", "Last ever show"],
+  ["d2", "Riva Stage", "DMA'S", "19:30", "20:30"],
+  ["d2", "Riva Stage", "Ocean Alley", "21:00", "22:00"],
+  ["d2", "La Danse", "M\xFCze", "12:00", "13:00"],
+  ["d2", "La Danse", "Divine", "13:00", "14:00"],
+  ["d2", "La Danse", "Mantis", "14:00", "15:00"],
+  ["d2", "La Danse", "Ruby Lee", "15:00", "16:00"],
+  ["d2", "La Danse", "N\xF6rty Club Collective", "16:00", "17:00"],
+  ["d2", "La Danse", "Fox Trot", "17:00", "18:00"],
+  ["d2", "La Danse", "Abieku", "18:00", "19:00"],
+  ["d2", "La Danse", "R\u0101fiki", "19:00", "20:00"],
+  ["d2", "La Danse", "Beccie B", "20:00", "21:00"],
+  ["d2", "La Danse", "Eden Burns", "21:00", "22:00"]
+].map(([d, st, act, a, b, note], i) => ({ id: "lc" + i, d, st, act, a, b, note: note || "" }));
+const LC_CAMPING = [["2 Brew", "Auckland"], ["DMAK", "Taup\u014D"], ["Ko Rhizo", "Wellington"], ["Miss Lina", "Auckland"], ["Still Thinking", "Tauranga"], ["Tricky", "Tauranga"], ["Tuna\u2019s Tunes", "Raglan"]];
+const LC_SPOTS = [["Riva Stage", 48, 38, "Main stage"], ["La Danse", 15, 57, "Dance stage, under the disco balls"], ["VIP Area", 79, 53, ""], ["Entrance", 57, 69, ""], ["Carnival Ride", 21, 67, ""], ["Food Stalls", 40, 49, ""], ["Bar Area", 28, 43, ""], ["Bar Area", 33, 62, ""], ["Toilets", 44, 58, ""], ["Bucking Bull", 62, 58, ""], ["Art Spaces", 47, 48, ""]];
+const lcMin = (t) => {
+  const [h, m] = t.split(":").map(Number);
+  return h * 60 + m;
+};
+GV.lcriva = { name: "Riva Stage", street: "Riverside Park, Taup\u014D", ref: [108980.2, -282574.1] };
+GV.lcdanse = { name: "La Danse", street: "Riverside Park, Taup\u014D", ref: [108896.6, -282499.6] };
+const LC_C = [108938, -282537];
+const lcT = (t) => {
+  const [h, m] = t.split(":").map(Number);
+  return (h + 11) % 12 + 1 + ":" + String(m).padStart(2, "0") + " " + (h >= 12 ? "PM" : "AM");
+};
+const LC_PINS = LC_SETS.map((x) => {
+  const vk = x.st === "Riva Stage" ? "lcriva" : "lcdanse", r = GV[vk].ref;
+  return gg("cd-lc-" + x.id.slice(2), "sat", vk, x.act, "", vk === "lcdanse" ? "dj" : "band", vk === "lcdanse" ? "DJ set" : "Live music", { date: LC_DAYS[x.d], start: lcT(x.a), time: lcT(x.a), endMin: lcMin(x.b), src: "Le Currents 2026", x: r[0], y: r[1], blurb: x.act + " on the " + x.st + ", " + lcT(x.a) + " to " + lcT(x.b) + (x.note ? " (" + x.note + ")" : "") + ". From Le Currents\u2019 published set times; may change." });
+});
+const SEED0 = (FEST ? LCF ? [...LC_PINS] : [...CUBA] : [SAMPLE_RAW[0], ...REAL, ...GUIDE, ...GUIDE2, ...GUIDE3, ...GUIDE4, ...GUIDE5, ...GUIDE6, ...EVENTS, EA_GIG, ...OSM_VENUES, ...KEBAB_SHOPS, ...DUN_GIGS, ...DUN_BARS, ...AK_BARS, ...AK_GIGS]).map((v) => BIOS[v.id] && !v.blurb ? { ...v, blurb: BIOS[v.id] } : v).map((v) => MAP.pos[v.id] ? { ...v, x: MAP.pos[v.id][0], y: MAP.pos[v.id][1] } : v).map((v) => REEL_FOR[v.id] != null ? { ...v, reel: REELS[REEL_FOR[v.id]] } : v).map((v) => REELS_BY[v.id] ? { ...v, reels: REELS_BY[v.id].map((n) => REELS[n]) } : v).map((v) => FEST && v.id.startsWith("g-cd-") && REAL_ACTS[actKey(v.act)] && REAL_ACTS[actKey(v.act)].genre ? { ...v, genre: REAL_ACTS[actKey(v.act)].genre } : v).map((v) => {
   if (!v.utr && !v.url) return v;
   const r = { ...v };
   if (r.utr && !isTicketUrl(r.utr)) delete r.utr;
@@ -1690,7 +1749,7 @@ const subline = (v) => v.act ? `${v.name} \xB7 ${v.street}` : `${v.genre} \xB7 $
 const entryLabel = (v) => v.entry == null ? "Entry not listed" : v.entry === "free" ? "Free entry" : `Ticketed${v.price ? " \xB7 " + v.price : ""}${v.ticketing ? " via " + v.ticketing : ""}`;
 const kindColor = (k) => k === "band" ? COL.violet : k === "dj" ? COL.dj : k === "bar" ? COL.bar : COL.star;
 const nzDate = (t) => new Intl.DateTimeFormat("en-CA", { timeZone: "Pacific/Auckland" }).format(new Date(t));
-const TODAY = FEST ? "2027-03-20" : nzDate(Date.now());
+const TODAY = FEST ? LCF ? LC_DAYS.d1 : "2027-03-20" : nzDate(Date.now());
 const DAY_ISO = { fri: "2026-11-13", sat: "2026-11-14" };
 const dateOf = (v) => v.date ? v.date : DAY_ISO[v.day || "sat"] || TODAY;
 const addDays = (iso, n) => {
@@ -2350,6 +2409,7 @@ const GLOW_ST = "M741 167 l59 -138M741 167 l-31 75 -7 6 -17 41 2 6 -13 34 -24 56
 const kBase = (w, h) => document.documentElement.dataset.layout === "desktop" ? Math.min(w / 860, h / 1500) : w / 860;
 const LAND_COL = "#1A1A1F", GREEN_COL = "#000000";
 const RAINBOW_ROADS = false, DENSITY_GLOW = false;
+const VEC_BOX = [Math.min(NZ.box[0], -26e5), NZ.box[1], NZ.box[2], NZ.box[3]];
 const K_CAP = 0.09, K_REGCAP = 1.6, K_WL = 0.03, K_LOD = 6e-3, K_REG = 0.012;
 const hitBox = (B, x0, x1, y0, y1) => x1 > B[0] && x0 < B[2] && y1 > B[1] && y0 < B[3];
 const BRAND = document.documentElement.dataset.brand, MIX = BRAND === "mix", EV = BRAND === "event" || MIX, NEO = document.documentElement.dataset.neo === "1";
@@ -2678,7 +2738,7 @@ function drawCoastGlow(cv, k, dpr, r, vis, kFit) {
         road(P2(key + f, T[f]), col, Math.max(f === "s" ? 0.5 : f === "n" ? 0.65 : 1, px), Math.min(1, Math.max(0.12, px)));
       }
     });
-    const fz = FEST && key === "rg";
+    const fz = FEST && !LCF && key === "rg";
     if (fz) {
       ctx.save();
       ctx.clip(P2("cdzone", CD_ZONE_D));
@@ -3334,6 +3394,10 @@ function StreetMap({ venues, isVisible, selectedId, onSelect, onHeatTap, heatOn,
   const fit = (w, h) => {
     const k2 = kBase(w, h);
     if (FEST) {
+      if (LCF) {
+        const kk2 = k2 * 3;
+        return { k: kk2, tx: w / 2 - LC_C[0] * kk2, ty: h / 2 - LC_C[1] * kk2 };
+      }
       const kk = k2 * 1.05;
       return { k: kk, tx: w / 2 - 620 * kk, ty: h / 2 - 505 * kk };
     }
@@ -3365,7 +3429,7 @@ function StreetMap({ venues, isVisible, selectedId, onSelect, onHeatTap, heatOn,
       capTo(K_CAP, REG_BOX, DN_BOX, AK_BOX);
     }
     const ccx = (w / 2 - ox) / k2, ccy = (h / 2 - oy) / k2, inDN = ccx > DN_BOX[0] && ccx < DN_BOX[2] && ccy > DN_BOX[1] && ccy < DN_BOX[3], inAK = ccx > AK_BOX[0] && ccx < AK_BOX[2] && ccy > AK_BOX[1] && ccy < AK_BOX[3];
-    const B = vecOn ? NZ_BOX : k2 > K_REGCAP ? WL_BOX : k2 > K_CAP ? inDN ? DN_BOX : inAK ? AK_BOX : REG_BOX : NZ_BOX;
+    const B = vecOn ? VEC_BOX : k2 > K_REGCAP ? WL_BOX : k2 > K_CAP ? inDN ? DN_BOX : inAK ? AK_BOX : REG_BOX : NZ_BOX;
     const minTx = w - (B[2] + 30) * k2, maxTx = (30 - B[0]) * k2;
     const minTy = h - (B[3] + 30) * k2, maxTy = (30 - B[1]) * k2;
     const tx2 = minTx > maxTx ? (minTx + maxTx) / 2 : Math.min(maxTx, Math.max(minTx, ox));
@@ -3836,7 +3900,7 @@ function StreetMap({ venues, isVisible, selectedId, onSelect, onHeatTap, heatOn,
       const sx = v.x * k + tx, sy = v.y * k + ty;
       if ((!inView(sx, sy) || !isVisible(v)) && v.id !== selectedId && !(route && route.some((q) => q.id === v.id))) return null;
       return /* @__PURE__ */ React.createElement(Pin, { key: v.id, v, wx: v.x, wy: v.y, k, following: !v.osm && !v.sample && !!v.act && v.kind !== "bar" && isFollowing(v.act), selected: v.id === selectedId, fav: favs.has(v.id), hot: level(hAt(v, timeIdx)).k === "hot", scale: 0.62 + 0.38 * zs, onSelect });
-    }), FEST && /* @__PURE__ */ React.createElement(CdPoiLayer, { k, kmin: fit(size.w, size.h).k * 1.6 }), onSets && k >= 0.012 && city === "wlg" && SETS_LOC.map((l) => {
+    }), FEST && !LCF && /* @__PURE__ */ React.createElement(CdPoiLayer, { k, kmin: fit(size.w, size.h).k * 1.6 }), FEST && /* @__PURE__ */ React.createElement(CrewLayer, { k }), onSets && k >= 0.012 && city === "wlg" && SETS_LOC.map((l) => {
       const sx = l.x * k + tx, sy = l.y * k + ty;
       if (!inView(sx, sy)) return null;
       return /* @__PURE__ */ React.createElement("g", { key: l.id, className: "pin", role: "button", tabIndex: 0, "aria-label": "SETS earplug stockist, " + l.area, onClick: () => onSets(l.id), onKeyDown: (e) => {
@@ -4612,20 +4676,45 @@ function SponsorRow({ s }) {
 function FestBar({ day, onOpen, hide }) {
   const [open, setOpen] = useState(false);
   const n = useSoc((x) => x.going.filter((i) => i.startsWith("g-cd-")).length);
-  return /* @__PURE__ */ React.createElement(React.Fragment, null, !hide && /* @__PURE__ */ React.createElement(MapSponsor, null), !hide && /* @__PURE__ */ React.createElement("button", { type: "button", onClick: () => setOpen(true), className: "absolute z-30 h-10 px-4 rounded-full text-[13px] font-extrabold pointer-events-auto", style: { left: 12, bottom: "calc(74px + env(safe-area-inset-bottom, 0px) + 10px)", background: "#fff", color: "#111", border: "2px solid transparent", backgroundImage: "linear-gradient(#fff,#fff), linear-gradient(135deg,#FF8A00,#FF2D87,#8B2BE2)", backgroundOrigin: "border-box", backgroundClip: "padding-box, border-box" } }, "My plan", n ? " \xB7 " + n : ""), open && /* @__PURE__ */ React.createElement(FestPlan, { day, onClose: () => setOpen(false), onOpen: (id) => {
+  return /* @__PURE__ */ React.createElement(React.Fragment, null, !hide && !LCF && /* @__PURE__ */ React.createElement(MapSponsor, null), !hide && /* @__PURE__ */ React.createElement(CrewButton, null), !hide && LCF && /* @__PURE__ */ React.createElement("button", { type: "button", onClick: () => window.dispatchEvent(new Event("fuzz:lecurrents")), className: "absolute z-30 h-10 px-4 rounded-full text-[13px] font-extrabold pointer-events-auto", style: { left: 12, bottom: "calc(74px + env(safe-area-inset-bottom, 0px) + 60px)", background: "#fff", color: "#111", border: "1.5px solid #111" } }, "Posters + site map"), !hide && /* @__PURE__ */ React.createElement("button", { type: "button", onClick: () => setOpen(true), className: "absolute z-30 h-10 px-4 rounded-full text-[13px] font-extrabold pointer-events-auto", style: { left: 12, bottom: "calc(74px + env(safe-area-inset-bottom, 0px) + 10px)", background: "#fff", color: "#111", border: "2px solid transparent", backgroundImage: "linear-gradient(#fff,#fff), linear-gradient(135deg,#FF8A00,#FF2D87,#8B2BE2)", backgroundOrigin: "border-box", backgroundClip: "padding-box, border-box" } }, "My plan", n ? " \xB7 " + n : ""), open && /* @__PURE__ */ React.createElement(FestPlan, { day, onClose: () => setOpen(false), onOpen: (id) => {
     setOpen(false);
     onOpen(id);
   } }));
 }
+const CREW = { on: false, subs: /* @__PURE__ */ new Set(), set(v) {
+  this.on = v;
+  this.subs.forEach((f) => f(v));
+} };
+const useCrew = () => {
+  const [on, setOn] = useState(CREW.on);
+  useEffect(() => {
+    CREW.subs.add(setOn);
+    return () => CREW.subs.delete(setOn);
+  }, []);
+  return on;
+};
+const CREW_BASE = () => LCF ? LC_C : [640, 470];
+const CREW_PPL = [["Mia", "#FF2D87", -38, -22, "just now"], ["Tama", "#8B2BE2", 26, -40, "2 min ago"], ["Ella", "#00A3FF", 44, 18, "6 min ago"], ["Rua", "#FF8A00", -12, 46, "14 min ago, weak signal"]];
+const CREW_MEET = [6, 6, "Meet at the sound desk"];
+function CrewLayer({ k }) {
+  const on = useCrew();
+  if (!on) return null;
+  const [bx, by] = CREW_BASE();
+  return /* @__PURE__ */ React.createElement("g", { pointerEvents: "none" }, /* @__PURE__ */ React.createElement("g", { transform: `translate(${bx + CREW_MEET[0]} ${by + CREW_MEET[1]}) scale(${1 / k})` }, /* @__PURE__ */ React.createElement("path", { d: "M0 0V-30", stroke: "#111", strokeWidth: "2.5" }), /* @__PURE__ */ React.createElement("path", { d: "M0 -30H22L16 -24L22 -18H0Z", fill: "#FFD400", stroke: "#111", strokeWidth: "1.5" }), /* @__PURE__ */ React.createElement("text", { y: "16", textAnchor: "middle", style: { fontSize: 11, fontWeight: 800, fill: "#111", paintOrder: "stroke", stroke: "#fff", strokeWidth: 3 } }, CREW_MEET[2])), CREW_PPL.map(([n, c, dx, dy, ago2]) => /* @__PURE__ */ React.createElement("g", { key: n, transform: `translate(${bx + dx} ${by + dy}) scale(${1 / k})` }, /* @__PURE__ */ React.createElement("circle", { r: "22", fill: c, opacity: ".18" }), /* @__PURE__ */ React.createElement("circle", { r: "13", fill: c, stroke: "#fff", strokeWidth: "3", opacity: /weak/.test(ago2) ? 0.55 : 1 }), /* @__PURE__ */ React.createElement("text", { y: "4.5", textAnchor: "middle", style: { fontSize: 12, fontWeight: 900, fill: "#fff" } }, n[0]), /* @__PURE__ */ React.createElement("text", { y: "30", textAnchor: "middle", style: { fontSize: 11, fontWeight: 800, fill: "#111", paintOrder: "stroke", stroke: "#fff", strokeWidth: 3 } }, n + " \xB7 " + ago2))));
+}
+function CrewButton() {
+  const on = useCrew();
+  return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("button", { type: "button", "aria-pressed": on, onClick: () => CREW.set(!on), className: "absolute z-30 h-10 px-4 rounded-full text-[13px] font-extrabold pointer-events-auto", style: { right: 12, bottom: "calc(74px + env(safe-area-inset-bottom, 0px) + 10px)", background: on ? "#111" : "#fff", color: on ? "#fff" : "#111", border: "1.5px solid #111" } }, on ? "Hide my crew" : "Find my crew"), on && /* @__PURE__ */ React.createElement("div", { className: "absolute z-30 pointer-events-auto text-[12.5px]", style: { right: 12, bottom: "calc(74px + env(safe-area-inset-bottom, 0px) + 58px)", width: 220, background: "#fff", color: "#111", border: "1.5px solid #111", borderRadius: 14, padding: "8px 10px" } }, /* @__PURE__ */ React.createElement("div", { className: "font-extrabold mb-1" }, "Your crew (demo)"), CREW_PPL.map(([n, c, , , ago2]) => /* @__PURE__ */ React.createElement("div", { key: n, className: "flex items-center gap-2 py-0.5" }, /* @__PURE__ */ React.createElement("span", { style: { width: 10, height: 10, borderRadius: 5, background: c, flex: "none" } }), /* @__PURE__ */ React.createElement("b", null, n), /* @__PURE__ */ React.createElement("span", { style: { opacity: 0.65 } }, ago2))), /* @__PURE__ */ React.createElement("div", { className: "mt-1.5 pt-1.5", style: { borderTop: "1px solid #ddd" } }, "Meeting point: ", /* @__PURE__ */ React.createElement("b", null, "sound desk")), /* @__PURE__ */ React.createElement("div", { className: "mt-1", style: { opacity: 0.6, fontSize: 11 } }, "Sharing is opt-in and switches off when the festival ends.")));
+}
 function FestSwitch() {
-  return /* @__PURE__ */ React.createElement("div", { className: "mt-3" }, /* @__PURE__ */ React.createElement("p", { className: "text-[11px] font-bold uppercase mb-1", style: { letterSpacing: ".1em", opacity: 0.7 } }, "Festival mode"), /* @__PURE__ */ React.createElement("div", { className: "flex", role: "group", "aria-label": "Festival mode", style: { border: "1.5px solid #16120E" } }, [[false, "Off"], [true, "CubaDupa 2027"]].map(([k, l]) => /* @__PURE__ */ React.createElement("button", { key: l, type: "button", "aria-pressed": FEST === k, onClick: () => {
+  return /* @__PURE__ */ React.createElement("div", { className: "mt-3" }, /* @__PURE__ */ React.createElement("p", { className: "text-[11px] font-bold uppercase mb-1", style: { letterSpacing: ".1em", opacity: 0.7 } }, "Festival mode"), /* @__PURE__ */ React.createElement("div", { className: "flex", role: "group", "aria-label": "Festival mode", style: { border: "1.5px solid #16120E" } }, [["", "Off"], ["cubadupa", "CubaDupa 2027"], ["lecurrents", "Le Currents 2026"]].map(([k, l]) => /* @__PURE__ */ React.createElement("button", { key: l, type: "button", "aria-pressed": FESTID === k, onClick: () => {
     try {
-      if (k) localStorage.setItem("fuzz_festival", "cubadupa");
+      if (k) localStorage.setItem("fuzz_festival", k);
       else localStorage.removeItem("fuzz_festival");
     } catch (e) {
     }
     location.reload();
-  }, className: "flex-1 h-9 text-[12.5px] font-bold", style: FEST === k ? { background: "#16120E", color: "#F6F0E2" } : void 0 }, l)), /* @__PURE__ */ React.createElement("button", { type: "button", onClick: () => window.dispatchEvent(new Event("fuzz:lecurrents")), className: "flex-1 h-9 text-[12.5px] font-bold", style: { borderLeft: "1.5px solid #16120E" } }, "Le Currents")), /* @__PURE__ */ React.createElement("p", { className: "text-[11px] mt-1", style: { opacity: 0.7 } }, "CubaDupa: Cuba St precinct, 20 and 21 Mar 2027, sample acts, Plan my day and sponsor map-drops. Le Currents: opens the festival takeover."));
+  }, className: "flex-1 h-9 text-[12.5px] font-bold", style: FESTID === k ? { background: "#16120E", color: "#F6F0E2" } : void 0 }, l))), /* @__PURE__ */ React.createElement("p", { className: "text-[11px] mt-1", style: { opacity: 0.7 } }, "CubaDupa: Cuba St precinct, 20 and 21 Mar 2027, sample acts. Le Currents: Riverside Park, Taup\u014D, 27 and 28 Dec 2026, real set times. Both: Plan my day and Find my crew."));
 }
 const CD_HUES = [338, 312, 284, 258, 226, 198, 172];
 const cdHue = (t) => CD_HUES[[...String(t)].reduce((a, c) => a + c.charCodeAt(0), 0) % CD_HUES.length];
@@ -5641,52 +5730,6 @@ function FyTune({ picked, setPicked, city, setCity, onDone, onBack }) {
   })), /* @__PURE__ */ React.createElement("div", { className: "flex-none px-5 pb-6 pt-2" }, /* @__PURE__ */ React.createElement("button", { type: "button", onClick: onDone, className: "cta w-full h-12 rounded-2xl font-display font-extrabold text-[16px]" }, picked.length ? "Show my events" : "Skip for now")));
 }
 const FY_RANGES = [["today", "Today", 0, "day"], ["week", "This week", 6, "week"], ["fort", "2 weeks", 13, "2 weeks"], ["month", "Month", 30, "month"]];
-const LC_IMG = "img/lecurrents/";
-const LC_DAYS = { d1: "2026-12-27", d2: "2026-12-28" };
-const LC_SETS = [
-  ["d1", "Riva Stage", "Greta Van Den Brink", "12:15", "13:00"],
-  ["d1", "Riva Stage", "Coast Arcade", "13:15", "14:00"],
-  ["d1", "Riva Stage", "Old Mervs", "14:15", "15:00"],
-  ["d1", "Riva Stage", "The Terry's", "15:15", "16:00"],
-  ["d1", "Riva Stage", "Summer Thieves", "16:20", "17:10"],
-  ["d1", "Riva Stage", "No Cigar", "17:35", "18:35"],
-  ["d1", "Riva Stage", "Fat Freddy's Drop", "19:00", "20:30", "1.5 hour set"],
-  ["d1", "Riva Stage", "Hot Dub Time Machine", "20:50", "22:00"],
-  ["d1", "La Danse", "Sexy Kate", "12:00", "12:45"],
-  ["d1", "La Danse", "Zozo", "12:45", "13:30"],
-  ["d1", "La Danse", "Bat Bat Goose", "13:30", "14:30"],
-  ["d1", "La Danse", "Bari", "14:30", "15:30"],
-  ["d1", "La Danse", "Las Iguanas", "15:30", "16:30"],
-  ["d1", "La Danse", "Hutch", "16:30", "17:30"],
-  ["d1", "La Danse", "Toby B2B Tyler B2B Torben", "17:30", "19:00"],
-  ["d1", "La Danse", "Dusky", "19:00", "20:00"],
-  ["d1", "La Danse", "Carl Cox", "20:00", "22:00", "2 hour set"],
-  ["d2", "Riva Stage", "Caitlin", "12:00", "12:40"],
-  ["d2", "Riva Stage", "Cruze Control", "12:55", "13:40"],
-  ["d2", "Riva Stage", "Fine Wine Social Club", "13:55", "14:40"],
-  ["d2", "Riva Stage", "Double Parked", "14:55", "15:40"],
-  ["d2", "Riva Stage", "Vanilla Gorilla", "15:55", "16:40"],
-  ["d2", "Riva Stage", "Borderline", "16:55", "17:45"],
-  ["d2", "Riva Stage", "The Butlers", "18:05", "19:05", "Last ever show"],
-  ["d2", "Riva Stage", "DMA'S", "19:30", "20:30"],
-  ["d2", "Riva Stage", "Ocean Alley", "21:00", "22:00"],
-  ["d2", "La Danse", "M\xFCze", "12:00", "13:00"],
-  ["d2", "La Danse", "Divine", "13:00", "14:00"],
-  ["d2", "La Danse", "Mantis", "14:00", "15:00"],
-  ["d2", "La Danse", "Ruby Lee", "15:00", "16:00"],
-  ["d2", "La Danse", "N\xF6rty Club Collective", "16:00", "17:00"],
-  ["d2", "La Danse", "Fox Trot", "17:00", "18:00"],
-  ["d2", "La Danse", "Abieku", "18:00", "19:00"],
-  ["d2", "La Danse", "R\u0101fiki", "19:00", "20:00"],
-  ["d2", "La Danse", "Beccie B", "20:00", "21:00"],
-  ["d2", "La Danse", "Eden Burns", "21:00", "22:00"]
-].map(([d, st, act, a, b, note], i) => ({ id: "lc" + i, d, st, act, a, b, note: note || "" }));
-const LC_CAMPING = [["2 Brew", "Auckland"], ["DMAK", "Taup\u014D"], ["Ko Rhizo", "Wellington"], ["Miss Lina", "Auckland"], ["Still Thinking", "Tauranga"], ["Tricky", "Tauranga"], ["Tuna\u2019s Tunes", "Raglan"]];
-const LC_SPOTS = [["Riva Stage", 48, 38, "Main stage"], ["La Danse", 15, 57, "Dance stage, under the disco balls"], ["VIP Area", 79, 53, ""], ["Entrance", 57, 69, ""], ["Carnival Ride", 21, 67, ""], ["Food Stalls", 40, 49, ""], ["Bar Area", 28, 43, ""], ["Bar Area", 33, 62, ""], ["Toilets", 44, 58, ""], ["Bucking Bull", 62, 58, ""], ["Art Spaces", 47, 48, ""]];
-const lcMin = (t) => {
-  const [h, m] = t.split(":").map(Number);
-  return h * 60 + m;
-};
 const lcClock = (t) => {
   const [h, m] = t.split(":").map(Number);
   return (h % 12 || 12) + ":" + String(m).padStart(2, "0") + (h >= 12 ? "pm" : "am");
