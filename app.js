@@ -1478,10 +1478,10 @@ function CdHubPin({ k }) {
     }
   }, transform: `translate(612 430) scale(${1.55 / k})`, style: { cursor: "pointer" } }, /* @__PURE__ */ React.createElement("defs", null, /* @__PURE__ */ React.createElement("linearGradient", { id: "cdHubG", x1: "0", y1: "0", x2: "1", y2: "1" }, /* @__PURE__ */ React.createElement("stop", { offset: "0", stopColor: "#FF8A00" }), /* @__PURE__ */ React.createElement("stop", { offset: ".5", stopColor: "#FF2D87" }), /* @__PURE__ */ React.createElement("stop", { offset: "1", stopColor: "#8B2BE2" }))), /* @__PURE__ */ React.createElement("ellipse", { cy: "2", rx: "16", ry: "5", fill: "rgba(0,0,0,.45)" }), /* @__PURE__ */ React.createElement("path", { d: "M0 0C-4 -12 -22 -26 -22 -42a22 22 0 1 1 44 0C22 -26 4 -12 0 0Z", fill: "url(#cdHubG)", stroke: "#fff", strokeWidth: "3.4" }), /* @__PURE__ */ React.createElement("circle", { cy: "-42", r: "9", fill: "none", stroke: "#fff", strokeWidth: "3" }), /* @__PURE__ */ React.createElement("g", { transform: "translate(0 -66) scale(.8)", pointerEvents: "none" }, /* @__PURE__ */ React.createElement("rect", { x: "-58", y: "-13", width: "116", height: "26", rx: "13", fill: "#fff", stroke: "#111", strokeWidth: "1.6" }), /* @__PURE__ */ React.createElement("text", { y: "5", textAnchor: "middle", style: { fontSize: 13, fontWeight: 900, fill: "#111", fontFamily: "Inter, system-ui, sans-serif", letterSpacing: ".02em" } }, "CubaDupa")));
 }
-function CdPoiLayer({ k, kmin }) {
+function CdPoiLayer({ k, kmin, pois = CD_POIS }) {
   const [sel, setSel] = useState(null);
   if (k < kmin) return null;
-  return /* @__PURE__ */ React.createElement("g", null, CD_POIS.map((p, i) => {
+  return /* @__PURE__ */ React.createElement("g", null, pois.map((p, i) => {
     const st = CD_POI_STYLE[p[0]], on = sel === i;
     return /* @__PURE__ */ React.createElement("g", { key: i, className: "pin", role: "button", tabIndex: 0, "aria-label": p[1], onClick: (e) => {
       e.stopPropagation();
@@ -1493,7 +1493,7 @@ function CdPoiLayer({ k, kmin }) {
       }
     }, transform: `translate(${p[2][0]} ${p[2][1]}) scale(${1 / k})`, style: { cursor: "pointer", outline: "none" } }, /* @__PURE__ */ React.createElement("circle", { r: on ? 13 : 10, fill: st[0] }), /* @__PURE__ */ React.createElement("g", { pointerEvents: "none" }, st[1]));
   }), sel != null && (() => {
-    const p = CD_POIS[sel], w = p[1].length * 6.4 + 18;
+    const p = pois[sel], w = p[1].length * 6.4 + 18;
     return /* @__PURE__ */ React.createElement("g", { transform: `translate(${p[2][0]} ${p[2][1]}) scale(${1 / k})`, pointerEvents: "none" }, /* @__PURE__ */ React.createElement("rect", { x: -w / 2, y: "-44", width: w, height: "26", rx: "13", fill: "#fff", stroke: "#111", strokeWidth: "1.6" }), /* @__PURE__ */ React.createElement("text", { y: "-27", textAnchor: "middle", style: { fontSize: 11.5, fontWeight: 800, fill: "#111", fontFamily: "Inter, system-ui, sans-serif" } }, p[1]));
   })());
 }
@@ -1570,9 +1570,12 @@ const lcMin = (t) => {
   const [h, m] = t.split(":").map(Number);
   return h * 60 + m;
 };
-GV.lcriva = { name: "Riva Stage", street: "Riverside Park, Taup\u014D", ref: [108980.2, -282574.1] };
-GV.lcdanse = { name: "La Danse", street: "Riverside Park, Taup\u014D", ref: [108896.6, -282499.6] };
 const LC_C = [108938, -282537];
+const lcP = (x, y) => [Math.round(LC_C[0] + (x - 50) * 3.2), Math.round(LC_C[1] + (y - 50) * 2.4)];
+GV.lcriva = { name: "Riva Stage", street: "Riverside Park, Taup\u014D", ref: lcP(48, 38) };
+GV.lcdanse = { name: "La Danse", street: "Riverside Park, Taup\u014D", ref: lcP(15, 57) };
+const LC_POIS = [["info", "Entrance", lcP(57, 69)], ["licensed", "VIP Area", lcP(79, 53)], ["creative", "Carnival Ride", lcP(21, 67)], ["feast", "Food Stalls", lcP(40, 49)], ["licensed", "Bar Area", lcP(28, 43)], ["licensed", "Bar Area", lcP(33, 62)], ["wc", "Toilets", lcP(44, 58)], ["creative", "Bucking Bull", lcP(62, 58)], ["gallery", "Art Spaces", lcP(47, 48)]];
+const LC_FENCE = [[8, 34], [30, 28], [62, 27], [86, 36], [90, 58], [72, 74], [50, 77], [24, 76], [7, 64]].map(([x, y]) => lcP(x, y));
 const lcT = (t) => {
   const [h, m] = t.split(":").map(Number);
   return (h + 11) % 12 + 1 + ":" + String(m).padStart(2, "0") + " " + (h >= 12 ? "PM" : "AM");
@@ -3900,7 +3903,7 @@ function StreetMap({ venues, isVisible, selectedId, onSelect, onHeatTap, heatOn,
       const sx = v.x * k + tx, sy = v.y * k + ty;
       if ((!inView(sx, sy) || !isVisible(v)) && v.id !== selectedId && !(route && route.some((q) => q.id === v.id))) return null;
       return /* @__PURE__ */ React.createElement(Pin, { key: v.id, v, wx: v.x, wy: v.y, k, following: !v.osm && !v.sample && !!v.act && v.kind !== "bar" && isFollowing(v.act), selected: v.id === selectedId, fav: favs.has(v.id), hot: level(hAt(v, timeIdx)).k === "hot", scale: 0.62 + 0.38 * zs, onSelect });
-    }), FEST && !LCF && /* @__PURE__ */ React.createElement(CdPoiLayer, { k, kmin: fit(size.w, size.h).k * 1.6 }), FEST && /* @__PURE__ */ React.createElement(CrewLayer, { k }), onSets && k >= 0.012 && city === "wlg" && SETS_LOC.map((l) => {
+    }), FEST && !LCF && /* @__PURE__ */ React.createElement(CdPoiLayer, { k, kmin: fit(size.w, size.h).k * 1.6 }), FEST && LCF && /* @__PURE__ */ React.createElement("g", { pointerEvents: "none" }, /* @__PURE__ */ React.createElement("path", { d: "M" + LC_FENCE.map((p) => p.join(" ")).join("L") + "Z", fill: "rgba(255,45,135,.08)", stroke: "#FF2D87", strokeWidth: 2.5 / k, strokeDasharray: `${8 / k} ${5 / k}` })), FEST && LCF && /* @__PURE__ */ React.createElement(CdPoiLayer, { k, kmin: fit(size.w, size.h).k * 0.7, pois: LC_POIS }), FEST && /* @__PURE__ */ React.createElement(CrewLayer, { k }), onSets && k >= 0.012 && city === "wlg" && SETS_LOC.map((l) => {
       const sx = l.x * k + tx, sy = l.y * k + ty;
       if (!inView(sx, sy)) return null;
       return /* @__PURE__ */ React.createElement("g", { key: l.id, className: "pin", role: "button", tabIndex: 0, "aria-label": "SETS earplug stockist, " + l.area, onClick: () => onSets(l.id), onKeyDown: (e) => {
@@ -4963,7 +4966,7 @@ function StageSheet({ v, venues, onClose, onPick, match }) {
   }))), /* @__PURE__ */ React.createElement("div", { className: "px-3.5 pb-4 pt-2" }, /* @__PURE__ */ React.createElement("p", { className: "text-[11px] font-bold uppercase mb-2", style: { letterSpacing: ".1em", opacity: 0.7 } }, list.length ? "Coming up on this stage" : "No more acts after this one"), /* @__PURE__ */ React.createElement("ul", { className: "flex flex-col gap-2" }, list.map((a, i) => {
     const on = open === a.id;
     return /* @__PURE__ */ React.createElement(React.Fragment, { key: a.id }, /* @__PURE__ */ React.createElement(CdBanner, { key: a.id, a, on, match: match && match(a), onClick: () => setOpen(on ? null : a.id) }, on && /* @__PURE__ */ React.createElement("div", { className: "rise" }, /* @__PURE__ */ React.createElement("div", { className: "p-3" }, /* @__PURE__ */ React.createElement("p", { className: "text-[13px] leading-relaxed", style: { opacity: 0.85, whiteSpace: "pre-line" } }, a.blurb), /* @__PURE__ */ React.createElement("div", { className: "mt-3" }, /* @__PURE__ */ React.createElement(CdLinks, { act: a.act })), /* @__PURE__ */ React.createElement("div", { className: "mt-2" }, /* @__PURE__ */ React.createElement(CdPlay, { key: a.id, v: a })), /* @__PURE__ */ React.createElement(ProfBtn, { a }), /* @__PURE__ */ React.createElement(CdPlanBtn, { v: a })))), spn && i === 0 && /* @__PURE__ */ React.createElement(SponsorRow, { s: spn }));
-  })), /* @__PURE__ */ React.createElement("p", { className: "text-[10.5px] mt-3", style: { opacity: 0.55 } }, "Acts with a FUZZ profile show their real photo, bio and track right here. Sample data from the CubaDupa 2026 programme. ON NOW uses the demo clock above; links are search links, covers are mock photos.")), artist && /* @__PURE__ */ React.createElement(ArtistPage, { v: artist, onClose: () => setArtist(null) }));
+  })), /* @__PURE__ */ React.createElement("p", { className: "text-[10.5px] mt-3", style: { opacity: 0.55 } }, "Acts with a FUZZ profile show their real photo, bio and track right here. ", LCF ? "Set times from Le Currents\u2019 published posters; they may change." : "Sample data from the CubaDupa 2026 programme.", " ON NOW uses the demo clock above; links are search links, covers are mock photos.")), artist && /* @__PURE__ */ React.createElement(ArtistPage, { v: artist, onClose: () => setArtist(null) }));
 }
 function CdAddMini({ v }) {
   const going = useSoc((x) => x.going.includes(v.id));
@@ -8240,7 +8243,7 @@ function App() {
     const m = MOCK_HEAT ? mockLevel(v, day, now) : null;
     return m != null && m >= 3 ? { ...v, heat: [m, m, m, m], liveTs: null, mock: true } : { ...v, heat: null, liveTs: null };
   }), [baseVenues, reports, now, day, goingSet]);
-  const venues = useMemo(() => allVenues.filter((v) => (v.city || "wlg") === city), [allVenues, city]);
+  const venues = useMemo(() => allVenues.filter((v) => LCF || (v.city || "wlg") === city), [allVenues, city]);
   const mixTracks = useMemo(() => {
     const seen = /* @__PURE__ */ new Set();
     return venues.filter((x) => !x.awaiting && !x.unconfirmed && x.audio && !x.osm && x.act && !seen.has(x.act) && seen.add(x.act)).sort((a, b) => (dateOf(b) >= TODAY) - (dateOf(a) >= TODAY) || dateOf(a).localeCompare(dateOf(b))).map((x) => ({ id: x.id, v: x, act: x.act, title: x.track || "Live preview", src: x.full || x.audio, full: !!x.full, poster: x.poster || x.cover || null, venue: x.name, when: dayLabel(dateOf(x)) }));
