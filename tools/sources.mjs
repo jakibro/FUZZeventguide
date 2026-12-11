@@ -31,7 +31,7 @@ const NOT_MUSIC = /\b(comedy|stand-?up|workshop|conference|seminar|expo|exhibiti
 const inNZ = (la, lo) => la != null && lo != null && la < -34 && la > -48.5 && lo > 165.5 && lo < 179;
 const nzParts = (iso) => { const d = new Date(iso); if (isNaN(d)) return null; const f = new Intl.DateTimeFormat('en-CA', { timeZone: 'Pacific/Auckland', year: 'numeric', month: '2-digit', day: '2-digit', hour: 'numeric', minute: '2-digit', hour12: true }).formatToParts(d).reduce((o, p) => (o[p.type] = p.value, o), {}); return { date: `${f.year}-${f.month}-${f.day}`, time: `${f.hour}:${f.minute}${String(f.dayPeriod).toLowerCase()}` }; };
 const hav = (a, b, c, d) => { const r = Math.PI / 180, x = (c - a) * r, y = (d - b) * r * Math.cos(((a + c) / 2) * r); return Math.hypot(x, y) * 6371; };
-async function nom(q, n) { await sleep(1100); try { const r = await fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(q)}&format=json&limit=${n}&addressdetails=1&countrycodes=nz`, { headers: { 'User-Agent': UA } }); return r.ok ? await r.json() : []; } catch (e) { return []; } }
+async function nom(q, n, cc = 'nz') { await sleep(1100); try { const r = await fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(q)}&format=json&limit=${n}&addressdetails=1&countrycodes=${cc}`, { headers: { 'User-Agent': UA } }); return r.ok ? await r.json() : []; } catch (e) { return []; } }
 async function venueFor(e) {
   const name = e.venue; if (!name) return null;
   const k = Object.keys(known).find((x) => norm(known[x].name) === norm(name)); if (k) return { key: k, known: true };
@@ -42,6 +42,20 @@ async function venueFor(e) {
   for (const q of [`${name}, ${e.city || ''}, New Zealand`, `${name} ${e.city || ''}`]) { const j = await nom(q, 5); const ok = j.find((x) => !cc || hav(cc[0], cc[1], +x.lat, +x.lon) < 30); if (ok) { vcache[ck] = { name, street: (ok.address && (ok.address.road || ok.address.suburb)) || e.city || '', lat: +(+ok.lat).toFixed(6), lon: +(+ok.lon).toFixed(6) }; return { key, v: vcache[ck] }; } }
   return null;
 }
+
+/* Melbourne (back pocket): events within ~60 km of the CBD are kept in guides/melbourne.js, which the app does not load yet. */
+const MEL = [-37.8136, 144.9631];
+const isMel = (e) => (e.lat != null && e.lon != null) ? hav(MEL[0], MEL[1], e.lat, e.lon) < 60 : /\bmelbourne\b|\bvictoria\b|\bvic\b/i.test([e.city, e.region, e.state, e.street].filter(Boolean).join(' '));
+async function melVenue(e) {
+  const name = e.venue; if (!name) return null;
+  const key = 'm-' + slug(name), ck = 'mel|' + norm(name);
+  if (vcache[ck]) return { key, v: vcache[ck] };
+  if (e.lat != null && hav(MEL[0], MEL[1], e.lat, e.lon) < 60) { vcache[ck] = { name, street: e.street || e.city || 'Melbourne', lat: +e.lat.toFixed(6), lon: +e.lon.toFixed(6) }; return { key, v: vcache[ck] }; }
+  for (const q of [`${name}, ${e.street || ''}, ${e.city || 'Melbourne'}, Victoria, Australia`, `${name}, Melbourne`]) { const j = await nom(q, 5, 'au'); const ok = j.find((x) => hav(MEL[0], MEL[1], +x.lat, +x.lon) < 60); if (ok) { vcache[ck] = { name, street: (ok.address && (ok.address.road || ok.address.suburb)) || e.city || 'Melbourne', lat: +(+ok.lat).toFixed(6), lon: +(+ok.lon).toFixed(6) }; return { key, v: vcache[ck] }; } }
+  return null;
+}
+const mf = 'guides/melbourne.js'; let mel = { src: 'Melbourne (not live)', city: 'Melbourne', venues: {}, gigs: [] };
+try { const s = fs.readFileSync(mf, 'utf8'); const g = JSON.parse(s.slice(s.indexOf('.concat(') + 8, s.lastIndexOf(')')))[0]; if (g && Array.isArray(g.gigs)) mel = g; } catch (e) { /* first run */ }
 
 /* collect event page URLs for one site from its sitemaps */
 async function urlsFor(site, report) {
@@ -75,19 +89,22 @@ for (const site of SITES) {
         rep.events++;
         const np = nzParts(e.start); if (!np || np.date < today || np.date > horizon) { rep.dropped.date++; continue; }
         if (/cancel|postpone/i.test(e.status)) { rep.dropped.cancelled++; continue; }
-        if (e.lat != null && !inNZ(e.lat, e.lon)) { rep.dropped.notNZ++; continue; }
+        const inMel = isMel(e);
+        if (!inMel && e.lat != null && !inNZ(e.lat, e.lon)) { rep.dropped.notNZ++; continue; }
         /* what kind of listing is it? festival and music acts get their own pins; anything else that is not on the exclude list goes to the Events tab (kind 'other') under its full event name */
         const isFest = FEST.test(e.name), musicish = !!e.performers.length || MUSICISH.test(e.name), isDj = /\b(dj|club night|party)\b/i.test(e.name);
         const notMus = NOT_MUSIC.test(e.name) && !e.performers.length; if (notMus) rep.dropped.notMusic++; /* not dropped: goes to the Events tab */
         const kind = isFest ? 'festival' : musicish && !notMus ? (isDj ? 'dj' : 'band') : 'other';
         const act0 = kind === 'other' || kind === 'festival' ? String(e.name || '').replace(/\s+/g, ' ').trim() : cleanAct((e.performers[0] || actFromTitle(e.name) || e.name || '').replace(/\s+/g, ' ').trim()); if (!act0 || act0.length > 80) { rep.dropped.noName++; continue; }
         const sb = kind === 'other' || kind === 'festival' ? { act: act0, with: '' } : splitBill(act0), act = sb.act;
-        const vf = await venueFor(e); if (!vf) { rep.dropped.noVenue++; if (!e.venue) rep.dropped.noVenueName = (rep.dropped.noVenueName || 0) + 1; else { rep.dropped.geocodeFail = (rep.dropped.geocodeFail || 0) + 1; { const fv = (rep.failedVenues = rep.failedVenues || {}), fk = e.venue + ' | ' + (e.city || '') + ' | ' + (e.region || e.state || e.country || ''); fv[fk] = (fv[fk] || 0) + 1; } } continue; }
-        const dup = guide.gigs.find((g) => g.date === np.date && g.venue === vf.key && (norm(g.act).includes(norm(act)) || norm(act).includes(norm(g.act))));
+        const G = inMel ? mel : guide;
+        const vf = inMel ? await melVenue(e) : await venueFor(e); if (!vf) { if (inMel) { rep.melNoVenue = (rep.melNoVenue || 0) + 1; continue; } rep.dropped.noVenue++; if (!e.venue) rep.dropped.noVenueName = (rep.dropped.noVenueName || 0) + 1; else { rep.dropped.geocodeFail = (rep.dropped.geocodeFail || 0) + 1; { const fv = (rep.failedVenues = rep.failedVenues || {}), fk = e.venue + ' | ' + (e.city || '') + ' | ' + (e.region || e.state || e.country || ''); fv[fk] = (fv[fk] || 0) + 1; } } continue; }
+        const dup = G.gigs.find((g) => g.date === np.date && g.venue === vf.key && (norm(g.act).includes(norm(act)) || norm(act).includes(norm(g.act))));
         if (dup) { rep.dropped.duplicate++; if (!dup.utr && e.url) { dup.utr = e.url; rep.linked++; linked++; } if (!dup.img && e.image && /^https:/.test(e.image)) dup.img = e.image; continue; }
-        if (!vf.known) guide.venues[vf.key] = vf.v;
+        if (!vf.known) G.venues[vf.key] = vf.v;
         const rec = { id: 'tx' + site.id.slice(0, 3) + norm(act).slice(0, 12) + np.date.replace(/-/g, '') + vf.key.slice(0, 6), date: np.date, venue: vf.key, act, with: e.performers.length > 1 ? 'w/ ' + e.performers.slice(1, 5).join(', ') : sb.with, kind, genre: '', time: np.time, start: np.time, utr: e.url, src: site.id };
         { const en = String(e.name || '').replace(/\s+/g, ' ').trim(); if (en && norm(en) !== norm(act)) rec.ev = en; if (e.desc && e.desc.length >= 25) rec.desc = e.desc; if (e.performers.length > 1) rec.lineup = e.performers.slice(0, 12); } if (e.free) rec.entry = 'free'; else if (e.price) rec.price = '$' + e.price; if (e.image && /^https:/.test(e.image)) rec.img = e.image;
+        if (inMel) { rec.city = 'Melbourne'; mel.gigs.push(rec); rep.melbourne = (rep.melbourne || 0) + 1; continue; }
         guide.gigs.push(rec); rep.free = (rep.free || 0) + (e.free ? 1 : 0); rep.kept++; rep.kinds[kind]++; added++;
       }
     }
@@ -95,6 +112,8 @@ for (const site of SITES) {
   log(site.id, JSON.stringify(rep));
 }
 fs.mkdirSync('data', { recursive: true });
+mel.gigs = mel.gigs.filter((g) => g.date >= today).sort((a, b) => a.date.localeCompare(b.date));
+fs.writeFileSync(mf, '/* Written by tools/sources.mjs. Melbourne gigs kept for later: NOT loaded by the app yet. */\nwindow.FUZZ_GUIDES = (window.FUZZ_GUIDES || []).concat([' + JSON.stringify(mel) + ']);\n');
 fs.writeFileSync('data/source-report.json', JSON.stringify({ at: new Date().toISOString(), sites: reports }, null, 1));
 fs.writeFileSync('data/venue-cache.json', JSON.stringify(vcache));
 if (added || linked) { guide.gigs.sort((a, b) => a.date.localeCompare(b.date)); guide.src = 'Gig guides and ticketing sites'; fs.writeFileSync(gf, '/* Written by tools/scan.mjs and tools/sources.mjs (nightly). Gig data: Under the Radar and public event data from NZ ticketing sites that allow it. Bios: Wikipedia. */\nwindow.FUZZ_GUIDES = (window.FUZZ_GUIDES || []).concat([' + JSON.stringify(guide) + ']);\n'); }
