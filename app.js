@@ -1571,11 +1571,11 @@ const lcMin = (t) => {
   return h * 60 + m;
 };
 const LC_C = [108938, -282537];
-const lcP = (x, y) => [Math.round(LC_C[0] + (x - 50) * 3.2), Math.round(LC_C[1] + (y - 50) * 2.4)];
-GV.lcriva = { name: "Riva Stage", street: "Riverside Park, Taup\u014D", ref: lcP(48, 38) };
-GV.lcdanse = { name: "La Danse", street: "Riverside Park, Taup\u014D", ref: lcP(15, 57) };
-const LC_POIS = [["info", "Entrance", lcP(57, 69)], ["licensed", "VIP Area", lcP(79, 53)], ["creative", "Carnival Ride", lcP(21, 67)], ["feast", "Food Stalls", lcP(40, 49)], ["licensed", "Bar Area", lcP(28, 43)], ["licensed", "Bar Area", lcP(33, 62)], ["wc", "Toilets", lcP(44, 58)], ["creative", "Bucking Bull", lcP(62, 58)], ["gallery", "Art Spaces", lcP(47, 48)]];
-const LC_FENCE = [[8, 34], [30, 28], [62, 27], [86, 36], [90, 58], [72, 74], [50, 77], [24, 76], [7, 64]].map(([x, y]) => lcP(x, y));
+const lcP = (x, y) => [Math.round(LC_C[0] + (x - 780) * 0.214), Math.round(LC_C[1] + (y - 1010) * 0.214)];
+GV.lcriva = { name: "Riva Stage", street: "Riverside Park, Taup\u014D", ref: lcP(735, 700) };
+GV.lcdanse = { name: "La Danse", street: "Riverside Park, Taup\u014D", ref: lcP(270, 1160) };
+const LC_POIS = [["info", "Entrance", lcP(850, 1380)], ["licensed", "VIP Area", lcP(1180, 1e3)], ["creative", "Carnival Ride", lcP(330, 1360)], ["feast", "Food Stalls", lcP(560, 1030)], ["licensed", "Bar Area", lcP(380, 870)], ["licensed", "Bar Area", lcP(530, 1270)], ["wc", "Toilets", lcP(660, 1150)], ["creative", "Bucking Bull", lcP(950, 1140)], ["gallery", "Art Spaces", lcP(720, 980)], ["aid", "Water", lcP(860, 960)], ["aid", "Water", lcP(810, 1240)], ["aid", "Water", lcP(460, 1300)]];
+const LC_FENCE = [[120, 900], [250, 720], [470, 620], [700, 570], [1100, 560], [1350, 600], [1460, 750], [1480, 1e3], [1420, 1180], [1200, 1230], [1e3, 1300], [900, 1420], [700, 1470], [400, 1460], [180, 1400], [80, 1150]].map(([x, y]) => lcP(x, y));
 const lcT = (t) => {
   const [h, m] = t.split(":").map(Number);
   return (h + 11) % 12 + 1 + ":" + String(m).padStart(2, "0") + " " + (h >= 12 ? "PM" : "AM");
