@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head>
 <script>
-/* The main page is always the full prototype. Friends use friends.html (own saved data, no prototype controls). Old ?friends=1 links forward there; a leftover friends flag from an earlier version is cleared. */
-(function () { try { var q = new URLSearchParams(location.search).get('friends'); window.localStorage.removeItem('fuzz_friends'); if (q === '1') location.replace('friends.html'); } catch (e) { /* ignore */ } })();
+/* Clears the leftover friends-mode flag an earlier version could set. */
+(function () { try { window.localStorage.removeItem('fuzz_friends'); } catch (e) { /* ignore */ } })();
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
