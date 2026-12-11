@@ -1644,6 +1644,7 @@ const NZ_PLACES = [["Whang\u0101rei", -35.725, 174.32], ["Auckland", -36.85, 174
 function areaName(b) {
   if (!b) return "Aotearoa";
   const a = toLL(b.x0, b.y0), z = toLL(b.x1, b.y1), lat = (a.lat + z.lat) / 2, lon = (a.lon + z.lon) / 2;
+  if (lon < 160) return Math.hypot(lat + 37.81, lon - 144.96) < 1.5 ? "Melbourne" : "Australia";
   const span = Math.max(Math.abs(a.lat - z.lat), Math.abs(a.lon - z.lon) * Math.cos(lat * Math.PI / 180));
   const near = (L) => {
     let best = null, bd = 1e9;
@@ -2326,6 +2327,7 @@ const DN_BOX = DN.box;
 const DN_C = [-356650, 526100];
 const AK_BOX = AK.box;
 const AK_C = [-900, -474100];
+const MEL_C = [-2492477, -374618];
 const AK_FLOW = (() => {
   let g = "";
   const cx = AK_C[0], cy = AK_C[1];
@@ -3592,7 +3594,7 @@ function StreetMap({ venues, isVisible, selectedId, onSelect, onHeatTap, heatOn,
       return;
     }
     const { w, h } = sizeRef.current;
-    const c = city === "dun" ? DN_C : city === "akl" ? AK_C : [760, 572.7], nk = kBase(w, h) * (city === "akl" ? 0.2 : 1);
+    const c = city === "dun" ? DN_C : city === "akl" ? AK_C : city === "mel" ? MEL_C : [760, 572.7], nk = kBase(w, h) * (city === "akl" ? 0.2 : 1);
     apply({ k: nk, tx: w / 2 - c[0] * nk, ty: h / 2 - c[1] * nk }, true);
   }, [city]);
   useEffect(() => {
@@ -5194,7 +5196,7 @@ function MapTab(p) {
   const kindsDef = filters.kinds.length === DEF_KINDS.length && DEF_KINDS.every((k) => filters.kinds.includes(k));
   const nFilt = (kindsDef ? 0 : 1) + filters.genres.length + (showBars ? 1 : 0) + (showKebab ? 1 : 0);
   const setF = (k, val) => setFilters((f) => ({ ...f, [k]: f[k] === val ? k === "format" ? "all" : null : val }));
-  const away = city !== "wlg" && city !== "dun" && city !== "akl";
+  const away = city !== "wlg" && city !== "dun" && city !== "akl" && !(city === "mel" && VEC_WANT && typeof window !== "undefined" && !!window.maplibregl);
   const [heatInfo, setHeatInfo] = useState(null);
   const [setsOpen, setSetsOpen] = useState(null);
   const lsOn = (k) => {
