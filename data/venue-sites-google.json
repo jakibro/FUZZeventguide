@@ -1958,5 +1958,82 @@
   "web": "http://pictonlittletheatre.com",
   "src": "Google Places",
   "at": "2026-12-10"
+ },
+ "citizen park": {
+  "name": "CITIZEN PARK",
+  "city": "Auckland",
+  "web": "https://www.citizenpark.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-14"
+ },
+ "goblin akl": {
+  "name": "Goblin Akl",
+  "city": "Auckland",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-14"
+ },
+ "il brutto": {
+  "name": "Il Brutto",
+  "city": "Auckland",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-14"
+ },
+ "hooked on marahau": {
+  "name": "Hooked on Marahau",
+  "city": "Nelson",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-14"
+ },
+ "robbie's rolleston sports bar & restaurant": {
+  "name": "Robbie's Rolleston Sports Bar & Restaurant",
+  "city": "Christchurch",
+  "web": "https://yourlocalsportsbar.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-14"
+ },
+ "the redwood bar": {
+  "name": "The Redwood Bar",
+  "city": "Christchurch",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-14"
+ },
+ "tapuaeharuru reserve": {
+  "name": "Tapuaeharuru Reserve",
+  "city": "Taupo",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-14"
+ },
+ "napier soundshell": {
+  "name": "Napier Soundshell",
+  "city": "Napier",
+  "web": "http://www.napier.govt.nz/napier/venues-to-hire/soundshell",
+  "src": "Google Places",
+  "at": "2026-12-14"
+ },
+ "yaldhurst hotel": {
+  "name": "Yaldhurst Hotel",
+  "city": "Christchurch",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-14"
+ },
+ "auckland town hall - concert chamber": {
+  "name": "Auckland Town Hall - Concert Chamber",
+  "city": "Auckland",
+  "web": "https://www.aucklandlive.co.nz/venue/auckland-town-hall",
+  "src": "Google Places",
+  "at": "2026-12-14"
+ },
+ "auckland town hall - great hall": {
+  "name": "Auckland Town Hall - Great Hall",
+  "city": "Auckland",
+  "web": "https://www.aucklandlive.co.nz/venue/auckland-town-hall",
+  "src": "Google Places",
+  "at": "2026-12-14"
  }
 }

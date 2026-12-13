@@ -3,10 +3,10 @@
   "v": 2,
   "name": "Golden Bear Brewing Company",
   "city": "Nelson",
-  "web": "",
-  "webSrc": "",
+  "web": "https://www.goldenbearbrewing.com",
+  "webSrc": "You",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-14"
  },
  "whammy bar": {
   "v": 2,
@@ -21,10 +21,15 @@
   "v": 2,
   "name": "Totara St",
   "city": "Tauranga",
-  "web": "",
-  "webSrc": "",
-  "emails": [],
-  "at": "2026-12-10"
+  "web": "https://totarastreet.co.nz",
+  "webSrc": "You",
+  "emails": [
+   {
+    "e": "jay@totarastreet.co.nz",
+    "page": "https://totarastreet.co.nz/contact"
+   }
+  ],
+  "at": "2026-12-14"
  },
  "space academy": {
   "v": 2,
@@ -39,26 +44,19 @@
   "v": 2,
   "name": "Holy Grail",
   "city": "Palmerston North",
-  "web": "",
-  "webSrc": "",
+  "web": "https://www.holygrail.nz",
+  "webSrc": "You",
   "emails": [],
-  "at": "2026-12-10",
-  "viaGoogle": true
+  "at": "2026-12-14"
  },
  "plough & feather tap room & kitchen": {
   "v": 2,
   "name": "Plough & Feather Tap Room & Kitchen",
   "city": "Kerikeri",
-  "web": "",
-  "webSrc": "",
-  "emails": [
-   {
-    "e": "info@ploughandfeather.co.nz",
-    "page": "https://ploughandfeather.co.nz"
-   }
-  ],
-  "at": "2026-12-10",
-  "viaGoogle": true
+  "web": "https://ploughandfeather.co.nz",
+  "webSrc": "You",
+  "emails": [],
+  "at": "2026-12-14"
  },
  "globe theatre": {
   "v": 2,
@@ -334,10 +332,10 @@
   "v": 2,
   "name": "Porridge Watson",
   "city": "Whanganui",
-  "web": "",
-  "webSrc": "",
+  "web": "https://www.facebook.com/porridgewatson",
+  "webSrc": "You",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-14"
  },
  "valhalla": {
   "v": 2,
@@ -583,10 +581,10 @@
   "v": 2,
   "name": "RSC Grey Lynn",
   "city": "Auckland",
-  "web": "",
-  "webSrc": "",
+  "web": "https://www.greylynnrsc.org.nz",
+  "webSrc": "You",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-14"
  },
  "the jam factory - music platform": {
   "v": 2,
@@ -621,10 +619,10 @@
   "v": 2,
   "name": "Hibiscus Coast RSA",
   "city": "Auckland",
-  "web": "",
-  "webSrc": "",
+  "web": "https://www.hbcrsa.org.nz",
+  "webSrc": "You",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-14"
  },
  "san fran": {
   "v": 2,
@@ -649,10 +647,10 @@
   "v": 2,
   "name": "Dunollie Hotel 2023",
   "city": "Greymouth",
-  "web": "",
-  "webSrc": "",
+  "web": "https://www.facebook.com/p/Dunollie-Hotel-2023-100090949950559",
+  "webSrc": "You",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-14"
  },
  "nikau cafe & bar": {
   "v": 2,
@@ -668,19 +666,19 @@
   "v": 2,
   "name": "Tahamoana Angora Goat Farm",
   "city": "Whangarei",
-  "web": "",
-  "webSrc": "",
+  "web": "https://www.facebook.com/tahamoana",
+  "webSrc": "You",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-14"
  },
  "rhododendron lawn": {
   "v": 2,
   "name": "Rhododendron Lawn",
   "city": "Hamilton",
-  "web": "",
-  "webSrc": "",
+  "web": "https://hamiltongardens.co.nz",
+  "webSrc": "You",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-14"
  },
  "the powerstation": {
   "v": 2,
@@ -728,16 +726,15 @@
   "v": 2,
   "name": "Pearl Diver",
   "city": "Dunedin",
-  "web": "",
-  "webSrc": "",
+  "web": "https://www.pearldiver.nz",
+  "webSrc": "You",
   "emails": [
    {
     "e": "pearldivernz@gmail.com",
     "page": "https://www.pearldiver.nz"
    }
   ],
-  "at": "2026-12-10",
-  "viaGoogle": true
+  "at": "2026-12-14"
  },
  "the civic theatre": {
   "v": 2,
@@ -3988,5 +3985,163 @@
   "webSrc": "Guessed domain, name checked on the page",
   "emails": [],
   "at": "2026-12-10"
+ },
+ "citizen park": {
+  "v": 2,
+  "name": "CITIZEN PARK",
+  "city": "Auckland",
+  "web": "",
+  "webSrc": "",
+  "emails": [
+   {
+    "e": "citizenpark@gsh.co.nz",
+    "page": "https://www.citizenpark.co.nz"
+   }
+  ],
+  "at": "2026-12-14",
+  "viaGoogle": true
+ },
+ "goblin akl": {
+  "v": 2,
+  "name": "Goblin Akl",
+  "city": "Auckland",
+  "web": "https://www.dicegoblin.nz",
+  "webSrc": "OpenStreetMap",
+  "emails": [
+   {
+    "e": "dicegoblinnz@gmail.com",
+    "page": "OpenStreetMap"
+   }
+  ],
+  "at": "2026-12-14"
+ },
+ "il brutto": {
+  "v": 2,
+  "name": "Il Brutto",
+  "city": "Auckland",
+  "web": "https://ilbrutto.co.nz",
+  "webSrc": "Guessed domain, name checked on the page",
+  "emails": [
+   {
+    "e": "mariano@ilbrutto.co.nz",
+    "page": "OpenStreetMap"
+   }
+  ],
+  "at": "2026-12-14"
+ },
+ "hooked on marahau": {
+  "v": 2,
+  "name": "Hooked on Marahau",
+  "city": "Nelson",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-14"
+ },
+ "robbie's rolleston sports bar & restaurant": {
+  "v": 2,
+  "name": "Robbie's Rolleston Sports Bar & Restaurant",
+  "city": "Christchurch",
+  "web": "",
+  "webSrc": "",
+  "emails": [
+   {
+    "e": "admin@robbiesriccarton.co.nz",
+    "page": "https://yourlocalsportsbar.co.nz"
+   },
+   {
+    "e": "admin@robbiesrolleston.co.nz",
+    "page": "https://yourlocalsportsbar.co.nz"
+   },
+   {
+    "e": "admin@robbieslichfield.co.nz",
+    "page": "https://yourlocalsportsbar.co.nz"
+   }
+  ],
+  "at": "2026-12-14",
+  "viaGoogle": true
+ },
+ "the redwood bar": {
+  "v": 2,
+  "name": "The Redwood Bar",
+  "city": "Christchurch",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-14"
+ },
+ "tapuaeharuru reserve": {
+  "v": 2,
+  "name": "Tapuaeharuru Reserve",
+  "city": "Taupo",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-14"
+ },
+ "napier soundshell": {
+  "v": 2,
+  "name": "Napier Soundshell",
+  "city": "Napier",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-14",
+  "viaGoogle": true
+ },
+ "yaldhurst hotel": {
+  "v": 2,
+  "name": "Yaldhurst Hotel",
+  "city": "Christchurch",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-14"
+ },
+ "auckland town hall - concert chamber": {
+  "v": 2,
+  "name": "Auckland Town Hall - Concert Chamber",
+  "city": "Auckland",
+  "web": "",
+  "webSrc": "",
+  "emails": [
+   {
+    "e": "online@aucklandlive.co.nz",
+    "page": "https://www.aucklandlive.co.nz/venue/auckland-town-hall"
+   },
+   {
+    "e": "feedback@aucklandlive.co.nz",
+    "page": "https://www.aucklandlive.co.nz/venue/auckland-town-hall"
+   },
+   {
+    "e": "lostproperty@aucklandunlimited.com",
+    "page": "https://www.aucklandlive.co.nz/venue/auckland-town-hall"
+   }
+  ],
+  "at": "2026-12-14",
+  "viaGoogle": true
+ },
+ "auckland town hall - great hall": {
+  "v": 2,
+  "name": "Auckland Town Hall - Great Hall",
+  "city": "Auckland",
+  "web": "",
+  "webSrc": "",
+  "emails": [
+   {
+    "e": "online@aucklandlive.co.nz",
+    "page": "https://www.aucklandlive.co.nz/venue/auckland-town-hall"
+   },
+   {
+    "e": "feedback@aucklandlive.co.nz",
+    "page": "https://www.aucklandlive.co.nz/venue/auckland-town-hall"
+   },
+   {
+    "e": "lostproperty@aucklandunlimited.com",
+    "page": "https://www.aucklandlive.co.nz/venue/auckland-town-hall"
+   }
+  ],
+  "at": "2026-12-14",
+  "viaGoogle": true
  }
 }
