@@ -1,5 +1,5 @@
 {
- "made": "2026-12-14T16:10:58.556Z",
+ "made": "2026-12-15T15:58:44.840Z",
  "items": [
   {
    "id": "105946",
@@ -219,6 +219,23 @@
    "with": "",
    "tags": [],
    "kind": "band"
+  },
+  {
+   "id": "106242",
+   "url": "https://www.undertheradar.co.nz/gig/106242/In-Between-The-Verses---Akaroa---2027-Tour.utr",
+   "date": "2027-01-16",
+   "venue": "Gaiety Hall",
+   "title": "In Between The Verses - Akaroa - 2027 Tour - Gaiety Hall, Akaroa",
+   "reason": "Event name used as the headline with only two acts listed",
+   "ev": "In Between The Verses - Akaroa - 2027 Tour",
+   "desc": "An honest, funny and deeply personal reminder of what it takes to pursue a creative dream - Broadway World After a successful Wellington debut at BATS Theatre in 2026, Emma Rutherford is taking her original show In Between The Verses on a 2027 tour across Aotearoa. Originally from a rural North Canterbury town where everyone knows everyone, Emma packed up her life, her microphone and a truckload of unsolicited advice to chase the near impossible dream of making it in the music industry. Written, directed and performed by Emma Rutherford and supported by pianist Ben Kelly, In Between The...",
+   "shows": "In Between The Verses - Akaroa - 2027 Tour",
+   "with": "w/ Emma Rutherford, Ben Kelly",
+   "tags": [
+    "Emma Rutherford",
+    "Ben Kelly"
+   ],
+   "kind": "other"
   },
   {
    "id": "106198",
