@@ -1,20 +1,6 @@
 {
- "made": "2026-12-17T15:09:03.531Z",
+ "made": "2026-12-18T15:03:36.871Z",
  "items": [
-  {
-   "id": "106144",
-   "url": "https://www.undertheradar.co.nz/gig/106144/Hostile-Witness.utr",
-   "date": "2026-12-18",
-   "venue": "Ponsonby Social Club",
-   "title": "Hostile Witness - Ponsonby Social Club, Auckland",
-   "reason": "Looks like an event name but no line-up was found",
-   "ev": "Hostile Witness",
-   "desc": "Hostile Witness - Auckland's beloved 10 piece lawyer band serve you first degree funk, soul, and disco live and spicy at Ponsonby Social Club With 3 powerhouse vocalists, a low slung rhythm section and a killer horn section Hostile Witness is legally bound to represent the interests of funk, soul and disco, whether it's a timeless singalong or a modern groove, they make a compelling case for spending Friday night on the dance floor. Join them for their annual end of year party.",
-   "shows": "Hostile Witness",
-   "with": "",
-   "tags": [],
-   "kind": "band"
-  },
   {
    "id": "105684",
    "url": "https://www.undertheradar.co.nz/gig/105684/The-Alex-Pipes-Band-plays-THE-METERS.utr",
@@ -234,6 +220,22 @@
    "with": "",
    "tags": [
     "Frankie and The Teardrops"
+   ],
+   "kind": "band"
+  },
+  {
+   "id": "106274",
+   "url": "https://www.undertheradar.co.nz/gig/106274/ESB-Soundsystem-Live-In-Lyttelton.utr",
+   "date": "2027-01-30",
+   "venue": "Wunderbar",
+   "title": "ESB Soundsystem: Live In Lyttelton - Wunderbar, Lyttelton",
+   "reason": "The title does not name the one act that is tagged",
+   "ev": "ESB Soundsystem: Live In",
+   "desc": "Ed and the Shadow Boys bring ESB Soundsystem over the hill to Lyttelton for one big Saturday night at Wunderbar. Five voices, a full band and a dance floor that doesn't stay empty for long. Latin, soul and funk rhythms from the colours of Latin music in Aotearoa. Come early, grab a drink, and stay till they turn the lights on.",
+   "shows": "Ed and the Shadow Boys",
+   "with": "",
+   "tags": [
+    "Ed and the Shadow Boys"
    ],
    "kind": "band"
   },
