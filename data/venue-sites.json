@@ -1,4 +1,23 @@
 {
+ "1905": {
+  "v": 2,
+  "name": "1905",
+  "city": "Whangarei",
+  "web": "",
+  "webSrc": "",
+  "emails": [
+   {
+    "e": "info@1905.co.nz",
+    "page": "http://www.1905.co.nz"
+   },
+   {
+    "e": "bookings@1905.co.nz",
+    "page": "http://www.1905.co.nz"
+   }
+  ],
+  "at": "2026-12-21",
+  "viaGoogle": true
+ },
  "golden bear brewing company": {
   "v": 2,
   "name": "Golden Bear Brewing Company",
@@ -4143,5 +4162,386 @@
   ],
   "at": "2026-12-14",
   "viaGoogle": true
+ },
+ "founders cafe": {
+  "v": 2,
+  "name": "Founders Cafe",
+  "city": "Nelson",
+  "web": "https://www.founderscafe.co.nz",
+  "webSrc": "OpenStreetMap",
+  "emails": [
+   {
+    "e": "nelson.founders.cafe@gmail.com",
+    "page": "OpenStreetMap"
+   }
+  ],
+  "at": "2026-12-21"
+ },
+ "black box theatre at papa hou": {
+  "v": 2,
+  "name": "Black Box Theatre at Papa Hou",
+  "city": "Christchurch",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-21"
+ },
+ "the granary": {
+  "v": 2,
+  "name": "The Granary",
+  "city": "Nelson",
+  "web": "https://www.founderspark.co.nz/venues-for-hire/the-granary",
+  "webSrc": "OpenStreetMap",
+  "emails": [
+   {
+    "e": "founderspark@ncc.govt.nz",
+    "page": "https://www.founderspark.co.nz/venues-for-hire/the-granary"
+   }
+  ],
+  "at": "2026-12-21"
+ },
+ "gaiety hall": {
+  "v": 2,
+  "name": "Gaiety Hall",
+  "city": "Lyttelton",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-21",
+  "viaGoogle": true
+ },
+ "wellington library": {
+  "v": 2,
+  "name": "Wellington Library",
+  "city": "Wellington",
+  "web": "https://natlib.govt.nz",
+  "webSrc": "OpenStreetMap",
+  "emails": [],
+  "at": "2026-12-21"
+ },
+ "yonder": {
+  "v": 2,
+  "name": "Yonder",
+  "city": "Queenstown",
+  "web": "https://www.yonderqt.co.nz",
+  "webSrc": "OpenStreetMap",
+  "emails": [],
+  "at": "2026-12-21"
+ },
+ "breaker bay hall": {
+  "v": 2,
+  "name": "Breaker Bay Hall",
+  "city": "Wellington",
+  "web": "https://breakerbay.nz",
+  "webSrc": "Guessed domain, name checked on the page",
+  "emails": [],
+  "at": "2026-12-21"
+ },
+ "theatre royal": {
+  "v": 2,
+  "name": "Theatre Royal",
+  "city": "Nelson",
+  "web": "https://theatreroyalnelson.co.nz",
+  "webSrc": "OpenStreetMap",
+  "emails": [],
+  "at": "2026-12-21"
+ },
+ "oamaru opera house": {
+  "v": 2,
+  "name": "Oamaru Opera House",
+  "city": "",
+  "web": "",
+  "webSrc": "",
+  "emails": [
+   {
+    "e": "operahouse@waitaki.govt.nz",
+    "page": "http://oamaruoperahouse.co.nz"
+   }
+  ],
+  "at": "2026-12-21",
+  "viaGoogle": true
+ },
+ "lopdell precinct": {
+  "v": 2,
+  "name": "Lopdell Precinct",
+  "city": "Auckland",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-21",
+  "viaGoogle": true
+ },
+ "casa publica": {
+  "v": 2,
+  "name": "Casa Publica",
+  "city": "Christchurch",
+  "web": "https://casapublica.co.nz",
+  "webSrc": "OpenStreetMap",
+  "emails": [
+   {
+    "e": "info@casapublica.co.nz",
+    "page": "https://casapublica.co.nz"
+   }
+  ],
+  "at": "2026-12-21"
+ },
+ "tuakau cosmopolitan club": {
+  "v": 2,
+  "name": "Tuakau Cosmopolitan Club",
+  "city": "Auckland",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-21"
+ },
+ "pijjas pizza": {
+  "v": 2,
+  "name": "Pijjas Pizza",
+  "city": "Hamilton",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-21",
+  "viaGoogle": true
+ },
+ "grand central": {
+  "v": 2,
+  "name": "Grand Central",
+  "city": "Auckland",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-21"
+ },
+ "lake rotoiti community hall": {
+  "v": 2,
+  "name": "Lake Rotoiti Community Hall",
+  "city": "",
+  "web": "https://www.lakerotoiticommunityhall.org",
+  "webSrc": "OpenStreetMap",
+  "emails": [],
+  "at": "2026-12-21"
+ },
+ "munster inn": {
+  "v": 2,
+  "name": "Munster Inn",
+  "city": "Auckland",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-21",
+  "viaGoogle": true
+ },
+ "dflat auckland live music/ dance venue": {
+  "v": 2,
+  "name": "DFlat Auckland Live Music/ Dance Venue",
+  "city": "Auckland",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-21"
+ },
+ "arc brewing co.": {
+  "v": 2,
+  "name": "Arc Brewing Co.",
+  "city": "Dunedin",
+  "web": "https://arcbrewingco.com",
+  "webSrc": "OpenStreetMap",
+  "emails": [],
+  "at": "2026-12-21"
+ },
+ "the fringe bar": {
+  "v": 2,
+  "name": "The Fringe Bar",
+  "city": "Wellington",
+  "web": "https://www.thefringebar.co.nz",
+  "webSrc": "OpenStreetMap",
+  "emails": [
+   {
+    "e": "bookings@thefringebar.co.nz",
+    "page": "https://www.thefringebar.co.nz"
+   }
+  ],
+  "at": "2026-12-21"
+ },
+ "queenstown memorial centre": {
+  "v": 2,
+  "name": "Queenstown Memorial Centre",
+  "city": "Queenstown",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-21",
+  "viaGoogle": true
+ },
+ "mangakuri station chapel": {
+  "v": 2,
+  "name": "Mangakuri Station Chapel",
+  "city": "Napier",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-21"
+ },
+ "cranwell park": {
+  "v": 2,
+  "name": "Cranwell Park",
+  "city": "Auckland",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-21",
+  "viaGoogle": true
+ },
+ "lake wānaka centre": {
+  "v": 2,
+  "name": "Lake Wānaka Centre",
+  "city": "Queenstown",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-21"
+ },
+ "caroline bay hall": {
+  "v": 2,
+  "name": "Caroline Bay Hall",
+  "city": "Timaru",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-21"
+ },
+ "the foundry": {
+  "v": 2,
+  "name": "The Foundry",
+  "city": "Blenheim",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-21",
+  "viaGoogle": true
+ },
+ "pinchos": {
+  "v": 2,
+  "name": "Pinchos",
+  "city": "Auckland",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-21",
+  "viaGoogle": true
+ },
+ "wrights vineyard & winery": {
+  "v": 2,
+  "name": "Wrights Vineyard & Winery",
+  "city": "Gisborne",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-21",
+  "viaGoogle": true
+ },
+ "asgard at the mayfair": {
+  "v": 2,
+  "name": "Asgard at the Mayfair",
+  "city": "New Plymouth",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-21",
+  "viaGoogle": true
+ },
+ "meow nui": {
+  "v": 2,
+  "name": "Meow Nui",
+  "city": "Wellington",
+  "web": "",
+  "webSrc": "",
+  "emails": [
+   {
+    "e": "kiaora@meownui.com",
+    "page": "https://meownui.com"
+   }
+  ],
+  "at": "2026-12-21",
+  "viaGoogle": true
+ },
+ "dallison park": {
+  "v": 2,
+  "name": "Dallison Park",
+  "city": "Whanganui",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-21"
+ },
+ "gryphon theatre": {
+  "v": 2,
+  "name": "Gryphon Theatre",
+  "city": "Wellington",
+  "web": "https://gryphon.stagecraft.co.nz",
+  "webSrc": "OpenStreetMap",
+  "emails": [],
+  "at": "2026-12-21"
+ },
+ "khandallah town hall": {
+  "v": 2,
+  "name": "Khandallah Town Hall",
+  "city": "Wellington",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-21"
+ },
+ "sir woolf fisher arena due drop events centre": {
+  "v": 2,
+  "name": "Sir Woolf Fisher Arena Due Drop Events Centre",
+  "city": "Auckland",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-21",
+  "viaGoogle": true
+ },
+ "ncma - pastorius waller recital theatre": {
+  "v": 2,
+  "name": "NCMA - Pastorius Waller Recital Theatre",
+  "city": "Nelson",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-21"
+ },
+ "james hay theatre, christchurch town hall": {
+  "v": 2,
+  "name": "James Hay Theatre, Christchurch Town Hall",
+  "city": "Christchurch",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-21"
+ },
+ "kewpie harbour cruises": {
+  "v": 2,
+  "name": "Kewpie Harbour Cruises",
+  "city": "Tauranga",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-21"
+ },
+ "the cargo shed": {
+  "v": 2,
+  "name": "The Cargo Shed",
+  "city": "Tauranga",
+  "web": "https://cargoshed.co.nz",
+  "webSrc": "Guessed domain, name checked on the page",
+  "emails": [
+   {
+    "e": "cargoshed@tauranga.govt.nz",
+    "page": "https://cargoshed.co.nz"
+   }
+  ],
+  "at": "2026-12-21"
  }
 }

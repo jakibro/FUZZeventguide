@@ -1,4 +1,11 @@
 {
+ "1905": {
+  "name": "1905",
+  "city": "Whangarei",
+  "web": "http://www.1905.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-21"
+ },
  "golden bear brewing company": {
   "name": "Golden Bear Brewing Company",
   "city": "Nelson",
@@ -2035,5 +2042,264 @@
   "web": "https://www.aucklandlive.co.nz/venue/auckland-town-hall",
   "src": "Google Places",
   "at": "2026-12-14"
+ },
+ "founders cafe": {
+  "name": "Founders Cafe",
+  "city": "Nelson",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-21"
+ },
+ "black box theatre at papa hou": {
+  "name": "Black Box Theatre at Papa Hou",
+  "city": "Christchurch",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-21"
+ },
+ "the granary": {
+  "name": "The Granary",
+  "city": "Nelson",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-21"
+ },
+ "gaiety hall": {
+  "name": "Gaiety Hall",
+  "city": "Lyttelton",
+  "web": "https://www.ccc.govt.nz/gaiety-akaroa",
+  "src": "Google Places",
+  "at": "2026-12-21"
+ },
+ "wellington library": {
+  "name": "Wellington Library",
+  "city": "Wellington",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-21"
+ },
+ "yonder": {
+  "name": "Yonder",
+  "city": "Queenstown",
+  "web": "http://www.yonderqt.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-21"
+ },
+ "breaker bay hall": {
+  "name": "Breaker Bay Hall",
+  "city": "Wellington",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-21"
+ },
+ "theatre royal": {
+  "name": "Theatre Royal",
+  "city": "Nelson",
+  "web": "http://www.theatreroyalnelson.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-21"
+ },
+ "oamaru opera house": {
+  "name": "Oamaru Opera House",
+  "city": "",
+  "web": "http://oamaruoperahouse.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-21"
+ },
+ "lopdell precinct": {
+  "name": "Lopdell Precinct",
+  "city": "Auckland",
+  "web": "http://www.lopdellprecinct.org.nz",
+  "src": "Google Places",
+  "at": "2026-12-21"
+ },
+ "casa publica": {
+  "name": "Casa Publica",
+  "city": "Christchurch",
+  "web": "http://casapublica.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-21"
+ },
+ "tuakau cosmopolitan club": {
+  "name": "Tuakau Cosmopolitan Club",
+  "city": "Auckland",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-21"
+ },
+ "pijjas pizza": {
+  "name": "Pijjas Pizza",
+  "city": "Hamilton",
+  "web": "http://www.pijjas.com",
+  "src": "Google Places",
+  "at": "2026-12-21"
+ },
+ "grand central": {
+  "name": "Grand Central",
+  "city": "Auckland",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-21"
+ },
+ "lake rotoiti community hall": {
+  "name": "Lake Rotoiti Community Hall",
+  "city": "",
+  "web": "https://www.lakerotoiticommunityhall.org",
+  "src": "Google Places",
+  "at": "2026-12-21"
+ },
+ "munster inn": {
+  "name": "Munster Inn",
+  "city": "Auckland",
+  "web": "http://www.munsterinn.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-21"
+ },
+ "dflat auckland live music/ dance venue": {
+  "name": "DFlat Auckland Live Music/ Dance Venue",
+  "city": "Auckland",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-21"
+ },
+ "arc brewing co.": {
+  "name": "Arc Brewing Co.",
+  "city": "Dunedin",
+  "web": "http://www.arcbrewingco.com",
+  "src": "Google Places",
+  "at": "2026-12-21"
+ },
+ "the fringe bar": {
+  "name": "The Fringe Bar",
+  "city": "Wellington",
+  "web": "http://www.thefringebar.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-21"
+ },
+ "queenstown memorial centre": {
+  "name": "Queenstown Memorial Centre",
+  "city": "Queenstown",
+  "web": "https://www.qldc.govt.nz/recreation",
+  "src": "Google Places",
+  "at": "2026-12-21"
+ },
+ "mangakuri station chapel": {
+  "name": "Mangakuri Station Chapel",
+  "city": "Napier",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-21"
+ },
+ "cranwell park": {
+  "name": "Cranwell Park",
+  "city": "Auckland",
+  "web": "http://www.aucklandcouncil.govt.nz/EN/parksfacilities/parksall/Pages/home2.aspx",
+  "src": "Google Places",
+  "at": "2026-12-21"
+ },
+ "lake wānaka centre": {
+  "name": "Lake Wānaka Centre",
+  "city": "Queenstown",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-21"
+ },
+ "caroline bay hall": {
+  "name": "Caroline Bay Hall",
+  "city": "Timaru",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-21"
+ },
+ "the foundry": {
+  "name": "The Foundry",
+  "city": "Blenheim",
+  "web": "http://www.methodist.org.nz/find_us/nelson__marlborough__west_coast/blenheim/contact_us",
+  "src": "Google Places",
+  "at": "2026-12-21"
+ },
+ "pinchos": {
+  "name": "Pinchos",
+  "city": "Auckland",
+  "web": "https://www.pinchos.nz",
+  "src": "Google Places",
+  "at": "2026-12-21"
+ },
+ "wrights vineyard & winery": {
+  "name": "Wrights Vineyard & Winery",
+  "city": "Gisborne",
+  "web": "http://www.wrightswines.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-21"
+ },
+ "asgard at the mayfair": {
+  "name": "Asgard at the Mayfair",
+  "city": "New Plymouth",
+  "web": "http://taranakimusicsociety.org",
+  "src": "Google Places",
+  "at": "2026-12-21"
+ },
+ "meow nui": {
+  "name": "Meow Nui",
+  "city": "Wellington",
+  "web": "https://meownui.com",
+  "src": "Google Places",
+  "at": "2026-12-21"
+ },
+ "dallison park": {
+  "name": "Dallison Park",
+  "city": "Whanganui",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-21"
+ },
+ "gryphon theatre": {
+  "name": "Gryphon Theatre",
+  "city": "Wellington",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-21"
+ },
+ "khandallah town hall": {
+  "name": "Khandallah Town Hall",
+  "city": "Wellington",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-21"
+ },
+ "sir woolf fisher arena due drop events centre": {
+  "name": "Sir Woolf Fisher Arena Due Drop Events Centre",
+  "city": "Auckland",
+  "web": "http://www.duedropeventscentre.org.nz",
+  "src": "Google Places",
+  "at": "2026-12-21"
+ },
+ "ncma - pastorius waller recital theatre": {
+  "name": "NCMA - Pastorius Waller Recital Theatre",
+  "city": "Nelson",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-21"
+ },
+ "james hay theatre, christchurch town hall": {
+  "name": "James Hay Theatre, Christchurch Town Hall",
+  "city": "Christchurch",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-21"
+ },
+ "kewpie harbour cruises": {
+  "name": "Kewpie Harbour Cruises",
+  "city": "Tauranga",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-21"
+ },
+ "the cargo shed": {
+  "name": "The Cargo Shed",
+  "city": "Tauranga",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-21"
  }
 }
