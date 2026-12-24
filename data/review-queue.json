@@ -1,5 +1,5 @@
 {
- "made": "2026-12-23T15:08:08.524Z",
+ "made": "2026-12-24T15:05:18.229Z",
  "items": [
   {
    "id": "105846",
@@ -91,6 +91,20 @@
    "kind": "band"
   },
   {
+   "id": "106295",
+   "url": "https://www.undertheradar.co.nz/gig/106295/Ganja-White-Night.utr",
+   "date": "2027-03-27",
+   "venue": "Neck of the Woods",
+   "title": "Ganja White Night - Neck of the Woods, Auckland",
+   "reason": "Looks like an event name but no line-up was found",
+   "ev": "Ganja White Night",
+   "desc": "TĀMAKI MAKAURAU, THE WOBBLE IS COMING ? GANJA WHITE NIGHT are playing their first ever NZ show at Neck of the Woods this Easter weekend 2027. Backed up by local legends: YANCEY, SLEAZY-C & TAUAWHI TAKEOVER (REDCVT b2b VELLA b2b SYMPLE b2b GRAYSON DERULO) ? And the lineup might not be done just yet ? There will be much more than music going on, our good friend HEXIIS is transforming the room with custom stage design and decor, and we've got some awesome surprises up our sleeve for you all ?",
+   "shows": "Ganja White Night",
+   "with": "",
+   "tags": [],
+   "kind": "band"
+  },
+  {
    "id": "106274",
    "url": "https://www.undertheradar.co.nz/gig/106274/ESB-Soundsystem-Live-In-Lyttelton.utr",
    "date": "2027-01-30",
@@ -104,20 +118,6 @@
    "tags": [
     "Ed and the Shadow Boys"
    ],
-   "kind": "band"
-  },
-  {
-   "id": "106295",
-   "url": "https://www.undertheradar.co.nz/gig/106295/Ganja-White-Night.utr",
-   "date": "2027-03-27",
-   "venue": "Neck of the Woods",
-   "title": "Ganja White Night - Neck of the Woods, Auckland",
-   "reason": "Looks like an event name but no line-up was found",
-   "ev": "Ganja White Night",
-   "desc": "TĀMAKI MAKAURAU, THE WOBBLE IS COMING ? GANJA WHITE NIGHT are playing their first ever NZ show at Neck of the Woods this Easter weekend 2027. Backed up by local legends: YANCEY, SLEAZY-C & TAUAWHI TAKEOVER (REDCVT b2b VELLA b2b SYMPLE b2b GRAYSON DERULO) ? And the lineup might not be done just yet ? There will be much more than music going on, our good friend HEXIIS is transforming the room with custom stage design and decor, and we've got some awesome surprises up our sleeve for you all ?",
-   "shows": "Ganja White Night",
-   "with": "",
-   "tags": [],
    "kind": "band"
   },
   {
