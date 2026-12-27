@@ -2301,5 +2301,222 @@
   "web": "",
   "src": "Google Places",
   "at": "2026-12-21"
+ },
+ "hooked cafe": {
+  "name": "Hooked Cafe",
+  "city": "Nelson",
+  "web": "http://www.hooked.cafe",
+  "src": "Google Places",
+  "at": "2026-12-28"
+ },
+ "dairy flat live": {
+  "name": "Dairy Flat Live",
+  "city": "Auckland",
+  "web": "http://www.dairyflatlive.com",
+  "src": "Google Places",
+  "at": "2026-12-28"
+ },
+ "wairarapa events centre - te huinga tāngata": {
+  "name": "Wairarapa Events Centre - Te Huinga Tāngata",
+  "city": "Masterton",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-28"
+ },
+ "the great hall, arts centre christchurch": {
+  "name": "The Great Hall, Arts Centre Christchurch",
+  "city": "Christchurch",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-28"
+ },
+ "zetland": {
+  "name": "Zetland",
+  "city": "",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-28"
+ },
+ "605 morningside": {
+  "name": "605 Morningside",
+  "city": "Auckland",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-28"
+ },
+ "the incubator": {
+  "name": "The Incubator",
+  "city": "Tauranga",
+  "web": "http://www.theincubator.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-28"
+ },
+ "silverstream hotel": {
+  "name": "Silverstream Hotel",
+  "city": "Timaru",
+  "web": "https://silverstreamhotel.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-28"
+ },
+ "rhyme x reason brewery": {
+  "name": "Rhyme x Reason Brewery",
+  "city": "Queenstown",
+  "web": "http://rhymeandreason.beer",
+  "src": "Google Places",
+  "at": "2026-12-28"
+ },
+ "the shed": {
+  "name": "The Shed",
+  "city": "Wellington",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-28"
+ },
+ "orange": {
+  "name": "Orange",
+  "city": "Auckland",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-28"
+ },
+ "bullock restaurant & bar": {
+  "name": "Bullock Restaurant & Bar",
+  "city": "Timaru",
+  "web": "http://www.bullockrestaurant.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-28"
+ },
+ "el barrio latino bar": {
+  "name": "El Barrio Latino Bar",
+  "city": "Wellington",
+  "web": "http://www.elbarrio.nz",
+  "src": "Google Places",
+  "at": "2026-12-28"
+ },
+ "tāhunanui beach reserve": {
+  "name": "Tāhunanui Beach Reserve",
+  "city": "Nelson",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-28"
+ },
+ "mangawhai beach": {
+  "name": "Mangawhai Beach",
+  "city": "Whangarei",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-28"
+ },
+ "the pioneer restaurant and bar": {
+  "name": "The Pioneer Restaurant and Bar",
+  "city": "Kerikeri",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-28"
+ },
+ "firebird café": {
+  "name": "Firebird Café",
+  "city": "Palmerston North",
+  "web": "http://www.firebirdcafe.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-28"
+ },
+ "smash palace bar": {
+  "name": "Smash Palace Bar",
+  "city": "Gisborne",
+  "web": "http://www.smashpalacebar.com",
+  "src": "Google Places",
+  "at": "2026-12-28"
+ },
+ "rhyme and reason brewery": {
+  "name": "Rhyme and Reason Brewery",
+  "city": "Queenstown",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-28"
+ },
+ "the riff": {
+  "name": "The Riff",
+  "city": "Invercargill",
+  "web": "https://www.theriff.nz",
+  "src": "Google Places",
+  "at": "2026-12-28"
+ },
+ "kāhui st david's": {
+  "name": "Kāhui St David's",
+  "city": "Auckland",
+  "web": "http://www.kahuistdavids.nz",
+  "src": "Google Places",
+  "at": "2026-12-28"
+ },
+ "maggie's cafe": {
+  "name": "Maggie's Cafe",
+  "city": "Dunedin",
+  "web": "https://maggies.nz",
+  "src": "Google Places",
+  "at": "2026-12-28"
+ },
+ "ponsonby baptist church": {
+  "name": "Ponsonby Baptist Church",
+  "city": "Auckland",
+  "web": "http://www.ponsonbybaptist.org.nz",
+  "src": "Google Places",
+  "at": "2026-12-28"
+ },
+ "stone oven cafe": {
+  "name": "Stone Oven Cafe",
+  "city": "Auckland",
+  "web": "http://www.stoneoven.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-28"
+ },
+ "gallagher academy - te whare taapere iti": {
+  "name": "Gallagher Academy - Te Whare Taapere Iti",
+  "city": "Hamilton",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-28"
+ },
+ "the grainstore gallery": {
+  "name": "The Grainstore Gallery",
+  "city": "",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-28"
+ },
+ "the rose centre": {
+  "name": "The Rose Centre",
+  "city": "Auckland",
+  "web": "https://www.rosecentre.co.nz",
+  "src": "Google Places",
+  "at": "2026-12-28"
+ },
+ "crown hotel": {
+  "name": "Crown Hotel",
+  "city": "Dunedin",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-28"
+ },
+ "churchills tavern": {
+  "name": "Churchills Tavern",
+  "city": "Christchurch",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-28"
+ },
+ "nui hui": {
+  "name": "Nui Hui",
+  "city": "Wellington",
+  "web": "",
+  "src": "Google Places",
+  "at": "2026-12-28"
+ },
+ "uxbridge arts & culture centre": {
+  "name": "UXBRIDGE Arts & Culture Centre",
+  "city": "Auckland",
+  "web": "http://www.uxbridge.org.nz",
+  "src": "Google Places",
+  "at": "2026-12-28"
  }
 }

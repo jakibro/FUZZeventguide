@@ -99,7 +99,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "the tuning fork": {
@@ -151,7 +151,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "harbour view hotel": {
@@ -249,7 +249,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "oneonesix": {
@@ -259,7 +259,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "the mothership": {
@@ -269,7 +269,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "the dog's bone": {
@@ -279,7 +279,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "forum north": {
@@ -335,7 +335,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "ponsonby social club": {
@@ -403,7 +403,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "dairy flat community hall": {
@@ -427,8 +427,17 @@
   "city": "Auckland",
   "web": "",
   "webSrc": "",
-  "emails": [],
-  "at": "2026-12-10",
+  "emails": [
+   {
+    "e": "admin@studiovenue.co.nz",
+    "page": "https://studiovenue.co.nz/contact-us/"
+   },
+   {
+    "e": "marketing@studiovenue.co.nz",
+    "page": "https://studiovenue.co.nz/contact-us/"
+   }
+  ],
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "turner centre auditorium": {
@@ -476,7 +485,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "audio foundation": {
@@ -509,7 +518,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "the button factory": {
@@ -519,7 +528,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "the boathouse": {
@@ -529,7 +538,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "brewtown": {
@@ -539,7 +548,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "fairfield house": {
@@ -549,7 +558,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "the piano": {
@@ -612,7 +621,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "the rogue and vagabond": {
@@ -659,7 +668,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "dunollie hotel 2023": {
@@ -678,7 +687,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "tahamoana angora goat farm": {
@@ -724,7 +733,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "rimu wine bar": {
   "v": 2,
@@ -792,8 +801,13 @@
   "city": "Gisborne",
   "web": "",
   "webSrc": "",
-  "emails": [],
-  "at": "2026-12-10",
+  "emails": [
+   {
+    "e": "info@smashpalacebar.com",
+    "page": "http://www.smashpalacebar.com/contact"
+   }
+  ],
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "bowl of brooklands": {
@@ -826,7 +840,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "terrace room": {
   "name": "Terrace Room",
@@ -851,7 +865,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "formerly the blackball hilton": {
   "v": 2,
@@ -883,8 +897,17 @@
   "city": "Hamilton",
   "web": "",
   "webSrc": "",
-  "emails": [],
-  "at": "2026-12-10",
+  "emails": [
+   {
+    "e": "info@bnztheatre.co.nz",
+    "page": "https://www.bnztheatre.co.nz/contact"
+   },
+   {
+    "e": "bookings@bnztheatre.co.nz",
+    "page": "https://www.bnztheatre.co.nz/contact"
+   }
+  ],
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "christchurch town hall": {
@@ -915,7 +938,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "grey lynn returned services club": {
@@ -955,7 +978,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "rosemary’s": {
@@ -993,8 +1016,13 @@
   "city": "Nelson",
   "web": "",
   "webSrc": "",
-  "emails": [],
-  "at": "2026-12-10",
+  "emails": [
+   {
+    "e": "founderspark@ncc.govt.nz",
+    "page": "http://www.founderspark.co.nz/venues-for-hire/the-granary/"
+   }
+  ],
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "nelson cathedral": {
@@ -1051,7 +1079,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "mr illingsworth": {
@@ -1061,7 +1089,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "moon": {
@@ -1071,7 +1099,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "his cafe & takeaways": {
@@ -1105,7 +1133,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "mercury baypark": {
@@ -1172,7 +1200,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "st peters village hall": {
@@ -1182,7 +1210,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "te huinga tāngata - wairarapa events centre": {
@@ -1234,7 +1262,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "commoners bar": {
@@ -1458,7 +1486,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "hanover hall": {
   "v": 2,
@@ -1483,10 +1511,15 @@
   "v": 2,
   "name": "Hotel Motueka",
   "city": "Nelson",
-  "web": "",
-  "webSrc": "",
-  "emails": [],
-  "at": "2026-12-10"
+  "web": "https://hotelmotueka.com",
+  "webSrc": "Guessed domain, name checked on the page",
+  "emails": [
+   {
+    "e": "contact@hotelmotueka.com",
+    "page": "https://hotelmotueka.com/about/"
+   }
+  ],
+  "at": "2026-12-28"
  },
  "totara st.": {
   "v": 2,
@@ -1495,16 +1528,21 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "palace tavern": {
   "v": 2,
   "name": "Palace Tavern",
   "city": "Tauranga",
-  "web": "",
-  "webSrc": "",
-  "emails": [],
-  "at": "2026-12-10"
+  "web": "https://palacetavern.nz",
+  "webSrc": "Guessed domain, name checked on the page",
+  "emails": [
+   {
+    "e": "hello@palaceburger.nz",
+    "page": "https://palacetavern.nz"
+   }
+  ],
+  "at": "2026-12-28"
  },
  "grainstore gallery": {
   "v": 2,
@@ -1513,7 +1551,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "black barn vineyards": {
   "v": 2,
@@ -1521,8 +1559,21 @@
   "city": "Napier",
   "web": "",
   "webSrc": "",
-  "emails": [],
-  "at": "2026-12-10",
+  "emails": [
+   {
+    "e": "cellardoor@blackbarn.com",
+    "page": "https://blackbarn.com"
+   },
+   {
+    "e": "bistro@blackbarn.com",
+    "page": "https://blackbarn.com"
+   },
+   {
+    "e": "retreats@blackbarn.com",
+    "page": "https://blackbarn.com"
+   }
+  ],
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "the island": {
@@ -1546,7 +1597,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "town hall": {
   "v": 2,
@@ -1569,7 +1620,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "the stomach": {
@@ -1588,7 +1639,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "cork bar": {
@@ -1598,7 +1649,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "the monkey house theatre": {
   "v": 2,
@@ -1616,7 +1667,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "hollywood avondale": {
@@ -1634,8 +1685,13 @@
   "city": "Invercargill",
   "web": "",
   "webSrc": "",
-  "emails": [],
-  "at": "2026-12-10",
+  "emails": [
+   {
+    "e": "enquiries@tuibasecamp.co.nz",
+    "page": "http://www.tuibasecamp.co.nz/contact-tui-base-camp/"
+   }
+  ],
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "hnry stadium": {
@@ -1660,7 +1716,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "st peters hall paekakariki": {
   "v": 2,
@@ -1669,7 +1725,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "great hall": {
   "v": 2,
@@ -1687,7 +1743,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "basement theatre": {
   "v": 2,
@@ -1720,7 +1776,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "isaac theatre": {
@@ -1872,7 +1928,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "tauranga waterfront": {
@@ -2037,7 +2093,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "covert theatre": {
   "v": 2,
@@ -2264,7 +2320,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "the salvation army, christchurch city": {
@@ -2283,7 +2339,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "dos donkeys": {
   "v": 2,
@@ -2302,7 +2358,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "the old packhouse": {
   "v": 2,
@@ -2329,7 +2385,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "hagley park north": {
@@ -2339,7 +2395,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "wilsons hotel": {
@@ -2349,7 +2405,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "courtenay place park": {
@@ -2359,7 +2415,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "kismet cocktail & whisky bar": {
   "v": 2,
@@ -2368,7 +2424,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "aum wonderland": {
@@ -2378,7 +2434,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "the cellar bar": {
   "v": 2,
@@ -2402,7 +2458,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "queens rooftop": {
@@ -2441,7 +2497,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "the rising tide": {
@@ -2494,7 +2550,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "picton foreshore": {
@@ -2504,7 +2560,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "north hagley park events village": {
   "v": 2,
@@ -2513,7 +2569,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "top of trafalgar street, nelson": {
   "v": 2,
@@ -2522,7 +2578,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "fox & ferret - the palms": {
   "v": 2,
@@ -2531,7 +2587,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "the strawberry tree": {
@@ -2541,7 +2597,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "nauti penguin": {
@@ -2551,7 +2607,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "the coghill theatre": {
   "v": 2,
@@ -2560,7 +2616,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "monteith's brewery bar, hanmer": {
   "v": 2,
@@ -2583,7 +2639,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "milford reserve": {
@@ -2593,7 +2649,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "admirals arms": {
   "v": 2,
@@ -2602,7 +2658,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "the assembly": {
@@ -2612,7 +2668,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "tauherenikau racecourse": {
@@ -2622,7 +2678,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "the gateway tavern": {
   "v": 2,
@@ -2631,7 +2687,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "silvan steps amphitheatre": {
   "v": 2,
@@ -2640,7 +2696,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "tauranga harbour bridge": {
   "v": 2,
@@ -2649,7 +2705,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "cornwall park": {
   "v": 2,
@@ -2677,7 +2733,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "pakawau memorial hall": {
@@ -2687,7 +2743,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "botanic garden": {
   "v": 2,
@@ -2705,7 +2761,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "havana eatery and nightlife": {
   "v": 2,
@@ -2714,7 +2770,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "'the chamber' at the piano": {
   "v": 2,
@@ -2723,7 +2779,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "omiha memorial hall": {
@@ -2742,7 +2798,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "windmill park": {
@@ -2752,7 +2808,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "glen eden bowling club": {
@@ -2762,7 +2818,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "hayman park": {
@@ -2781,7 +2837,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "the new plymouth club": {
   "v": 2,
@@ -2790,7 +2846,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "sawmill cafe": {
@@ -2800,7 +2856,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "scott statue": {
@@ -2810,7 +2866,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "so/ auckland": {
   "v": 2,
@@ -2842,7 +2898,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "whanganui war memorial centre": {
   "v": 2,
@@ -2851,7 +2907,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "waipu caves farm park": {
   "v": 2,
@@ -2883,7 +2939,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "black label barbeque": {
   "v": 2,
@@ -2910,7 +2966,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "crab farm winery": {
@@ -2920,7 +2976,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "waiheke island resort": {
@@ -2930,7 +2986,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "the arts centre te matatiki toi ora": {
@@ -2955,7 +3011,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "taupo amphitheatre": {
   "v": 2,
@@ -2964,7 +3020,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "western park": {
   "v": 2,
@@ -2973,7 +3029,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "boathouse theatre": {
@@ -2983,7 +3039,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "lilyworld cafe, go media stadium": {
@@ -3008,7 +3064,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "colac bay tavern": {
   "v": 2,
@@ -3017,7 +3073,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "centurian sauna": {
   "v": 2,
@@ -3035,7 +3091,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "corban estate arts centre": {
@@ -3054,7 +3110,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "stellar restaurant and bar": {
   "v": 2,
@@ -3063,7 +3119,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "the hollywood avondale": {
@@ -3082,7 +3138,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "asgard": {
@@ -3102,7 +3158,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "the trusts arena": {
   "v": 2,
@@ -3129,7 +3185,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "amdram musical theatre": {
@@ -3139,7 +3195,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "clarence st theatre": {
   "v": 2,
@@ -3148,7 +3204,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "tsb arena": {
@@ -3167,7 +3223,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "artworks community theatre": {
   "v": 2,
@@ -3208,7 +3264,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "century theatre": {
@@ -3218,7 +3274,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "raumati south memorial hall": {
   "v": 2,
@@ -3227,7 +3283,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "movespace": {
@@ -3237,7 +3293,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "christchurch folk music club": {
@@ -3247,7 +3303,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "waipara hills winery": {
@@ -3257,7 +3313,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "indian char bagh garden": {
   "v": 2,
@@ -3266,7 +3322,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "te parapara garden, hamilton gardens": {
@@ -3276,7 +3332,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "theatre royal nelson": {
@@ -3295,7 +3351,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "city of wellington pipe band hall": {
@@ -3305,7 +3361,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "room twenty5": {
@@ -3315,7 +3371,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "queen elizabeth park": {
   "v": 2,
@@ -3324,7 +3380,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "warkworth showgrounds": {
   "v": 2,
@@ -3333,7 +3389,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "whakaipo lodge": {
   "v": 2,
@@ -3342,7 +3398,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "paeroa hotel": {
@@ -3352,7 +3408,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "ashley reserve": {
   "v": 2,
@@ -3361,7 +3417,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "addison theatre, baycourt": {
   "v": 2,
@@ -3370,7 +3426,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "kiri te kanawa theatre - aotea centre": {
   "v": 2,
@@ -3402,7 +3458,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "sharda centre": {
   "v": 2,
@@ -3454,7 +3510,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "civic theatre": {
   "v": 2,
@@ -3463,7 +3519,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "toitoi - opera house": {
@@ -3473,7 +3529,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "mayfair theatre": {
   "v": 2,
@@ -3482,7 +3538,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "warkworth town hall": {
@@ -3492,7 +3548,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "the fancy cow restaurant & bar": {
   "v": 2,
@@ -3501,7 +3557,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "1903 square": {
@@ -3511,7 +3567,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "st james theatre": {
   "v": 2,
@@ -3543,7 +3599,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "spiegeltent": {
@@ -3553,7 +3609,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "gallagher academy - playhouse theatre": {
   "v": 2,
@@ -3562,7 +3618,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "x space, baycourt": {
@@ -3572,7 +3628,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "the secret garden": {
   "v": 2,
@@ -3581,7 +3637,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "hannah playhouse": {
@@ -3600,7 +3656,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "dome cinema": {
   "v": 2,
@@ -3609,7 +3665,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "moonwillow manor": {
@@ -3619,7 +3675,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "molly b's restaurant & bar": {
@@ -3629,7 +3685,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "prince albert hotel": {
   "v": 2,
@@ -3638,7 +3694,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "skycity theatre": {
@@ -3657,7 +3713,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "regent theatre|dunedin": {
@@ -3691,7 +3747,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "glenroy auditorium": {
@@ -3701,7 +3757,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "loons": {
   "v": 2,
@@ -3724,7 +3780,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "st george's anglican church": {
@@ -3744,7 +3800,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "nelson centre of musical arts": {
@@ -3768,7 +3824,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "the crown hotel": {
@@ -3792,7 +3848,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "hygge at clifton bay": {
@@ -3948,7 +4004,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "picton little theatre": {
   "v": 2,
@@ -3957,7 +4013,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10",
+  "at": "2026-12-28",
   "viaGoogle": true
  },
  "twin pines manor": {
@@ -3976,7 +4032,7 @@
   "web": "",
   "webSrc": "",
   "emails": [],
-  "at": "2026-12-10"
+  "at": "2026-12-28"
  },
  "phoenix cabaret": {
   "v": 2,
@@ -4543,5 +4599,341 @@
    }
   ],
   "at": "2026-12-21"
+ },
+ "hooked cafe": {
+  "v": 2,
+  "name": "Hooked Cafe",
+  "city": "Nelson",
+  "web": "",
+  "webSrc": "",
+  "emails": [
+   {
+    "e": "bookings@hooked.cafe",
+    "page": "http://www.hooked.cafe"
+   },
+   {
+    "e": "info@hooked.cafe",
+    "page": "http://www.hooked.cafe"
+   },
+   {
+    "e": "info@hookedkitchen.com",
+    "page": "http://www.hooked.cafe"
+   }
+  ],
+  "at": "2026-12-28",
+  "viaGoogle": true
+ },
+ "dairy flat live": {
+  "v": 2,
+  "name": "Dairy Flat Live",
+  "city": "Auckland",
+  "web": "",
+  "webSrc": "",
+  "emails": [
+   {
+    "e": "info@dairyflatlive.com",
+    "page": "http://www.dairyflatlive.com"
+   }
+  ],
+  "at": "2026-12-28",
+  "viaGoogle": true
+ },
+ "wairarapa events centre - te huinga tāngata": {
+  "v": 2,
+  "name": "Wairarapa Events Centre - Te Huinga Tāngata",
+  "city": "Masterton",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-28"
+ },
+ "the great hall, arts centre christchurch": {
+  "v": 2,
+  "name": "The Great Hall, Arts Centre Christchurch",
+  "city": "Christchurch",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-28"
+ },
+ "zetland": {
+  "v": 2,
+  "name": "Zetland",
+  "city": "",
+  "web": "https://zetland.nz",
+  "webSrc": "Guessed domain, name checked on the page",
+  "emails": [],
+  "at": "2026-12-28"
+ },
+ "605 morningside": {
+  "v": 2,
+  "name": "605 Morningside",
+  "city": "Auckland",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-28"
+ },
+ "the incubator": {
+  "v": 2,
+  "name": "The Incubator",
+  "city": "Tauranga",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-28",
+  "viaGoogle": true
+ },
+ "silverstream hotel": {
+  "v": 2,
+  "name": "Silverstream Hotel",
+  "city": "Timaru",
+  "web": "",
+  "webSrc": "",
+  "emails": [
+   {
+    "e": "hello@kimbellhotel.co.nz",
+    "page": "https://silverstreamhotel.co.nz"
+   }
+  ],
+  "at": "2026-12-28",
+  "viaGoogle": true
+ },
+ "rhyme x reason brewery": {
+  "v": 2,
+  "name": "Rhyme x Reason Brewery",
+  "city": "Queenstown",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-28",
+  "viaGoogle": true
+ },
+ "the shed": {
+  "v": 2,
+  "name": "The Shed",
+  "city": "Wellington",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-28"
+ },
+ "orange": {
+  "v": 2,
+  "name": "Orange",
+  "city": "Auckland",
+  "web": "https://orange.nz",
+  "webSrc": "Guessed domain, name checked on the page",
+  "emails": [
+   {
+    "e": "info@orange.nz",
+    "page": "https://orange.nz"
+   },
+   {
+    "e": "verkauf@orange.nz",
+    "page": "https://orange.nz"
+   },
+   {
+    "e": "sales@orange.nz",
+    "page": "https://orange.nz"
+   }
+  ],
+  "at": "2026-12-28"
+ },
+ "bullock restaurant & bar": {
+  "v": 2,
+  "name": "Bullock Restaurant & Bar",
+  "city": "Timaru",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-28",
+  "viaGoogle": true
+ },
+ "el barrio latino bar": {
+  "v": 2,
+  "name": "El Barrio Latino Bar",
+  "city": "Wellington",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-28",
+  "viaGoogle": true
+ },
+ "tāhunanui beach reserve": {
+  "v": 2,
+  "name": "Tāhunanui Beach Reserve",
+  "city": "Nelson",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-28"
+ },
+ "mangawhai beach": {
+  "v": 2,
+  "name": "Mangawhai Beach",
+  "city": "Whangarei",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-28"
+ },
+ "the pioneer restaurant and bar": {
+  "v": 2,
+  "name": "The Pioneer Restaurant and Bar",
+  "city": "Kerikeri",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-28"
+ },
+ "firebird café": {
+  "v": 2,
+  "name": "Firebird Café",
+  "city": "Palmerston North",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-28",
+  "viaGoogle": true
+ },
+ "smash palace bar": {
+  "v": 2,
+  "name": "Smash Palace Bar",
+  "city": "Gisborne",
+  "web": "",
+  "webSrc": "",
+  "emails": [
+   {
+    "e": "info@smashpalacebar.com",
+    "page": "http://www.smashpalacebar.com/contact"
+   }
+  ],
+  "at": "2026-12-28",
+  "viaGoogle": true
+ },
+ "rhyme and reason brewery": {
+  "v": 2,
+  "name": "Rhyme and Reason Brewery",
+  "city": "Queenstown",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-28"
+ },
+ "the riff": {
+  "v": 2,
+  "name": "The Riff",
+  "city": "Invercargill",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-28",
+  "viaGoogle": true
+ },
+ "kāhui st david's": {
+  "v": 2,
+  "name": "Kāhui St David's",
+  "city": "Auckland",
+  "web": "https://www.kahuistdavids.nz",
+  "webSrc": "OpenStreetMap",
+  "emails": [],
+  "at": "2026-12-28"
+ },
+ "maggie's cafe": {
+  "v": 2,
+  "name": "Maggie's Cafe",
+  "city": "Dunedin",
+  "web": "https://www.morningmagpie.co.nz",
+  "webSrc": "OpenStreetMap",
+  "emails": [],
+  "at": "2026-12-28"
+ },
+ "ponsonby baptist church": {
+  "v": 2,
+  "name": "Ponsonby Baptist Church",
+  "city": "Auckland",
+  "web": "https://www.ponsonbybaptist.org.nz",
+  "webSrc": "OpenStreetMap",
+  "emails": [],
+  "at": "2026-12-28"
+ },
+ "stone oven cafe": {
+  "v": 2,
+  "name": "Stone Oven Cafe",
+  "city": "Auckland",
+  "web": "http://stoveoven.co.nz",
+  "webSrc": "OpenStreetMap",
+  "emails": [],
+  "at": "2026-12-28"
+ },
+ "gallagher academy - te whare taapere iti": {
+  "v": 2,
+  "name": "Gallagher Academy - Te Whare Taapere Iti",
+  "city": "Hamilton",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-28"
+ },
+ "the grainstore gallery": {
+  "v": 2,
+  "name": "The Grainstore Gallery",
+  "city": "",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-28"
+ },
+ "the rose centre": {
+  "v": 2,
+  "name": "The Rose Centre",
+  "city": "Auckland",
+  "web": "https://rosecentre.co.nz",
+  "webSrc": "OpenStreetMap",
+  "emails": [],
+  "at": "2026-12-28"
+ },
+ "crown hotel": {
+  "v": 2,
+  "name": "Crown Hotel",
+  "city": "Dunedin",
+  "web": "https://crownhotel.co.nz",
+  "webSrc": "Guessed domain, name checked on the page",
+  "emails": [
+   {
+    "e": "jonesatthecrown@gmail.com",
+    "page": "OpenStreetMap"
+   }
+  ],
+  "at": "2026-12-28"
+ },
+ "churchills tavern": {
+  "v": 2,
+  "name": "Churchills Tavern",
+  "city": "Christchurch",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-28"
+ },
+ "nui hui": {
+  "v": 2,
+  "name": "Nui Hui",
+  "city": "Wellington",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-28"
+ },
+ "uxbridge arts & culture centre": {
+  "v": 2,
+  "name": "UXBRIDGE Arts & Culture Centre",
+  "city": "Auckland",
+  "web": "",
+  "webSrc": "",
+  "emails": [],
+  "at": "2026-12-28",
+  "viaGoogle": true
  }
 }
