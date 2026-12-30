@@ -1,5 +1,5 @@
 {
- "made": "2026-12-29T15:06:17.595Z",
+ "made": "2026-12-30T15:07:49.350Z",
  "items": [
   {
    "id": "105846",
@@ -105,20 +105,6 @@
    "kind": "band"
   },
   {
-   "id": "106295",
-   "url": "https://www.undertheradar.co.nz/gig/106295/Ganja-White-Night.utr",
-   "date": "2027-03-27",
-   "venue": "Neck of the Woods",
-   "title": "Ganja White Night - Neck of the Woods, Auckland",
-   "reason": "Looks like an event name but no line-up was found",
-   "ev": "Ganja White Night",
-   "desc": "TĀMAKI MAKAURAU, THE WOBBLE IS COMING ? GANJA WHITE NIGHT are playing their first ever NZ show at Neck of the Woods this Easter weekend 2027. Backed up by local legends: YANCEY, SLEAZY-C & TAUAWHI TAKEOVER (REDCVT b2b VELLA b2b SYMPLE b2b GRAYSON DERULO) ? And the lineup might not be done just yet ? There will be much more than music going on, our good friend HEXIIS is transforming the room with custom stage design and decor, and we've got some awesome surprises up our sleeve for you all ?",
-   "shows": "Ganja White Night",
-   "with": "",
-   "tags": [],
-   "kind": "band"
-  },
-  {
    "id": "106274",
    "url": "https://www.undertheradar.co.nz/gig/106274/ESB-Soundsystem-Live-In-Lyttelton.utr",
    "date": "2027-01-30",
@@ -133,6 +119,51 @@
     "Ed and the Shadow Boys"
    ],
    "kind": "band"
+  },
+  {
+   "id": "106349",
+   "url": "https://www.undertheradar.co.nz/gig/106349/Secret-Level-Dance-Party.utr",
+   "date": "2027-01-30",
+   "venue": "Whammy Bar",
+   "title": "Secret Level Dance Party - Whammy Bar, Auckland",
+   "reason": "Looks like an event name but no line-up was found",
+   "ev": "Secret Level Dance Party",
+   "desc": "DANCE UNTIL YOU FEEL BETTER! A night of deep sonic exploration in the heart of Tāmaki Makaurau. Come for a dive, the temperature is great, there&#039;s floors to be stomped, and friends to embrace. $10 before 11PM",
+   "shows": "Secret Level Dance Party",
+   "with": "",
+   "tags": [],
+   "kind": "dj"
+  },
+  {
+   "id": "106295",
+   "url": "https://www.undertheradar.co.nz/gig/106295/Ganja-White-Night.utr",
+   "date": "2027-03-27",
+   "venue": "Neck of the Woods",
+   "title": "Ganja White Night - Neck of the Woods, Auckland",
+   "reason": "Looks like an event name but no line-up was found",
+   "ev": "Ganja White Night",
+   "desc": "TĀMAKI MAKAURAU, THE WOBBLE IS COMING ? GANJA WHITE NIGHT are playing their first ever NZ show at Neck of the Woods this Easter weekend 2027. Backed up by local legends: YANCEY, SLEAZY-C & TAUAWHI TAKEOVER (REDCVT b2b VELLA b2b SYMPLE b2b GRAYSON DERULO) ? And the lineup might not be done just yet ? There will be much more than music going on, our good friend HEXIIS is transforming the room with custom stage design and decor, and we've got some awesome surprises up our sleeve for you all ?",
+   "shows": "Ganja White Night",
+   "with": "",
+   "tags": [],
+   "kind": "band"
+  },
+  {
+   "id": "106347",
+   "url": "https://www.undertheradar.co.nz/gig/106347/Monolith-Pleasure-Club-Live.utr",
+   "date": "2027-12-30",
+   "venue": "Ponsonby Social Club",
+   "title": "Monolith Pleasure Club Live - Ponsonby Social Club, Auckland",
+   "reason": "Event name used as the headline with only two acts listed",
+   "ev": "Monolith Pleasure Club Live",
+   "desc": "It’s high time I proved I exist. Monolith Pleasure Club will be performing live at Ponsonby Social Club on Friday January 15th. I’ll be joined on stage by Eric Scholes on Bass and Guy Harrison on Keys. Opening the night up for us is the illustrious, multi-talented Sax/DJ Thabani Gapara. Tickets are $20 from Undertheradar.co.nz, door sales will be available on the night. Strictly 8-10pm gig slot, so don’t be late now ;) TL;DR",
+   "shows": "Monolith Pleasure Club Live",
+   "with": "w/ Monolith Pleasure Cult, Thabani Gapara",
+   "tags": [
+    "Monolith Pleasure Cult",
+    "Thabani Gapara"
+   ],
+   "kind": "other"
   },
   {
    "id": "105924",
